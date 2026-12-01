@@ -8,6 +8,14 @@ Este archivo recoge los cambios relevantes de cada versión publicada de la guí
 
 ## [Sin publicar]
 
+## [1.1.1] - 2026-12-01
+
+Sin cambios en el contenido de la guía respecto a la 1.1.0, cuya publicación se retiró al reorganizar el repositorio.
+
+### Cambiado
+
+- Se retira del repositorio material interno de la verificación; los resultados y los scripts siguen en `docs/verificacion/`.
+
 ## [1.1.0] - 2026-12-01
 
 Versión verificada en un equipo real con Windows 11 (compilación 26300, en español), Windows PowerShell 5.1 y PowerShell 7.7. El informe completo está en `docs/auditoria.md`.
