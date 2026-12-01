@@ -2008,7 +2008,7 @@ netsh wlan show wirelesscapabilities
 
 	El estado del enlace actual lo da \cmd{netsh wlan show interfaces}: tipo de radio, banda, canal, autenticación, velocidades de recepción y transmisión y señal. La señal aparece como porcentaje, pero el valor útil para comparar con las recomendaciones habituales es en dBm. Las versiones recientes de Windows 11 añaden una línea \val{Rssi} con la señal en dBm medida por el adaptador. Si no aparece, el porcentaje da una aproximación: según Microsoft, 0~\% equivale a $-100$~dBm y 100~\% a $-50$~dBm, de modo que $\text{dBm} \approx -100 + \text{porcentaje}/2$. Pero el porcentaje lo calcula el controlador y no siempre sigue esa regla: en las pruebas, un adaptador marcaba 100~\% con $-67$~dBm reales. El bloque muestra el informe completo y la señal en dBm, medida si existe la línea \val{Rssi} y aproximada si no.
 
-	\requiere{\usuario}{Estado del enlace Wi-Fi y señal en dBm aproximados}
+	\requiere{\usuario}{Estado del enlace Wi-Fi y señal en dBm}
 	\begin{lstlisting}
 $info = netsh wlan show interfaces
 $info

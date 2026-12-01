@@ -178,7 +178,7 @@ usuario = [
     omit(67, 'Cambia la metrica de la interfaz'),
     # --- Capítulo Wi-Fi
     t('Capacidades del adaptador Wi-Fi'),
-    t('Estado del enlace Wi-Fi y señal en dBm aproximados', check="$__txt -match 'dBm'"),
+    t('Estado del enlace Wi-Fi y señal en dBm', check="$__txt -match 'dBm'"),
     t('Puntos de acceso cercanos por banda y canal', check='$redes.Count -ge 1'),
     t('Velocidad de bajada y de subida (25 MB)', timeout=180,
       check="$__txt -match 'Bajada: [0-9.,]+ Mbit/s' -and $__txt -match 'Subida: [0-9.,]+ Mbit/s'"),
