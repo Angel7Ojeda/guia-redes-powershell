@@ -1,0 +1,40 @@
+﻿{
+    "Fecha":  "2026-12-01T01:37:06",
+    "Version":  "5.1.26100.9818",
+    "Elevado":  false,
+    "ModoInicial":  "auto",
+    "B096_RiesgoFicticio":  "ALTO: abierta y automatica",
+    "B097_Salida":  " Perfil \"PRUEBA GUIA\" en la interfaz \"Wi-Fi\" actualizado correctamente. ",
+    "B097_Codigo":  0,
+    "B097_ModoDespues":  "manual",
+    "B097_Revertido":  "auto",
+    "B099_Salida":  " Perfil \"PRUEBA GUIA\" en la interfaz \"Wi-Fi\" actualizado correctamente. ",
+    "B099_Codigo":  0,
+    "B077_Codigo":  0,
+    "B077_Salida":  "Se ha eliminado el perfil \"PRUEBA GUIA\" de la interfaz \"Wi-Fi\".",
+    "B077_ModoDespues":  "NO EXISTE",
+    "Powercfg_Inicial":  {
+                             "AC":  0,
+                             "DC":  2
+                         },
+    "Powercfg_MismoAC":  "",
+    "Powercfg_MismoAC_Codigo":  0,
+    "Powercfg_MismoDC":  "",
+    "Powercfg_MismoDC_Codigo":  0,
+    "Powercfg_TrasMismo":  {
+                               "AC":  0,
+                               "DC":  2
+                           },
+    "Powercfg_CambioDC":  "",
+    "Powercfg_CambioDC_Codigo":  0,
+    "Powercfg_TrasCambio":  {
+                                "AC":  0,
+                                "DC":  0
+                            },
+    "Powercfg_CambioEfectivo":  true,
+    "Powercfg_Restaurado":  {
+                                "AC":  0,
+                                "DC":  2
+                            },
+    "Powercfg_IgualQueAlInicio":  true
+}

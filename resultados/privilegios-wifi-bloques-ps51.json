@@ -1,0 +1,28 @@
+﻿{
+    "Fecha":  "2026-12-01T01:38:09",
+    "Version":  "5.1.26100.9818",
+    "Elevado":  false,
+    "RealesAbiertosAutomaticos":  0,
+    "CrearSinElevar":  "Se agregó el perfil PRUEBA GUIA a la interfaz Wi-Fi.",
+    "CrearCodigo":  0,
+    "Inicial":  "modo=auto; aleatorizacion=sin elemento",
+    "B097":  {
+                 "Archivo":  "b097_L2211.ps1",
+                 "Codigo":  0,
+                 "Salida":  "Pasando a manual: PRUEBA GUIA | Perfil \"PRUEBA GUIA\" en la interfaz \"Wi-Fi\" actualizado correctamente."
+             },
+    "B097_Despues":  "modo=manual; aleatorizacion=sin elemento",
+    "B099":  {
+                 "Archivo":  "b099_L2238.ps1",
+                 "Codigo":  0,
+                 "Salida":  "Perfil \"PRUEBA GUIA\" en la interfaz \"Wi-Fi\" actualizado correctamente."
+             },
+    "B099_Despues":  "modo=manual; aleatorizacion=enable=true seed=False",
+    "B077":  {
+                 "Archivo":  "b077_L1841.ps1",
+                 "Codigo":  0,
+                 "Salida":  "Se ha eliminado el perfil \"PRUEBA GUIA\" de la interfaz \"Wi-Fi\"."
+             },
+    "B077_Despues":  "NO EXISTE",
+    "PerfilesRealesIntactos":  true
+}

@@ -1,0 +1,37 @@
+﻿{
+    "Fecha":  "2026-12-01T01:35:27",
+    "Version":  "5.1.26100.9818",
+    "HuellaAntes":  {
+                        "Perfiles":  30,
+                        "Hash":  "C818AA835D30CAAFF2DE7F4E6F6D2BD421805A7D01F9FDD3CB1762EEEB1C34A8"
+                    },
+    "RealesAbiertosAutomaticos":  0,
+    "CrearSalida":  "Se agreg├│ el perfil PRUEBA GUIA a la interfaz Wi-Fi.",
+    "CrearCodigo":  0,
+    "FicticioCreado":  {
+                           "Existe":  true,
+                           "Conexion":  "auto",
+                           "Autenticacion":  "open",
+                           "XmlAleatorizacion":  null
+                       },
+    "ParteUsuarioCompletada":  true,
+    "FicticioTrasUsuario":  {
+                                "Existe":  false
+                            },
+    "B097":  "NO EJECUTADO: hay perfiles reales abiertos y automaticos o falta el ficticio",
+    "B099_Salida":  "No se encuentra el perfil \"PRUEBA GUIA\" en ninguna interfaz.",
+    "B099_Codigo":  1,
+    "B099_Despues":  {
+                         "Existe":  false
+                     },
+    "B077_Codigo":  0,
+    "B077_Salida":  "No se encuentra el perfil \"PRUEBA GUIA\" en ninguna interfaz.",
+    "FicticioFinal":  {
+                          "Existe":  false
+                      },
+    "HuellaDespues":  {
+                          "Perfiles":  30,
+                          "Hash":  "C818AA835D30CAAFF2DE7F4E6F6D2BD421805A7D01F9FDD3CB1762EEEB1C34A8"
+                      },
+    "PerfilesRealesIntactos":  true
+}
