@@ -1,4 +1,4 @@
-param([string]$Carpeta)
+﻿param([string]$Carpeta)
 $errores = 0
 foreach ($f in Get-ChildItem -Path $Carpeta -Filter '*.ps1' | Sort-Object Name) {
     $tok = $null; $err = $null

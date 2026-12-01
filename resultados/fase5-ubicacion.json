@@ -1,0 +1,13 @@
+﻿{
+    "Fecha":  "2026-12-01T02:36:15",
+    "ClaveExiste":  true,
+    "ValorOriginal":  "Allow",
+    "AntesLineasSSID":  2,
+    "DuranteLineasSSID":  2,
+    "DuranteMensaje":  [
+                           "Actualmente hay 2 redes visibles."
+                       ],
+    "ValorFinal":  "Allow",
+    "Restaurado":  true,
+    "DespuesLineasSSID":  2
+}

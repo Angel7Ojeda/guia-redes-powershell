@@ -1,0 +1,20 @@
+﻿{
+    "PaginaOEM":  850,
+    "IpconfigFlushdns":  "La operación solicitada requiere elevación.",
+    "PingDF":  "Es necesario fragmentar el paquete pero se especificó DF.",
+    "NetstatB":  "La operación solicitada requiere elevación.",
+    "UTF8SinBOM_PS51":  "canciÃƒÂ³n",
+    "UTF8SinBOM_PS7":  "canciÃ³n",
+    "IWRSinBasicParsing_PS51_NoInteractivo":  "Windows PowerShell se encuentra en modo no interactivo. Las funciones de lectura y confirmación no están disponibles.",
+    "OUI_IEEERegistrationAuthority":  443,
+    "MUI_Ubicacion":  "netshell.dll.mui: :Vea las redes inalámbricas disponibles desde su ubicación",
+    "MUI_Ubicacion_Ingles":  [
+                                 "wlancfg.dll.mui: ǜNetwork shell commands need location permission to access WLAN information. Turn on Location services on the Location page in P",
+                                 "wlancfg.dll.mui: RI above.\n\nȶNetwork shell commands need location permission to access WLAN information. Turn on Location services on the Location page in P"
+                             ],
+    "WindowsTerminal":  "1.25.3131.0",
+    "WT_AvisoPegar":  "no encontrada",
+    "BlocDeNotas":  "11.2609.11.0",
+    "Notepad_UTF8BOM":  "no encontrada",
+    "Notepad_Codificacion":  "no encontrada"
+}

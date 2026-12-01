@@ -1,4 +1,4 @@
-# Pruebas de la lógica portable de la guía (sin cmdlets exclusivos de Windows)
+﻿# Pruebas de la lógica portable de la guía (sin cmdlets exclusivos de Windows)
 $fallos = 0
 function Prueba($nombre, $obtenido, $esperado) {
     if ("$obtenido" -ceq "$esperado") { "OK   $nombre" }

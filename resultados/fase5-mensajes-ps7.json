@@ -1,0 +1,24 @@
+{
+  "Version": "7.7.0",
+  "Idioma": "es-ES",
+  "PoliticaEjecucion": "SecurityError: El archivo C:\\Users\\<X>\\AppData\\Local\\Temp\\fase5-7efe3f1c8afd440685a584400c77764b\\prueba.ps1 no se puede cargar porque la ejecución de scripts está deshabilitada en este sistema. Para obtener más información, consulte about_Execution_Policies en https://go.microsoft.com/fwlink/?LinkID=135170.",
+  "ElseHuerfano": "El término \"else\" no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe la ortografía del nombre o, si se incluyó una ruta de acceso, compruebe que la ruta de acceso es correcta e inténtelo de nuevo.",
+  "TLS": "sin error",
+  "GetHostEntry": "Excepción al llamar a \"GetHostEntry\" con \"1\" argumentos: \"Host desconocido.\"",
+  "TXT_Router": "microsoft.com : Paquete DNS erróneo.",
+  "TXT_1111": "sin error (62 registros)",
+  "Denegado_ipconfigFlush": "La operaci�n solicitada requiere elevaci�n.",
+  "Denegado_netstatB": "La operaci�n solicitada requiere elevaci�n.",
+  "Denegado_NetFirewallRule": "Acceso denegado.",
+  "Denegado_Get_WindowsCapability": "La operación solicitada requiere elevación.",
+  "Netsh_PerfilTodosUsuarios": 31,
+  "Netsh_AllUserProfile": 0,
+  "Netsh_TituloClave": [
+    "Clave de seguridad",
+    "Contenido de la clave"
+  ],
+  "Http401": "Sin respuesta web: El código de estado de la respuesta no indica un resultado correcto: 401 (Unauthorized).",
+  "PingDF": "Es necesario fragmentar el paquete pero se especific� DF.",
+  "UTF8SinBOM": "canción",
+  "IWRSinBasicParsing": "Invoke-WebRequest: Host desconocido. sin aviso"
+}

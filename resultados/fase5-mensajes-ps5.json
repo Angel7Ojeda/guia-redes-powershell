@@ -1,0 +1,24 @@
+﻿{
+    "Version":  "5.1.26100.9818",
+    "Idioma":  "es-ES",
+    "PoliticaEjecucion":  "No se puede cargar el archivo C:\\Users\\\u003cX\u003e\\AppData\\Local\\Temp\\fase5-1f1fbfebdde84188b33914de72f5fdc5\\prueba.ps1 porque la ejecución de scripts está deshabilitada en este sistema. Para obtener más información, consulta el tema about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170. + CategoryInfo : SecurityError: (:) [], ParentContainsErrorRecordException + FullyQualifiedErrorId : UnauthorizedAccess",
+    "ElseHuerfano":  "El término \u0027else\u0027 no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo.",
+    "TLS":  "Anulada la solicitud: No se puede crear un canal seguro SSL/TLS.",
+    "GetHostEntry":  "Excepción al llamar a \"GetHostEntry\" con los argumentos \"1\": \"Host desconocido\"",
+    "TXT_Router":  "microsoft.com : Paquete DNS erróneo",
+    "TXT_1111":  "sin error (62 registros)",
+    "Denegado_ipconfigFlush":  "La operaci�n solicitada requiere elevaci�n.",
+    "Denegado_netstatB":  "La operaci�n solicitada requiere elevaci�n.",
+    "Denegado_NetFirewallRule":  "Acceso denegado.",
+    "Denegado_Get_WindowsCapability":  "La operación solicitada requiere elevación.",
+    "Netsh_PerfilTodosUsuarios":  31,
+    "Netsh_AllUserProfile":  0,
+    "Netsh_TituloClave":  [
+                              "Clave de seguridad",
+                              "Contenido de la clave"
+                          ],
+    "Http401":  "Sin respuesta web: Error en el servidor remoto: (401) No autorizado.",
+    "PingDF":  "Es necesario fragmentar el paquete pero se especific� DF.",
+    "UTF8SinBOM":  "canciÃƒÂ³n",
+    "IWRSinBasicParsing":  "Invoke-WebRequest : No se puede resolver el nombre remoto: \u0027www.example.com\u0027 En línea: 1 Carácter: 1 + Invoke-WebRequest -Uri \u0027https://www.example.com\u0027 | Out-Null; \u0027sin avi ... + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ + CategoryInfo : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc eption + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand sin aviso"
+}

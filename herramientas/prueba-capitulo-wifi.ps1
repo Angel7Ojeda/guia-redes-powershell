@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $fallos = 0
 function Prueba($n, $ok) { if ($ok) { "OK    $n" } else { $script:fallos++; "FALLO $n" } }
 $dir = Split-Path $PSCommandPath
