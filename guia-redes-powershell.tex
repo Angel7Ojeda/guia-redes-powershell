@@ -516,9 +516,11 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 	\paragraph{Indicador de privilegios} Cada bloque de órdenes va precedido de una etiqueta que indica cómo debe abrirse PowerShell:
 
 	\begin{itemize}
-		\item \usuario{} La orden funciona en una consola normal. No hace falta (ni conviene) elevar privilegios.
-		\item \admin{} La orden modifica la configuración del sistema o lee información protegida, por lo que exige una consola abierta con \emph{Ejecutar como administrador} (sección~\ref{sec:admin}). En una consola normal fallará con «Acceso denegado».
+		\item \usuario{} La orden funciona en una consola normal. No hace falta (ni conviene) elevar privilegios. Algunas de estas órdenes cambian ajustes del equipo (perfiles Wi-Fi, ahorro de energía, concesión DHCP): Windows las permite sin elevar.
+		\item \admin{} La orden modifica la configuración del sistema o lee información protegida, por lo que exige una consola abierta con \emph{Ejecutar como administrador} (sección~\ref{sec:admin}). En una consola normal fallará con un error de permisos; el texto depende de la orden: «Acceso denegado», «La operación solicitada requiere elevación» o, en los cmdlets que usan CIM, «El cliente no tenía acceso disponible a un recurso CIM».
 	\end{itemize}
+
+	Las etiquetas se comprobaron en Windows 11 con una cuenta de administrador y una consola sin elevar, que es la configuración habitual en un equipo doméstico. En una cuenta de usuario estándar no se han comprobado.
 
 	\paragraph{Valores que debe cambiar} Cuando un bloque necesita un dato suyo (una IP, una MAC, el nombre de una interfaz), ese dato se asigna en la primera línea a una variable y se marca con el comentario \texttt{\# <- cambie este valor}. Basta con editar esa línea; el resto del bloque no se toca.
 
@@ -1001,7 +1003,7 @@ Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private
 	
 	Si el equipo obtuvo una dirección incorrecta o quiere forzar que el router le asigne una nueva, renueve la concesión DHCP. Durante unos segundos se perderá la conexión, así que no lo haga desde una sesión remota.
 	
-	\requiere{\admin}{Liberar y renovar la dirección por DHCP}
+	\requiere{\usuario}{Liberar y renovar la dirección por DHCP}
 	\begin{lstlisting}
 ipconfig /release
 ipconfig /renew
@@ -1835,9 +1837,9 @@ Remove-Item -Path $carpeta -Recurse -Force
 	
 	\cmd{netsh} escribe los archivos en su carpeta de trabajo, que PowerShell fija en la ubicación actual; por eso el bloque entra en la carpeta temporal con \cmd{Push-Location} en lugar de pasar la ruta como argumento, lo que evita problemas con nombres de usuario que contienen espacios.
 	
-	Para borrar un perfil cuyo nombre lleva espacios, el símbolo de \emph{detención del análisis} \texttt{-{}-\%} hace que PowerShell entregue el resto de la línea a \cmd{netsh} tal cual, con las comillas intactas:
+	Para borrar un perfil cuyo nombre lleva espacios, el símbolo de \emph{detención del análisis} \texttt{-{}-\%} hace que PowerShell entregue el resto de la línea a \cmd{netsh} tal cual, con las comillas intactas. Tampoco hace falta ser Administrador: en las pruebas, una consola normal borró un perfil guardado para todos los usuarios.
 	
-	\requiere{\admin}{Eliminar un perfil Wi-Fi guardado}
+	\requiere{\usuario}{Eliminar un perfil Wi-Fi guardado}
 	\begin{lstlisting}
 netsh --% wlan delete profile name="Red antigua"
 \end{lstlisting}
@@ -2118,7 +2120,7 @@ $ajuste = '12bbebe6-58d6-4636-95bb-3217ef867c1a' # modo de ahorro de energía
 powercfg /query SCHEME_CURRENT $grupo $ajuste
 \end{lstlisting}
 
-	\requiere{\admin}{Máximo rendimiento con corriente y con batería}
+	\requiere{\usuario}{Máximo rendimiento con corriente y con batería}
 	\begin{lstlisting}
 $grupo = '19cbb8fa-5279-450e-9fac-8a3d5fedd0c1'
 $ajuste = '12bbebe6-58d6-4636-95bb-3217ef867c1a'
@@ -2207,7 +2209,7 @@ Remove-Item -Path $carpeta -Recurse -Force
 
 	Los valores de \val{Seguridad} son los del esquema de perfiles de Windows: \val{WPA3SAE} (WPA3-Personal), \val{WPA2PSK} (WPA2-Personal), \val{OWE} (red abierta cifrada, \emph{Enhanced Open}), \val{open} (abierta sin cifrar) y, en redes de empresa, \val{WPA2} o \val{WPA3ENT}. Para cada perfil abierto, lo prudente es borrarlo (sección~\ref{sec:wifi}) o pasarlo a conexión manual. El bloque siguiente hace lo segundo con todos los perfiles abiertos que se conectan solos:
 
-	\requiere{\admin}{Pasar a conexión manual todos los perfiles abiertos}
+	\requiere{\usuario}{Pasar a conexión manual todos los perfiles abiertos}
 	\begin{lstlisting}
 $carpeta = Join-Path $env:TEMP ('perfiles-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $carpeta | Out-Null
@@ -2234,7 +2236,7 @@ Remove-Item -Path $carpeta -Recurse -Force
 netsh wlan show randomization
 \end{lstlisting}
 
-	\requiere{\admin}{MAC aleatoria nueva cada día para un perfil}
+	\requiere{\usuario}{MAC aleatoria nueva cada día para un perfil}
 	\begin{lstlisting}
 $perfil = 'Red del aeropuerto' # <- nombre según netsh wlan show profiles
 netsh wlan set profileparameter name="$perfil" randomization=daily
@@ -2468,7 +2470,7 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 		\cmd{Set-DnsClientServerAddress} & Cambiar servidores DNS & Admin.\\
 		\cmd{Get-NetConnectionProfile} & Perfil público o privado & Usuario\\
 		\cmd{Set-NetConnectionProfile} & Cambiar el perfil de red & Admin.\\
-		\cmd{ipconfig /release}, \cmd{/renew} & Renovar la concesión DHCP & Admin.\\
+		\cmd{ipconfig /release}, \cmd{/renew} & Renovar la concesión DHCP & Usuario\\
 		\multicolumn{3}{l}{\textbf{\color{acento}Descubrimiento e identificación}}\\*
 		\cmd{Get-NetNeighbor -AddressFamily IPv4} & Caché de vecinos (ARP) & Usuario\\
 		\cmd{Remove-NetNeighbor} & Vaciar la caché de vecinos & Admin.\\
@@ -2508,9 +2510,10 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 		\cmd{netsh wlan show interfaces} & Señal, canal y velocidad del enlace & Usuario\\
 		\cmd{netsh wlan show networks mode=bssid} & Redes cercanas y sus canales & Usuario\\
 		\cmd{curl.exe -w \%\{speed\_download\}} & Velocidad real & Usuario\\
-		\cmd{powercfg /setdcvalueindex} & Ahorro de energía del Wi-Fi & Admin.\\
+		\cmd{powercfg /setdcvalueindex} & Ahorro de energía del Wi-Fi & Usuario\\
 		\cmd{netsh wlan set autoconfig} & Búsquedas en segundo plano & Admin.\\
-		\cmd{netsh wlan set profileparameter} & Conexión manual, MAC aleatoria & Admin.\\*
+		\cmd{netsh wlan set profileparameter} & Conexión manual, MAC aleatoria & Usuario\\
+		\cmd{netsh wlan delete profile} & Borrar un perfil Wi-Fi & Usuario\\*
 		\cmd{netsh wlan add filter} & Bloquear una red por su nombre & Admin.\\
 	\end{longtable}
 	\endgroup
@@ -2521,7 +2524,7 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 	
 	\begin{errores}
 		«No se puede cargar el archivo\ldots{} la ejecución de scripts está deshabilitada» & Política de ejecución \val{Restricted} & \cmd{Set-ExecutionPolicy -Scope CurrentUser RemoteSigned} (sección~\ref{sec:scripts})\\*
-		«Acceso denegado» o \val{0x80070005} & La orden requiere privilegios & Abra PowerShell como Administrador (sección~\ref{sec:admin})\\
+		«Acceso denegado», «La operación solicitada requiere elevación» o \val{0x80070005} & La orden requiere privilegios & Abra PowerShell como Administrador (sección~\ref{sec:admin})\\
 		La consola muestra \cont{} y no hace nada & Instrucción incompleta o falta un \tecla{Intro} final & Pulse \tecla{Intro} en la línea vacía o cancele con \tecla{Ctrl}+\tecla{C} (sección~\ref{sec:continuacion})\\
 		Error «El término \texttt{'else'} no se reconoce\ldots» al pegar & Pegado línea a línea con \texttt{else} en su propia línea & Pegue con \tecla{Ctrl}+\tecla{V} o escriba \texttt{\} else \{} en una línea\\
 		\cmd{netsh wlan} pide permiso de ubicación & Windows 11 24H2 o posterior con la ubicación desactivada & Active la ubicación en Privacidad y seguridad\\
