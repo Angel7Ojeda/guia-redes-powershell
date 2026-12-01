@@ -21,6 +21,8 @@ Abra un *issue* con la plantilla «Error en un comando» o «Propuesta de mejora
 6. Anote el cambio en la sección «Sin publicar» de `CHANGELOG.md`.
 7. Haga commit, suba la rama y abra una solicitud de cambios. GitHub Actions compila la guía y ejecuta las pruebas de humo en Ubuntu y en Windows antes de integrar.
 
+La rama `main` está protegida: los cambios entran solo mediante solicitudes de cambios con las dos comprobaciones de «Compilar y probar» en verde, y no se puede forzar su historial ni borrarla. Las etiquetas `v*` no se pueden mover ni borrar, y las versiones publicadas son inmutables. Los commits y las etiquetas del mantenedor se firman con SSH.
+
 ## Convenciones de la guía
 
 - **Etiqueta de privilegios.** Cada bloque ejecutable va precedido de `\requiere{\usuario}{…}` o `\requiere{\admin}{…}`. La etiqueta se comprueba: `\usuario` si el bloque funciona en una consola normal y `\admin` si en ella falla por permisos.

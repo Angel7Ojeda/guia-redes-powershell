@@ -4,7 +4,7 @@ Material de la verificación descrita en [`../auditoria.md`](../auditoria.md), h
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `resultados/` | JSON de cada fase. Solo contienen estados, recuentos, comprobaciones booleanas y huellas (hash), nunca salidas de órdenes, direcciones IP o MAC, nombres de redes ni claves. Los del banco final son `fase6-banco-usuario.json` y `fase6-banco-admin.json` |
+| `resultados/` | JSON de cada fase. Solo contienen estados, recuentos y comprobaciones booleanas, nunca salidas de órdenes, direcciones IP o MAC, nombres de redes ni claves. Los campos `…Huella` se publican como `redactado` (véase «Privacidad» en `../auditoria.md`). Los del banco final son `fase6-banco-usuario.json` y `fase6-banco-admin.json` |
 | `resultados-previos/` | Resultados de la primera ejecución del banco, anterior a la verificación (solo PowerShell 5.1) |
 | `scripts/` | Scripts que produjeron esos resultados, tal como se usaron. Los patrones de número de bloque corresponden a la numeración de cada fase y esperan los bloques extraídos en `build/bloques` |
 

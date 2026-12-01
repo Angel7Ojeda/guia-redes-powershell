@@ -26,7 +26,9 @@ Verificación de la guía (`src/guia-redes-powershell.tex`) en un equipo real. T
 6. **Fase 5.** Cada mensaje citado provocado de forma inocua en 5.1 y en 7, o buscado en los recursos de Windows en español cuando no podía provocarse.
 7. **Fase 6.** Correcciones en el `.tex`, nuevas versiones de los bloques probadas antes de darlas por buenas, banco regenerado y ejecutado completo, compilación final y revisión visual de las páginas modificadas en PNG.
 
-**Privacidad.** Los resultados solo contienen estados, recuentos, comprobaciones booleanas y huellas. Antes de cada commit se comprobó que ningún JSON contiene el usuario, el nombre del equipo, IP o MAC locales, el SSID ni nombres de perfiles. Las capturas de pantalla usadas en la comparación de velocidad muestran la IP pública y no se incluyen en el repositorio.
+**Privacidad.** Los resultados solo contienen estados, recuentos y comprobaciones booleanas. Antes de cada commit se comprobó que ningún JSON contiene el usuario, el nombre del equipo, IP o MAC locales, el SSID ni nombres de perfiles. Las capturas de pantalla usadas en la comparación de velocidad muestran la IP pública y no se incluyen en el repositorio.
+
+Durante la verificación, los estados de la red se compararon mediante huellas (hash) de la IP, la puerta de enlace y los DNS. Una auditoría previa a la publicación detectó que un hash simple de una dirección IPv4 se puede revertir por fuerza bruta, así que esos valores se sustituyeron por `redactado` en todo el historial del repositorio; el resultado de cada comparación consta en los campos booleanos (`Restaurado`, `TodoIgual`…). Los scripts calculan ahora las huellas con HMAC-SHA256 y una clave aleatoria que solo existe en el equipo donde se ejecutan. La auditoría de todo el historial (164 versiones de archivos en 23 commits) no encontró el nombre del equipo, rutas con el usuario, direcciones IP o MAC, el SSID, los nombres de los perfiles Wi-Fi ni el correo.
 
 ## Resultado por bloque
 
