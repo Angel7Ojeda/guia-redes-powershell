@@ -1244,7 +1244,7 @@ try {
 }
 \end{lstlisting}
 	
-	\paragraph{Consulta sin conexión} Para identificar muchas MAC, o sin depender de un servicio externo, descargue una vez la lista oficial del IEEE (unos 4 MB en formato CSV) y consúltela localmente. Se indica el agente de usuario completo de un navegador porque el servidor del IEEE rechaza muchas descargas automáticas: en las pruebas, respondió con el error 418 a ocho de nueve descargas con el valor genérico \val{Mozilla/5.0} y aceptó las seis que llevaban el agente completo. \opt{-UseBasicParsing} evita la pregunta de seguridad que \ps{} 5.1 muestra desde diciembre de 2025 al usar \cmd{Invoke-WebRequest} sin ese parámetro.
+	\paragraph{Consulta sin conexión} Para identificar muchas MAC, o sin depender de un servicio externo, descargue una vez la lista oficial del IEEE (unos 4 MB en formato CSV) y consúltela localmente. Se indica el agente de usuario completo de un navegador porque el servidor del IEEE rechaza muchas descargas automáticas: en las pruebas, respondió con el error 418 a ocho de nueve descargas con el valor genérico \val{Mozilla/5.0} y aceptó las diez que llevaban el agente completo. \opt{-UseBasicParsing} evita la pregunta de seguridad que \ps{} 5.1 muestra desde diciembre de 2025 al usar \cmd{Invoke-WebRequest} sin ese parámetro.
 	
 	\requiere{\usuario}{Descargar la lista de prefijos del IEEE (una sola vez)}
 	\begin{lstlisting}
