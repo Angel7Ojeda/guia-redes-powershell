@@ -84,6 +84,8 @@ CHK75 = """$__x = @(Get-ChildItem -Path $carpeta -Filter '*.xml' -ErrorAction Ig
 $__k = @($__x | Where-Object { $_.WLANProfile.MSM.security.sharedKey.protected -eq 'false' }).Count
 Remove-Item -Path $carpeta -Recurse -Force -ErrorAction Ignore
 "perfiles=$($__x.Count) claves_en_claro=$__k\""""
+RX0 = "$__rx0 = (Get-NetAdapterStatistics | Measure-Object ReceivedBytes -Sum).Sum"
+RXMB = "(((Get-NetAdapterStatistics | Measure-Object ReceivedBytes -Sum).Sum - $__rx0) / 1MB)"
 GW = "'__GW__'"
 IP_RE = r"'(\d{1,3}\.){3}\d{1,3}'"
 
@@ -124,7 +126,7 @@ usuario = [
     t(31, esperado='denegado', nota='Prueba sin elevar: debe fallar por permisos'),
     t(32, check='$todas.Count -ge 2', timeout=150),
     t(33, subs=[(USERP + " 'vecinos-referencia.csv'", "Join-Path '__TMP__' 'vecinos-referencia.csv'")],
-      check='(Import-Csv -Path $base).Count -ge 1'),
+      check='@(Import-Csv -Path $base).Count -ge 1'),
     t(34, subs=[(USERP + " 'vecinos-referencia.csv'", "Join-Path '__TMP__' 'vecinos-referencia.csv'")]),
     t(35, subs=[("'192.168.1.20'", GW)], nota='IP de ejemplo sustituida por la puerta de enlace'),
     t(36, timeout=240),
@@ -169,7 +171,6 @@ usuario = [
     t(78), t(79, timeout=60, check="$__txt -match 'kbit'"),
     t(80, subs=[(USERP + " 'captura.etl'", "Join-Path '__TMP__' 'captura.etl'"), ('-i 192.168.1.20', '-i __GW__')],
       esperado='denegado', motores='51'),
-    extra('LIMPIEZA-PKTMON', 'Limpieza: detener pktmon si quedo activo', 'pktmon stop | Out-Null', motores='51'),
     t(82), t(83, check="$__txt -match 'dns .*tcp .*tls'"),
     omit(84, 'Reinicia el adaptador y corta la conexion'),
     omit(85, 'Restablece la pila de red y exige reiniciar Windows'),
@@ -179,15 +180,17 @@ usuario = [
     t('Capacidades del adaptador Wi-Fi'),
     t('Estado del enlace Wi-Fi y señal en dBm aproximados', check="$__txt -match 'dBm'"),
     t('Puntos de acceso cercanos por banda y canal', check='$redes.Count -ge 1'),
-    t('Velocidad de bajada (25 MB) y de subida (10 MB)', timeout=180,
+    t('Velocidad de bajada y de subida (25 MB)', timeout=180,
       check="$__txt -match 'Bajada: [0-9.,]+ Mbit/s' -and $__txt -match 'Subida: [0-9.,]+ Mbit/s'"),
     t('Prueba de bufferbloat: latencia en reposo y durante cuatro descargas', timeout=180,
-      check='$reposo -gt 0 -and $bajo -gt 0', nota='Descarga unos 400 MB'),
+      prep=RX0, check='$reposo -gt 0 -and $bajo -gt 0 -and ' + RXMB + ' -gt 50',
+      nota='Descarga hasta 400 MB; comprueba que llegaron mas de 50 MB durante la prueba'),
     t('Consultar el ahorro de energía del adaptador Wi-Fi'),
     omit('Máximo rendimiento con corriente y con batería', 'Cambia el plan de energia; probar con restauracion y con permiso'),
     t('Desactivar y reactivar la búsqueda de redes en el adaptador Wi-Fi', esperado='denegado',
       nota='Sin elevar; si funcionara, la ultima linea lo deja como estaba'),
-    t('Propiedades avanzadas y de energía del adaptador Wi-Fi'),
+    t('Propiedades avanzadas del adaptador Wi-Fi'),
+    omit('Opciones de energía del adaptador Wi-Fi', 'Requiere elevacion; se prueba en la fase de administrador'),
     t('Auditoría de seguridad de los perfiles Wi-Fi guardados', check='-not (Test-Path $carpeta)'),
     omit('Pasar a conexión manual todos los perfiles abiertos', 'Cambia perfiles Wi-Fi guardados; probar con permiso'),
     t('Estado de la aleatorización de MAC'),
@@ -233,7 +236,8 @@ admin = [
       nota='Desactiva y reactiva en el acto; la conexion se mantiene'),
     t('Ver, añadir y quitar un filtro de bloqueo',
       check="-not ((netsh wlan show filters) -match 'Red sospechosa')"),
-    t(2, subs=[('-Verb RunAs', "-Verb RunAs -ArgumentList '-NoProfile -Command exit' -Wait")],
+    t('Opciones de energía del adaptador Wi-Fi', check="$__txt.Trim().Length -gt 0"),
+    t(2,subs=[('-Verb RunAs', "-Verb RunAs -ArgumentList '-NoProfile -Command exit' -Wait")],
       motores='51', nota='Abre y cierra al instante una consola elevada'),
 ]
 
