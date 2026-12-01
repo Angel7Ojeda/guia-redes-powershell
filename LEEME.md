@@ -6,7 +6,9 @@ Descomprima esta carpeta en su equipo (por ejemplo, en `Documentos\guia-redes-po
 
 | Carpeta o archivo | Qué contiene |
 |---|---|
-| `guia-redes-powershell.tex` / `.pdf` | Guía actual (101 bloques PowerShell, 57 páginas), con el capítulo de velocidad y seguridad Wi-Fi |
+| `guia-redes-powershell.tex` / `.pdf` | Guía verificada y corregida (102 bloques PowerShell, 58 páginas), con el capítulo de velocidad y seguridad Wi-Fi |
+| `INFORME-VERIFICACION.md` | Resultado de la verificación en Windows 11 (5.1 y 7): tabla por bloque, correcciones y lo que no se pudo probar |
+| `latexmkrc` | Configuración de compilación (`latexmk` desde la raíz; salida en `build/`) |
 | `pruebas/` | `pruebas-guia-red.ps1`: banco de pruebas autónomo generado desde el `.tex` (fase de usuario y de administrador). Escribe `resultados-usuario.json` y `resultados-admin.json` junto a sí mismo |
 | `herramientas/` | Generador del banco, extracción y análisis de bloques, y scripts de diagnóstico de cada fase (ver abajo) |
 | `referencia/` | `guia-v1.0-86-bloques.tex`: versión 1.0, que el generador usa para traducir los números antiguos de bloque |
@@ -29,5 +31,13 @@ Descomprima esta carpeta en su equipo (por ejemplo, en `Documentos\guia-redes-po
 | `diag-admin-fase1.ps1` | Fase 1: `Get-NetAdapterPowerManagement` elevado (solo lectura) |
 | `diag-wifi-fase2.ps1`, `escanear-wifi.ps1` | Fase 2: análisis de la salida real de `netsh` (bloques 88, 89, 96) y escaneo Wi-Fi previo |
 | `prueba-wifi-privilegios*.ps1`, `prueba-wifi-bloques-sin-elevar.ps1` | Fase 2: etiquetas de privilegio sobre el perfil ficticio `PRUEBA GUIA`, con restauración |
+| `estado-red.ps1`, `fase3-*.ps1` | Fase 3: bloques que cambian la configuración (estado guardado, cambio, restauración y comparación por huellas) |
+| `fase5-*.ps1` | Fase 5: mensajes citados, provocados de forma inocua o buscados en los recursos de Windows |
+| `fase6-*.ps1` | Fase 6: pruebas de los bloques corregidos (sin elevar y elevado) |
+| `compilar.sh` | Compila la guía con `latexmk` en WSL y resume el registro (`sh herramientas/compilar.sh`) |
+| `construir_banco.py` | Genera e incrusta el banco en un paso: `python herramientas/construir_banco.py guia-redes-powershell.tex pruebas/pruebas-guia-red.ps1` |
+| `reconstruir_pdf.py` | Reconstruye los bloques desde el PDF y los compara con el `.tex` (fase 4) |
+| `informe_tabla.py` | Genera la tabla por bloque de `INFORME-VERIFICACION.md` |
+| `paginas_cambiadas.py`, `paginas_png.sh` | Localizan páginas del PDF por su texto y las renderizan en PNG para revisarlas |
 
 Los resultados no contienen salidas de órdenes: solo estados, errores (anonimizados) y comprobaciones.
