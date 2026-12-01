@@ -1,0 +1,38 @@
+﻿[
+    {
+        "Momento":  "inicio (resto del bloque 67)",
+        "IPv4-ActiveStore":  "m=35 auto=Enabled",
+        "IPv4-PersistentStore":  "m=10 auto=Enabled",
+        "IPv6-ActiveStore":  "m=35 auto=Enabled",
+        "IPv6-PersistentStore":  "m=10 auto=Enabled",
+        "RegistroIPv4":  "10",
+        "Internet":  true
+    },
+    {
+        "Momento":  "tras reiniciar el adaptador",
+        "IPv4-ActiveStore":  "m=10 auto=Disabled",
+        "IPv4-PersistentStore":  "m= auto=",
+        "IPv6-ActiveStore":  "m=35 auto=Enabled",
+        "IPv6-PersistentStore":  "m=10 auto=Enabled",
+        "RegistroIPv4":  "-",
+        "Internet":  true
+    },
+    {
+        "Momento":  "tras quitar la metrica fija",
+        "IPv4-ActiveStore":  "m=35 auto=Enabled",
+        "IPv4-PersistentStore":  "m= auto=Enabled",
+        "IPv6-ActiveStore":  "m=35 auto=Enabled",
+        "IPv6-PersistentStore":  "m=10 auto=Enabled",
+        "RegistroIPv4":  "-",
+        "Internet":  true
+    },
+    {
+        "Momento":  "tras el segundo reinicio (estado final)",
+        "IPv4-ActiveStore":  "m=35 auto=Enabled",
+        "IPv4-PersistentStore":  "m= auto=",
+        "IPv6-ActiveStore":  "m=35 auto=Enabled",
+        "IPv6-PersistentStore":  "m=10 auto=Enabled",
+        "RegistroIPv4":  "-",
+        "Internet":  true
+    }
+]

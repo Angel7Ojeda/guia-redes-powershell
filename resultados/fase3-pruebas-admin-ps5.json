@@ -1,0 +1,140 @@
+﻿{
+    "Fecha":  "2026-12-01T01:48:46",
+    "Version":  "5.1.26100.9818",
+    "Elevado":  true,
+    "EstadoInicial":  {
+                          "DnsHuella":  "redactado",
+                          "DnsDePrueba":  false,
+                          "Perfil":  "Public",
+                          "Metrica":  35,
+                          "MetricaAuto":  "Enabled",
+                          "IPHuella":  "redactado",
+                          "IPOrigen":  "Dhcp",
+                          "PuertaHuella":  "redactado",
+                          "Adaptador":  "Up",
+                          "PowercfgAC":  0,
+                          "PowercfgDC":  2
+                      },
+    "B026":  {
+                 "Fijar":  {
+                               "Bloque":  "b026_L976.ps1",
+                               "Lineas":  "1,2,3",
+                               "Errores":  [
+
+                                           ],
+                               "IdError":  [
+
+                                           ],
+                               "CodigoSalida":  0,
+                               "Denegado":  false
+                           },
+                 "EfectoFijar":  true,
+                 "Restablecer":  {
+                                     "Bloque":  "b026_L976.ps1",
+                                     "Lineas":  "1,2,4",
+                                     "Errores":  [
+
+                                                 ],
+                                     "IdError":  [
+
+                                                 ],
+                                     "CodigoSalida":  0,
+                                     "Denegado":  false
+                                 },
+                 "Restaurado":  true
+             },
+    "B028":  {
+                 "PerfilAntes":  "Public",
+                 "Marcar":  {
+                                "Bloque":  "b028_L998.ps1",
+                                "Lineas":  "1",
+                                "Errores":  [
+
+                                            ],
+                                "IdError":  [
+
+                                            ],
+                                "CodigoSalida":  0,
+                                "Denegado":  false
+                            },
+                 "PerfilTras":  "Private",
+                 "Restaurado":  true
+             },
+    "B067_Literal":  {
+                         "Bloque":  "b067_L1722.ps1",
+                         "Lineas":  "1",
+                         "Errores":  [
+                                         "No se encontraron objetos MSFT_NetIPInterface cuya propiedad \u0027InterfaceAlias\u0027 sea igual a \u0027Ethernet\u0027. Compruebe el valor de la propiedad e inténtelo de nuevo."
+                                     ],
+                         "IdError":  [
+                                         "CmdletizationQuery_NotFound_InterfaceAlias,Set-NetIPInterface"
+                                     ],
+                         "CodigoSalida":  0,
+                         "Denegado":  false
+                     },
+    "B067":  {
+                 "Fijar":  {
+                               "Bloque":  "b067_L1722.ps1",
+                               "Lineas":  "1",
+                               "Errores":  [
+
+                                           ],
+                               "IdError":  [
+
+                                           ],
+                               "CodigoSalida":  0,
+                               "Denegado":  false
+                           },
+                 "MetricaTras":  10,
+                 "AutoTras":  "Disabled",
+                 "Restaurar":  {
+                                   "Bloque":  "b067_L1722.ps1",
+                                   "Lineas":  "2",
+                                   "Errores":  [
+
+                                               ],
+                                   "IdError":  [
+
+                                               ],
+                                   "CodigoSalida":  0,
+                                   "Denegado":  false
+                               },
+                 "MetricaFinal":  35,
+                 "AutoFinal":  "Enabled",
+                 "Restaurado":  true
+             },
+    "B093":  {
+                 "Ejecutar":  {
+                                  "Bloque":  "b093_L2122.ps1",
+                                  "Lineas":  "1,2,3,4,5",
+                                  "Errores":  [
+
+                                              ],
+                                  "IdError":  [
+
+                                              ],
+                                  "CodigoSalida":  0,
+                                  "Denegado":  false
+                              },
+                 "ACTras":  0,
+                 "DCTras":  0,
+                 "Restaurado":  true
+             },
+    "OpenSSH":  "OpenSSH.Client~~~~0.0.1.0 Installed",
+    "NetshWinsockAyuda":  1,
+    "NetshIntIpAyuda":  2,
+    "EstadoFinal":  {
+                        "DnsHuella":  "redactado",
+                        "DnsDePrueba":  false,
+                        "Perfil":  "Public",
+                        "Metrica":  35,
+                        "MetricaAuto":  "Enabled",
+                        "IPHuella":  "redactado",
+                        "IPOrigen":  "Dhcp",
+                        "PuertaHuella":  "redactado",
+                        "Adaptador":  "Up",
+                        "PowercfgAC":  0,
+                        "PowercfgDC":  2
+                    },
+    "TodoRestaurado":  true
+}

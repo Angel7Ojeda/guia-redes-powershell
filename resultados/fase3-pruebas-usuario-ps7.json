@@ -1,0 +1,140 @@
+{
+  "Fecha": "2026-12-01T01:47:54",
+  "Version": "7.7.0",
+  "Elevado": false,
+  "EstadoInicial": {
+    "DnsHuella": "redactado",
+    "DnsDePrueba": false,
+    "Perfil": "Public",
+    "Metrica": 35,
+    "MetricaAuto": "Enabled",
+    "IPHuella": "redactado",
+    "IPOrigen": "Dhcp",
+    "PuertaHuella": "redactado",
+    "Adaptador": "Up",
+    "PowercfgAC": 0,
+    "PowercfgDC": 2
+  },
+  "B026": {
+    "Fijar": {
+      "Bloque": "b026_L976.ps1",
+      "Lineas": "1,2,3",
+      "Errores": [
+        "El cliente no tenía acceso disponible a un recurso CIM.",
+        "El cliente no tenía acceso disponible a un recurso CIM."
+      ],
+      "IdError": [
+        "MI RESULT 2,Set-DnsClientServerAddress"
+      ],
+      "CodigoSalida": 0,
+      "Denegado": true
+    },
+    "EfectoFijar": false,
+    "Restablecer": {
+      "Bloque": "b026_L976.ps1",
+      "Lineas": "1,2,4",
+      "Errores": [
+        "El cliente no tenía acceso disponible a un recurso CIM.",
+        "El cliente no tenía acceso disponible a un recurso CIM."
+      ],
+      "IdError": [
+        "MI RESULT 2,Set-DnsClientServerAddress"
+      ],
+      "CodigoSalida": 0,
+      "Denegado": true
+    },
+    "Restaurado": true
+  },
+  "B028": {
+    "PerfilAntes": "Public",
+    "Marcar": {
+      "Bloque": "b028_L998.ps1",
+      "Lineas": "1",
+      "Errores": [
+        "Unable to set the NetworkCategory due to one of the following possible reasons: not running PowerShell elevated; the NetworkCategory cannot be changed from 'DomainAuthenticated'; user initiated change"
+      ],
+      "IdError": [
+        "MI RESULT 2,Set-NetConnectionProfile"
+      ],
+      "CodigoSalida": 0,
+      "Denegado": true
+    },
+    "PerfilTras": "Public",
+    "Restaurado": true
+  },
+  "B067_Literal": {
+    "Bloque": "b067_L1722.ps1",
+    "Lineas": "1",
+    "Errores": [
+      "No se encontraron objetos MSFT_NetIPInterface con la propiedad \"InterfaceAlias\" igual a \"Ethernet\".  Compruebe el valor de la propiedad y vuelva a intentarlo."
+    ],
+    "IdError": [
+      "CmdletizationQuery_NotFound_InterfaceAlias,Set-NetIPInterface"
+    ],
+    "CodigoSalida": 0,
+    "Denegado": false
+  },
+  "B067": {
+    "Fijar": {
+      "Bloque": "b067_L1722.ps1",
+      "Lineas": "1",
+      "Errores": [
+        "Acceso denegado.",
+        "Acceso denegado."
+      ],
+      "IdError": [
+        "Windows System Error 5,Set-NetIPInterface"
+      ],
+      "CodigoSalida": 0,
+      "Denegado": true
+    },
+    "MetricaTras": 35,
+    "AutoTras": "Enabled",
+    "Restaurar": {
+      "Bloque": "b067_L1722.ps1",
+      "Lineas": "2",
+      "Errores": [
+        "Acceso denegado.",
+        "Acceso denegado."
+      ],
+      "IdError": [
+        "Windows System Error 5,Set-NetIPInterface"
+      ],
+      "CodigoSalida": 0,
+      "Denegado": true
+    },
+    "MetricaFinal": 35,
+    "AutoFinal": "Enabled",
+    "Restaurado": true
+  },
+  "B093": {
+    "Ejecutar": {
+      "Bloque": "b093_L2122.ps1",
+      "Lineas": "1,2,3,4,5",
+      "Errores": [],
+      "IdError": [],
+      "CodigoSalida": 0,
+      "Denegado": false
+    },
+    "ACTras": 0,
+    "DCTras": 0,
+    "Restaurado": true
+  },
+  "OpenSSH": "ERROR: La operación solicitada requiere elevación.",
+  "NetshWinsockAyuda": 1,
+  "NetshIntIpAyuda": 2,
+  "EstadoFinal": {
+    "DnsHuella": "redactado",
+    "DnsDePrueba": false,
+    "Perfil": "Public",
+    "Metrica": 35,
+    "MetricaAuto": "Enabled",
+    "IPHuella": "redactado",
+    "IPOrigen": "Dhcp",
+    "PuertaHuella": "redactado",
+    "Adaptador": "Up",
+    "PowercfgAC": 0,
+    "PowercfgDC": 2
+  },
+  "TodoRestaurado": true
+}

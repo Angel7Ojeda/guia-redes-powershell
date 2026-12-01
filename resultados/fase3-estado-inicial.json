@@ -1,0 +1,30 @@
+﻿{
+    "Fecha":  "2026-12-01T01:44:36",
+    "Version":  "5.1.26100.9818",
+    "Adaptadores":  [
+                        "vEthernet (FSE HostVnic) [Up] fisico=False",
+                        "Wi-Fi [Up] fisico=True"
+                    ],
+    "AliasWifi":  "Wi-Fi",
+    "DnsFijos":  false,
+    "DnsNumero":  2,
+    "DnsHuella":  "redactado",
+    "DnsSonLosDePrueba":  false,
+    "DnsIPv6Huella":  "redactado",
+    "Perfil":  "Public",
+    "Metricas":  [
+                     "Conexión de área local* 1: metrica=25 auto=Enabled estado=Disconnected",
+                     "Conexión de área local* 2: metrica=25 auto=Enabled estado=Disconnected",
+                     "Wi-Fi: metrica=35 auto=Enabled estado=Connected"
+                 ],
+    "Dhcp":  "Enabled",
+    "IPOrigen":  "Dhcp",
+    "IPHuella":  "redactado",
+    "PuertaHuella":  "redactado",
+    "AdaptadorWifiEstado":  "Up",
+    "PowercfgAC":  0,
+    "PowercfgDC":  2,
+    "PlanActivoHuella":  "redactado",
+    "InternetPing":  true,
+    "ResolucionDNS":  true
+}

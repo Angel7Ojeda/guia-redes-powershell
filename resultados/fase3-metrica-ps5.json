@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Momento":  "antes",
+        "ActiveStore":  "metrica=35 auto=Enabled",
+        "PersistentStore":  "metrica= auto=",
+        "Registro":  "(no existe)"
+    },
+    {
+        "Momento":  "tras linea 1 (InterfaceMetric 10)",
+        "ActiveStore":  "metrica=10 auto=Disabled",
+        "PersistentStore":  "metrica=10 auto=Disabled",
+        "Registro":  "10"
+    },
+    {
+        "Momento":  "tras linea 2 (AutomaticMetric Enabled)",
+        "ActiveStore":  "metrica=35 auto=Enabled",
+        "PersistentStore":  "metrica=10 auto=Enabled",
+        "Registro":  "10"
+    },
+    {
+        "Momento":  "3 s despues",
+        "ActiveStore":  "metrica=35 auto=Enabled",
+        "PersistentStore":  "metrica=10 auto=Enabled",
+        "Registro":  "10"
+    },
+    {
+        "Momento":  "tras limpieza explicita",
+        "ActiveStore":  "metrica=35 auto=Enabled",
+        "PersistentStore":  "metrica=10 auto=Enabled",
+        "Registro":  "10"
+    }
+]

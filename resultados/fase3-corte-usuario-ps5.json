@@ -1,0 +1,100 @@
+﻿{
+    "Fecha":  "2026-12-01T01:52:07",
+    "Version":  "5.1.26100.9818",
+    "Elevado":  false,
+    "EstadoInicial":  {
+                          "DnsHuella":  "redactado",
+                          "DnsDePrueba":  false,
+                          "Perfil":  "Public",
+                          "Metrica":  35,
+                          "MetricaAuto":  "Enabled",
+                          "IPHuella":  "redactado",
+                          "IPOrigen":  "Dhcp",
+                          "PuertaHuella":  "redactado",
+                          "Adaptador":  "Up",
+                          "PowercfgAC":  0,
+                          "PowercfgDC":  2
+                      },
+    "ConexionInicialSegundos":  0.1,
+    "B029_Release":  {
+                         "Bloque":  "b029_L1005.ps1",
+                         "Lineas":  "1",
+                         "Errores":  [
+
+                                     ],
+                         "IdError":  [
+
+                                     ],
+                         "CodigoSalida":  0,
+                         "Denegado":  false
+                     },
+    "B029_SinDireccionTrasRelease":  true,
+    "B029_Renew":  {
+                       "Bloque":  "b029_L1005.ps1",
+                       "Lineas":  "2",
+                       "Errores":  [
+
+                                   ],
+                       "IdError":  [
+
+                                   ],
+                       "CodigoSalida":  0,
+                       "Denegado":  false
+                   },
+    "B029_SegundosHastaConexion":  0.1,
+    "B029_Estado":  {
+                        "DnsHuella":  "redactado",
+                        "DnsDePrueba":  false,
+                        "Perfil":  "Public",
+                        "Metrica":  35,
+                        "MetricaAuto":  "Enabled",
+                        "IPHuella":  "redactado",
+                        "IPOrigen":  "Dhcp",
+                        "PuertaHuella":  "redactado",
+                        "Adaptador":  "Up",
+                        "PowercfgAC":  0,
+                        "PowercfgDC":  2
+                    },
+    "B029_Cambios":  null,
+    "B085":  {
+                 "Bloque":  "b085_L1945.ps1",
+                 "Lineas":  "1",
+                 "Errores":  [
+                                 "Acceso denegado."
+                             ],
+                 "IdError":  [
+                                 "Windows System Error 5,Restart-NetAdapter"
+                             ],
+                 "CodigoSalida":  0,
+                 "Denegado":  true
+             },
+    "B085_SegundosHastaConexion":  0.2,
+    "B085_Estado":  {
+                        "DnsHuella":  "redactado",
+                        "DnsDePrueba":  false,
+                        "Perfil":  "Public",
+                        "Metrica":  35,
+                        "MetricaAuto":  "Enabled",
+                        "IPHuella":  "redactado",
+                        "IPOrigen":  "Dhcp",
+                        "PuertaHuella":  "redactado",
+                        "Adaptador":  "Up",
+                        "PowercfgAC":  0,
+                        "PowercfgDC":  2
+                    },
+    "B085_Cambios":  null,
+    "EstadoFinal":  {
+                        "DnsHuella":  "redactado",
+                        "DnsDePrueba":  false,
+                        "Perfil":  "Public",
+                        "Metrica":  35,
+                        "MetricaAuto":  "Enabled",
+                        "IPHuella":  "redactado",
+                        "IPOrigen":  "Dhcp",
+                        "PuertaHuella":  "redactado",
+                        "Adaptador":  "Up",
+                        "PowercfgAC":  0,
+                        "PowercfgDC":  2
+                    },
+    "TodoIgual":  true
+}
