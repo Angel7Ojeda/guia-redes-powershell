@@ -685,7 +685,7 @@ Get-Help Get-NetNeighbor -Examples
 		\item \textbf{Clic derecho}. La consola «teclea» el texto línea a línea, como si cada salto fuera un \tecla{Intro}. Cada instrucción completa se ejecuta en cuanto se termina de escribir, y las incompletas muestran \cont{}.
 	\end{itemize}
 
-	Windows Terminal puede mostrar el aviso «Está a punto de pegar texto que contiene varias líneas»: es una protección, no un error; acéptelo si el texto es el que quería pegar.
+	Windows Terminal puede mostrar el aviso «Va a pegar texto que contiene varias líneas»: es una protección, no un error; acéptelo si el texto es el que quería pegar.
 
 	\begin{advertencia}[Por qué esta guía escribe \texttt{\} else \{} en la misma línea]
 		Con el pegado línea a línea, una línea que contiene solo \texttt{\}} cierra un \texttt{if} completo y PowerShell lo ejecuta en ese momento; si la línea siguiente empieza por \texttt{else} o \texttt{catch}, llega «huérfana» y se produce un error. Por eso todos los bloques escriben \texttt{\} else \{}, \texttt{\} catch \{} y \texttt{\} finally \{} en una misma línea, y no dejan líneas en blanco dentro de una instrucción. Si escribe sus propios scripts para pegarlos en la consola, siga la misma regla.
@@ -924,7 +924,7 @@ netsh wlan show interfaces
 \end{lstlisting}
 	
 	\begin{advertencia}[Permiso de ubicación en Windows 11 24H2 y posteriores]
-		Desde Windows 11 24H2, las órdenes \cmd{netsh wlan} que revelan información de redes inalámbricas (nombre de la red, BSSID, redes cercanas) requieren que los \textbf{servicios de ubicación} estén activados, porque la lista de puntos de acceso permite deducir dónde está el equipo. Si la orden responde que necesita permiso de ubicación (en inglés, \texttt{Network shell commands need location permission to access WLAN information}), actívelos en Configuración $\rightarrow$ Privacidad y seguridad $\rightarrow$ Ubicación. Ser administrador no evita este requisito.
+		Desde Windows 11 24H2, las órdenes \cmd{netsh wlan} que revelan información de redes inalámbricas (nombre de la red, BSSID, redes cercanas) requieren que los \textbf{servicios de ubicación} estén activados, porque la lista de puntos de acceso permite deducir dónde está el equipo. Si la orden responde que necesita permiso de ubicación («Los comandos de shell de red necesitan permiso de ubicación para acceder a la información de WLAN»; en inglés, \texttt{Network shell commands need location permission to access WLAN information}), actívelos en Configuración $\rightarrow$ Privacidad y seguridad $\rightarrow$ Ubicación. Ser administrador no evita este requisito.
 	\end{advertencia}
 	
 	\necesitaespacio{14\baselineskip}
@@ -1366,7 +1366,7 @@ try {
 }
 \end{lstlisting}
 	
-	Una respuesta «401 No autorizado» también es informativa: indica un panel protegido por contraseña, típico de routers, cámaras y NAS.
+	Una respuesta 401 también es informativa: indica un panel protegido por contraseña, típico de routers, cámaras y NAS. \ps{} 5.1 la muestra como «(401) No autorizado» y PowerShell 7 como «401 (Unauthorized)».
 	
 	% =====================================================================
 	\clearpage
@@ -1718,7 +1718,7 @@ ping -f -l 1472 8.8.8.8 # si responde, el camino admite MTU 1500
 ping -f -l 1464 8.8.8.8 # pruebe valores menores si la anterior falla
 \end{lstlisting}
 	
-	Si la respuesta indica que el paquete necesita fragmentarse pero tiene activado el bit DF (en inglés, \texttt{Packet needs to be fragmented but DF set}), reduzca \opt{-l} hasta que responda. La columna \val{InterfaceMetric} de la misma tabla es la prioridad de cada interfaz: con Wi-Fi y cable conectados a la vez, Windows prefiere la de métrica menor. Para forzar que el cable tenga preferencia, y para volver después al cálculo automático:
+	Si la respuesta indica que el paquete necesita fragmentarse pero tiene activado el bit DF («Es necesario fragmentar el paquete pero se especificó DF»; en inglés, \texttt{Packet needs to be fragmented but DF set}), reduzca \opt{-l} hasta que responda. La columna \val{InterfaceMetric} de la misma tabla es la prioridad de cada interfaz: con Wi-Fi y cable conectados a la vez, Windows prefiere la de métrica menor. Para forzar que el cable tenga preferencia, y para volver después al cálculo automático:
 	
 	\requiere{\admin}{Fijar la prioridad de una interfaz y restaurarla}
 	\begin{lstlisting}
