@@ -1542,9 +1542,9 @@ Get-NetFirewallRule -Group 'Bloqueos LAN' |
     Format-Table DisplayName, Direction, Action, Enabled -AutoSize
 \end{lstlisting}
 	
-	El parámetro \opt{-RemoteAddress} admite también rangos (\val{192.168.1.100-192.168.1.120}) y subredes (\val{192.168.1.128/25}). Para revisar qué direcciones cubre cada regla del grupo:
+	El parámetro \opt{-RemoteAddress} admite también rangos (\val{192.168.1.100-192.168.1.120}) y subredes (\val{192.168.1.128/25}). Para revisar qué direcciones cubre cada regla del grupo (leer las reglas no exige ser Administrador; en las pruebas funcionó en una consola normal):
 	
-	\requiere{\admin}{Listar las reglas de bloqueo con sus direcciones}
+	\requiere{\usuario}{Listar las reglas de bloqueo con sus direcciones}
 	\begin{lstlisting}
 Get-NetFirewallRule -Group 'Bloqueos LAN' | ForEach-Object {
     [pscustomobject]@{
