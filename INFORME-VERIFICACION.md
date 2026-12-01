@@ -10,6 +10,7 @@ Verificación de `guia-redes-powershell.tex` en un equipo real. Todas las cifras
 | Intérpretes | Windows PowerShell 5.1.26100 y PowerShell 7.7.0 (instalado durante la verificación, paquete MSIX) |
 | Cuenta | Administrador de Windows; las pruebas «sin elevar» usan una consola normal (token filtrado por UAC) |
 | Fecha | 1 de diciembre de 2026 |
+| Versión de la guía | 1.0.0 (noviembre de 2026) → **1.1.0** (diciembre de 2026), con las correcciones de este informe |
 | Bloques | 102 bloques PowerShell (101 en la versión recibida; el de propiedades del adaptador se dividió en dos) |
 | Banco final | Fase de usuario: 149 OK, 17 denegados esperados, 16 omitidos justificados, **0 fallos** (5.1 y 7). Fase de administrador: **22/22 OK en 5.1 y 18/18 en 7** |
 | Etiquetas | 7 etiquetas de privilegio corregidas; tras la corrección, todas coinciden con lo comprobado |

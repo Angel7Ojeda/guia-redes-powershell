@@ -6,7 +6,7 @@ Descomprima esta carpeta en su equipo (por ejemplo, en `Documentos\guia-redes-po
 
 | Carpeta o archivo | Qué contiene |
 |---|---|
-| `guia-redes-powershell.tex` / `.pdf` | Guía verificada y corregida (102 bloques PowerShell, 58 páginas), con el capítulo de velocidad y seguridad Wi-Fi |
+| `guia-redes-powershell.tex` / `.pdf` | Guía verificada y corregida, versión 1.1.0 (102 bloques PowerShell, 58 páginas), con el capítulo de velocidad y seguridad Wi-Fi |
 | `INFORME-VERIFICACION.md` | Resultado de la verificación en Windows 11 (5.1 y 7): tabla por bloque, correcciones y lo que no se pudo probar |
 | `latexmkrc` | Configuración de compilación (`latexmk` desde la raíz; salida en `build/`) |
 | `pruebas/` | `pruebas-guia-red.ps1`: banco de pruebas autónomo generado desde el `.tex` (fase de usuario y de administrador). Escribe `resultados-usuario.json` y `resultados-admin.json` junto a sí mismo |
