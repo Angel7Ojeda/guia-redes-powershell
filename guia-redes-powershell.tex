@@ -503,7 +503,7 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 		Medir el tráfico de cada adaptador & \cmd{Get-NetAdapterStatistics} & Usuario & \ref{sec:trafico}\\*
 		Capturar paquetes sin Wireshark & \cmd{pktmon start -{}-capture} & Admin. & \ref{sec:pktmon}\\
 		Saber qué canal Wi-Fi usar & Puntos de acceso por canal (\cmd{netsh}) & Usuario & \ref{sec:wifidiag}\\
-		Medir la velocidad real & \cmd{curl.exe} y \val{speed.cloudflare.com} & Usuario & \ref{sec:wifimedir}\\
+		Medir la velocidad real & \cmd{curl.exe}, \texttt{WebClient} y \val{speed.cloudflare.com} & Usuario & \ref{sec:wifimedir}\\
 		Detectar bufferbloat & Latencia en reposo y con carga & Usuario & \ref{sec:bufferbloat}\\
 		Auditar las redes Wi-Fi guardadas & Exportación de perfiles a XML & Usuario & \ref{sec:wifiperfiles}\\*
 		Configurar el router con seguridad & Tablas de ajustes recomendados & --- & \ref{sec:wifirouter}\\
@@ -1995,14 +1995,18 @@ netsh wlan show drivers
 netsh wlan show wirelesscapabilities
 \end{lstlisting}
 
-	El estado del enlace actual lo da \cmd{netsh wlan show interfaces}: tipo de radio, banda, canal, autenticación, velocidades de recepción y transmisión y señal. La señal aparece como porcentaje, pero el valor útil para comparar con las recomendaciones habituales es en dBm. Windows define el porcentaje de forma lineal: 0~\% equivale a $-100$~dBm y 100~\% a $-50$~dBm, de modo que $\text{dBm} \approx -100 + \text{porcentaje}/2$. El bloque muestra el informe completo y hace esa conversión.
+	El estado del enlace actual lo da \cmd{netsh wlan show interfaces}: tipo de radio, banda, canal, autenticación, velocidades de recepción y transmisión y señal. La señal aparece como porcentaje, pero el valor útil para comparar con las recomendaciones habituales es en dBm. Las versiones recientes de Windows 11 añaden una línea \val{Rssi} con la señal en dBm medida por el adaptador. Si no aparece, el porcentaje da una aproximación: según Microsoft, 0~\% equivale a $-100$~dBm y 100~\% a $-50$~dBm, de modo que $\text{dBm} \approx -100 + \text{porcentaje}/2$. Pero el porcentaje lo calcula el controlador y no siempre sigue esa regla: en las pruebas, un adaptador marcaba 100~\% con $-67$~dBm reales. El bloque muestra el informe completo y la señal en dBm, medida si existe la línea \val{Rssi} y aproximada si no.
 
 	\requiere{\usuario}{Estado del enlace Wi-Fi y señal en dBm aproximados}
 	\begin{lstlisting}
 $info = netsh wlan show interfaces
 $info
+$rssi = $info | Select-String -Pattern '^\s*Rssi\s*:\s*(-\d+)' |
+    Select-Object -First 1
 $m = $info | Select-String -Pattern '(\d{1,3})\s*%' | Select-Object -First 1
-if ($m) {
+if ($rssi) {
+    'Senal medida: {0} dBm' -f $rssi.Matches[0].Groups[1].Value
+} elseif ($m) {
     $q = [int]$m.Matches[0].Groups[1].Value
     'Senal {0} % = aprox. {1} dBm' -f $q, (-100 + $q / 2)
 }
@@ -2011,7 +2015,7 @@ if ($m) {
 	\begingroup\small
 	\necesitaespacio{9\baselineskip}
 	\begin{longtable}{L{3.0cm}L{2.6cm}L{9.4cm}}
-		\toprule\rowcolor{tablacab}\cab{Señal (dBm)} & \cab{Porcentaje} & \cab{Qué esperar}\\\midrule
+		\toprule\rowcolor{tablacab}\cab{Señal (dBm)} & \cab{Porcentaje (regla de Microsoft)} & \cab{Qué esperar}\\\midrule
 		\endfirsthead
 		\bottomrule
 		\endfoot
@@ -2022,12 +2026,16 @@ if ($m) {
 	\end{longtable}
 	\endgroup
 
-	Estos umbrales son orientativos. Lo importante es comparar: si la velocidad de recepción que muestra \cmd{netsh} es mucho menor que la máxima del adaptador y la señal es buena, el problema probablemente es la congestión del canal; si la señal es mala, es la distancia o los obstáculos.
+	Estos umbrales son orientativos, y la columna de porcentaje solo vale si el controlador sigue la regla de Microsoft; si \cmd{netsh} muestra la línea \val{Rssi}, guíese por los dBm. Lo importante es comparar: si la velocidad de recepción que muestra \cmd{netsh} es mucho menor que la máxima del adaptador y la señal es buena, el problema probablemente es la congestión del canal; si la señal es mala, es la distancia o los obstáculos.
 
-	\paragraph{Congestión de canales} El bloque siguiente cuenta cuántos puntos de acceso cercanos hay en cada banda y canal, con la señal más fuerte de cada uno. \cmd{netsh} escribe su salida en el idioma de Windows; el bloque reconoce las direcciones BSSID y los porcentajes por su formato, y la línea del canal por su título en español o inglés (\val{Canal} o \val{Channel}). Requiere los servicios de ubicación activados en Windows 11 24H2 o posterior (sección~\ref{sec:interfaces}).
+	\paragraph{Congestión de canales} El bloque siguiente cuenta cuántos puntos de acceso cercanos hay en cada banda y canal, con la señal más fuerte de cada uno. \cmd{netsh} escribe su salida en el idioma de Windows; el bloque reconoce las direcciones BSSID y los porcentajes por su formato, la banda por la línea que solo contiene un valor en GHz y el canal por su título en español o inglés (\val{Canal} o \val{Channel}). Requiere los servicios de ubicación activados en Windows 11 24H2 o posterior (sección~\ref{sec:interfaces}).
+
+	\cmd{netsh wlan show networks} no busca redes: muestra el resultado de la última búsqueda de Windows, que con el equipo conectado puede ser antigua y contener solo su propia red (en las pruebas, 1 punto de acceso antes de buscar y 30 después). Por eso el bloque abre primero la lista de redes Wi-Fi de Windows, lo que provoca una búsqueda, y espera unos segundos.
 
 	\requiere{\usuario}{Puntos de acceso cercanos por banda y canal}
 	\begin{lstlisting}
+Start-Process 'ms-availablenetworks:' # lista de redes: fuerza una búsqueda
+Start-Sleep -Seconds 8
 $redes = @()
 $ap = $null
 foreach ($l in (netsh wlan show networks mode=bssid)) {
@@ -2037,7 +2045,7 @@ foreach ($l in (netsh wlan show networks mode=bssid)) {
         $redes += $ap
     } elseif ($ap -and $null -eq $ap.Senal -and $l -match '(\d{1,3})\s*%') {
         $ap.Senal = [int]$Matches[1]
-    } elseif ($ap -and $l -match '(\d+(?:[.,]\d+)?)\s*GHz') {
+    } elseif ($ap -and $l -match '^\s*\S+\s*:\s*(\d+(?:[.,]\d+)?)\s*GHz\s*$') {
         $ap.Banda = $Matches[1] + ' GHz'
     } elseif ($ap -and $l -match '^\s*(Canal|Channel)\s*:\s*(\d+)\s*$') {
         $ap.Canal = [int]$Matches[2]
@@ -2058,19 +2066,22 @@ $redes | Where-Object { $_.Canal } |
 	\necesitaespacio{16\baselineskip}
 	\subsection{Medir la velocidad real}\label{sec:wifimedir}
 
-	La velocidad del enlace es un máximo teórico. La real se mide transfiriendo datos. Los bloques siguientes usan los servidores de prueba de Cloudflare (\url{https://speed.cloudflare.com}) y \cmd{curl.exe}, incluido en Windows, que informa de la velocidad media de la transferencia en bytes por segundo. Se usa \cmd{curl.exe} en lugar de \cmd{Invoke-WebRequest} porque este último, en \ps{} 5.1, es mucho más lento en descargas grandes (sobre todo por su barra de progreso) y distorsionaría la medida.
+	La velocidad del enlace es un máximo teórico. La real se mide transfiriendo datos. El bloque siguiente usa los servidores de prueba de Cloudflare (\url{https://speed.cloudflare.com}). La bajada se mide con \cmd{curl.exe}, incluido en Windows, que informa de la velocidad media de la transferencia en bytes por segundo; se usa en lugar de \cmd{Invoke-WebRequest} porque este último, en \ps{} 5.1, es mucho más lento en descargas grandes (sobre todo por su barra de progreso) y distorsionaría la medida. La subida se mide con la clase \texttt{WebClient} de .NET, porque en las pruebas \cmd{curl.exe} subía con una sola conexión a 12--50~Mbit/s en una línea en la que \url{speed.cloudflare.com} medía 191; \texttt{WebClient} midió 160--194. Antes de medir, una subida de 2~MB abre la conexión y deja que TCP alcance su ritmo; sin ella, la primera medida salía muy por debajo.
 
-	\requiere{\usuario}{Velocidad de bajada (25 MB) y de subida (10 MB)}
+	\requiere{\usuario}{Velocidad de bajada y de subida (25 MB)}
 	\begin{lstlisting}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $abajo = 'https://speed.cloudflare.com/__down?bytes=25000000'
 $bps = curl.exe -s -o NUL -w '%{speed_download}' $abajo
 'Bajada: {0:N1} Mbit/s' -f ([double]$bps * 8 / 1e6)
-$archivo = Join-Path $env:TEMP 'prueba-subida.bin'
-[IO.File]::WriteAllBytes($archivo, (New-Object byte[] 10000000))
 $arriba = 'https://speed.cloudflare.com/__up'
-$bps = curl.exe -s -o NUL -w '%{speed_upload}' --data-binary "@$archivo" $arriba
-'Subida: {0:N1} Mbit/s' -f ([double]$bps * 8 / 1e6)
-Remove-Item -Path $archivo
+$web = New-Object System.Net.WebClient
+[void]$web.UploadData($arriba, 'POST', (New-Object byte[] 2000000)) # calentamiento
+$datos = New-Object byte[] 25000000
+$t = [Diagnostics.Stopwatch]::StartNew()
+[void]$web.UploadData($arriba, 'POST', $datos)
+$t.Stop()
+'Subida: {0:N1} Mbit/s' -f ($datos.Length * 8 / 1e6 / $t.Elapsed.TotalSeconds)
 \end{lstlisting}
 
 	Ejecútelo varias veces, cerca del router y lejos de él. Para saber si el límite es el Wi-Fi o la conexión a Internet, repítalo con el PC conectado por cable: si por cable es mucho más rápido, el cuello de botella es la red inalámbrica. Una sola descarga usa una conexión TCP; en líneas de más de 500~Mbit/s puede quedarse por debajo del máximo, y conviene aumentar el tamaño (\val{bytes=}) para que la medida dure varios segundos.
@@ -2094,7 +2105,7 @@ function Get-LatenciaMediana ([int]$Veces) {
     if ($o.Count) { $o[[int][math]::Floor(($o.Count - 1) / 2)] }
 }
 $reposo = Get-LatenciaMediana 15
-$url = 'https://speed.cloudflare.com/__down?bytes=100000000'
+$url = 'https://speed.cloudflare.com/__down?bytes=99000000' # máximo: < 100 MB
 $arg = @{ FilePath = 'curl.exe'; ArgumentList = '-s', '-o', 'NUL', $url }
 $carga = foreach ($i in 1..4) { Start-Process @arg -WindowStyle Hidden -PassThru }
 Start-Sleep -Seconds 2
@@ -2104,7 +2115,7 @@ $carga | Stop-Process -ErrorAction Ignore
     ($bajo - $reposo)
 \end{lstlisting}
 
-	Cómo se interpreta: un aumento de pocos milisegundos es lo ideal; decenas indican una cola algo grande, y cientos, un bufferbloat claro. Si el aumento aparece también con la IP del router como destino, la cola está en el Wi-Fi o en el router; si solo aparece hacia Internet, está en el enlace del proveedor. La solución está en el router: la función llamada \emph{SQM}, \emph{Smart Queue Management}, \emph{QoS adaptativa} o similar, que limita la velocidad ligeramente por debajo del máximo de la línea para que la cola nunca se llene (sección~\ref{sec:wifirouter}). La prueba descarga unos 400~MB; téngalo en cuenta en conexiones con límite de datos.
+	Cómo se interpreta: un aumento de pocos milisegundos es lo ideal; decenas indican una cola algo grande, y cientos, un bufferbloat claro. Si el aumento aparece también con la IP del router como destino, la cola está en el Wi-Fi o en el router; si solo aparece hacia Internet, está en el enlace del proveedor. La solución está en el router: la función llamada \emph{SQM}, \emph{Smart Queue Management}, \emph{QoS adaptativa} o similar, que limita la velocidad ligeramente por debajo del máximo de la línea para que la cola nunca se llene (sección~\ref{sec:wifirouter}). La prueba descarga hasta unos 400~MB; téngalo en cuenta en conexiones con límite de datos. No aumente \val{bytes=}: el servidor rechaza con un error 403 las peticiones de 100~MB o más, y entonces la prueba mide la latencia sin carga y el aumento sale engañosamente cerca de cero.
 
 	\necesitaespacio{16\baselineskip}
 	\subsection{Ajustes de Windows que afectan a la velocidad}\label{sec:wifiwindows}
@@ -2146,7 +2157,7 @@ netsh wlan set autoconfig enabled=yes interface="$wifi" # comportamiento normal
 
 	\paragraph{Propiedades avanzadas del controlador} Cada fabricante expone ajustes propios del adaptador: banda preferida, agresividad de itinerancia (con qué facilidad cambia a otro punto de acceso), ancho de canal admitido en 2,4~GHz, ahorro de energía MIMO, etc. Sus nombres dependen del controlador y del idioma, así que primero hay que listarlos.
 
-	\requiere{\usuario}{Propiedades avanzadas y de energía del adaptador Wi-Fi}
+	\requiere{\usuario}{Propiedades avanzadas del adaptador Wi-Fi}
 	\begin{lstlisting}
 $wifi = (Get-NetAdapter -Physical |
     Where-Object { $_.PhysicalMediaType -match '802\.11' } |
@@ -2154,6 +2165,15 @@ $wifi = (Get-NetAdapter -Physical |
 Get-NetAdapterAdvancedProperty -Name $wifi |
     Sort-Object DisplayName |
     Format-Table DisplayName, DisplayValue, RegistryKeyword -AutoSize
+\end{lstlisting}
+
+	Las opciones de energía del adaptador (por ejemplo, si Windows puede apagarlo para ahorrar energía) se consultan aparte. En las pruebas, \cmd{Get-NetAdapterPowerManagement} falló en una consola normal con «Uno de los dispositivos conectados al sistema no funciona» y funcionó en una de Administrador:
+
+	\requiere{\admin}{Opciones de energía del adaptador Wi-Fi}
+	\begin{lstlisting}
+$wifi = (Get-NetAdapter -Physical |
+    Where-Object { $_.PhysicalMediaType -match '802\.11' } |
+    Select-Object -First 1).Name
 Get-NetAdapterPowerManagement -Name $wifi | Format-List
 \end{lstlisting}
 
@@ -2186,28 +2206,32 @@ Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
     $x.Load($_.FullName)
     $p = $x.WLANProfile
     $aut = $p.MSM.security.authEncryption.authentication
-    $riesgo = ''
-    if ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
-        $riesgo = 'ALTO: abierta y automatica'
-    } elseif ($aut -match '^(shared|WPA|WPAPSK)$') {
-        $riesgo = 'ALTO: seguridad obsoleta'
+    $cif = $p.MSM.security.authEncryption.encryption
+    $nivel = 3
+    $riesgo = 'Correcta'
+    if ($aut -match '^(shared|WPA|WPAPSK)$' -or $cif -eq 'WEP') {
+        $nivel = 0; $riesgo = 'ALTO: seguridad obsoleta'
+    } elseif ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
+        $nivel = 0; $riesgo = 'ALTO: abierta y automatica'
     } elseif ($aut -eq 'open') {
-        $riesgo = 'Medio: abierta'
+        $nivel = 1; $riesgo = 'Medio: abierta'
     } elseif ($aut -eq 'WPA2PSK') {
-        $riesgo = 'Bajo: pase a WPA3 si el router lo admite'
+        $nivel = 2; $riesgo = 'Bajo: pase a WPA3 si el router lo admite'
     }
     [pscustomobject]@{
+        Nivel = $nivel
         Perfil = $p.name
         Seguridad = $aut
-        Cifrado = $p.MSM.security.authEncryption.encryption
+        Cifrado = $cif
         Conexion = $p.connectionMode
         Riesgo = $riesgo
     }
-} | Sort-Object Riesgo -Descending | Format-Table -AutoSize
+} | Sort-Object Nivel, Perfil |
+    Format-Table Perfil, Seguridad, Cifrado, Conexion, Riesgo -AutoSize
 Remove-Item -Path $carpeta -Recurse -Force
 \end{lstlisting}
 
-	Los valores de \val{Seguridad} son los del esquema de perfiles de Windows: \val{WPA3SAE} (WPA3-Personal), \val{WPA2PSK} (WPA2-Personal), \val{OWE} (red abierta cifrada, \emph{Enhanced Open}), \val{open} (abierta sin cifrar) y, en redes de empresa, \val{WPA2} o \val{WPA3ENT}. Para cada perfil abierto, lo prudente es borrarlo (sección~\ref{sec:wifi}) o pasarlo a conexión manual. El bloque siguiente hace lo segundo con todos los perfiles abiertos que se conectan solos:
+	Los valores de \val{Seguridad} son los del esquema de perfiles de Windows: \val{WPA3SAE} (WPA3-Personal), \val{WPA2PSK} (WPA2-Personal), \val{OWE} (red abierta cifrada, \emph{Enhanced Open}), \val{open} (abierta sin cifrar) y, en redes de empresa, \val{WPA2} o \val{WPA3ENT}. Los perfiles se listan de más a menos riesgo; los WPA3, OWE y de empresa aparecen como \val{Correcta}. Para cada perfil abierto, lo prudente es borrarlo (sección~\ref{sec:wifi}) o pasarlo a conexión manual. El bloque siguiente hace lo segundo con todos los perfiles abiertos que se conectan solos:
 
 	\requiere{\usuario}{Pasar a conexión manual todos los perfiles abiertos}
 	\begin{lstlisting}
@@ -2509,7 +2533,9 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 		\cmd{netsh wlan show drivers} & Estándares y seguridad del adaptador & Usuario\\
 		\cmd{netsh wlan show interfaces} & Señal, canal y velocidad del enlace & Usuario\\
 		\cmd{netsh wlan show networks mode=bssid} & Redes cercanas y sus canales & Usuario\\
-		\cmd{curl.exe -w \%\{speed\_download\}} & Velocidad real & Usuario\\
+		\cmd{curl.exe -w \%\{speed\_download\}} & Velocidad real de bajada & Usuario\\
+		\texttt{WebClient.UploadData} (sección~\ref{sec:wifimedir}) & Velocidad real de subida & Usuario\\
+		\cmd{Get-NetAdapterPowerManagement} & Opciones de energía del adaptador & Admin.\\
 		\cmd{powercfg /setdcvalueindex} & Ahorro de energía del Wi-Fi & Usuario\\
 		\cmd{netsh wlan set autoconfig} & Búsquedas en segundo plano & Admin.\\
 		\cmd{netsh wlan set profileparameter} & Conexión manual, MAC aleatoria & Usuario\\
