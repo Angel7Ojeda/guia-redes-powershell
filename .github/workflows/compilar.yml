@@ -1,0 +1,83 @@
+# Compila la guía y ejecuta las pruebas de humo: en Ubuntu 26.04, el PDF y las
+# reglas de los bloques (tests/smoke.sh); en Windows, la sintaxis de cada bloque
+# con Windows PowerShell 5.1 y PowerShell 7 y la compatibilidad entre ambas
+# versiones (tests/smoke.ps1). Se ejecuta en cada cambio de la rama main y en
+# cada solicitud de cambios.
+name: Compilar y probar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar-y-probar:
+    name: Compilar el PDF y probarlo
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    timeout-minutes: 30
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Instalar LaTeX y las herramientas de las pruebas
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git make \
+            latexmk texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-lang-spanish lmodern \
+            poppler-utils python3 python3-pdfminer
+
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compilar la guía
+        run: make pdf
+
+      - name: Ejecutar la prueba de humo
+        run: make test
+
+      - name: Guardar el PDF para revisarlo
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: guia-pdf
+          path: build/guia-redes-powershell.pdf
+          if-no-files-found: error
+          retention-days: 14
+
+  bloques-windows:
+    name: Comprobar los bloques en PowerShell 5.1 y 7
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar PSScriptAnalyzer en las dos versiones
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -Repository PSGallery
+          powershell.exe -NoProfile -Command "Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null; Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -Repository PSGallery"
+
+      - name: Prueba de humo con Windows PowerShell 5.1
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\smoke.ps1
+          exit $LASTEXITCODE
+
+      - name: Prueba de humo con PowerShell 7
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File tests/smoke.ps1
+          exit $LASTEXITCODE

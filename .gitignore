@@ -1,17 +1,31 @@
-# Capturas personales (pueden mostrar la IP pública) y archivos de Windows
-capturas/
-Captura de pantalla*.png
-desktop.ini
-*.listo
-
-# Salidas de compilación y extracción temporales
+# Resultados de la compilación y de las pruebas (latexmk y las pruebas
+# escriben en build/; los bloques extraídos van a build/bloques)
 build/
-bloques/
-__pycache__/
+
+# Auxiliares de LaTeX, por si se compila fuera de build/
 *.aux
+*.fdb_latexmk
+*.fls
 *.log
 *.out
 *.toc
-*.fls
-*.fdb_latexmk
 *.synctex.gz
+*.xdv
+
+# El PDF se publica en las versiones (Releases), no dentro del repositorio
+*.pdf
+
+# Resultados del banco de pruebas al ejecutarlo en local (se guardan junto
+# al script); los de la verificación están en docs/verificacion/resultados
+tests/resultados-*.json
+
+# Capturas personales (pueden mostrar la IP pública)
+capturas/
+Captura de pantalla*.png
+
+# Editores y sistema operativo
+.vscode/
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

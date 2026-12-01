@@ -1,0 +1,12 @@
+# Finales de línea LF en el repositorio, salvo los scripts de PowerShell, que
+# usan CRLF como los que se crean en Windows. Bash falla con scripts en CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+
+# Resultados de PowerShell: se guardan tal cual se generaron
+*.json -text
+
+*.pdf binary
+*.png binary
+*.jpg binary
