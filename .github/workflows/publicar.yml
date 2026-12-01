@@ -21,8 +21,11 @@ jobs:
     steps:
       - name: Instalar LaTeX y las herramientas de las pruebas
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git make \
+          # Espejo de Ubuntu en Azure, el que usan los ejecutores de GitHub; el
+          # archivo principal no siempre es accesible desde el contenedor.
+          sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu#http://azure.archive.ubuntu.com/ubuntu#' /etc/apt/sources.list.d/ubuntu.sources
+          apt-get -o Acquire::Retries=3 update
+          apt-get -o Acquire::Retries=3 install -y --no-install-recommends ca-certificates git make \
             latexmk texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-lang-spanish lmodern \
             poppler-utils python3 python3-pdfminer
