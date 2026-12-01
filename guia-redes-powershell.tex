@@ -998,7 +998,8 @@ Get-NetConnectionProfile |
 	
 	\requiere{\admin}{Marcar una red como privada}
 	\begin{lstlisting}
-Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private
+$interfaz = 'Wi-Fi' # <- cambie este valor
+Set-NetConnectionProfile -InterfaceAlias $interfaz -NetworkCategory Private
 \end{lstlisting}
 	
 	Si el equipo obtuvo una dirección incorrecta o quiere forzar que el router le asigne una nueva, renueve la concesión DHCP. Durante unos segundos se perderá la conexión, así que no lo haga desde una sesión remota.
@@ -1138,6 +1139,8 @@ Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
     Select-Object IPAddress, LinkLayerAddress |
     Export-Csv -Path $base -NoTypeInformation -Encoding UTF8
 \end{lstlisting}
+
+	\opt{-NoTypeInformation} evita que \ps{} 5.1 escriba una primera línea \texttt{\#TYPE} en el archivo. En PowerShell 7 ese es ya el comportamiento predeterminado, y PowerShell 7.7 muestra un aviso de que el parámetro está obsoleto; el archivo se crea igual. Lo mismo ocurre con el inventario de la sección~\ref{sec:inventario}.
 	
 	\requiere{\usuario}{Paso 2 (más tarde): comparar con la situación actual}
 	\begin{lstlisting}
@@ -1241,14 +1244,16 @@ try {
 }
 \end{lstlisting}
 	
-	\paragraph{Consulta sin conexión} Para identificar muchas MAC, o sin depender de un servicio externo, descargue una vez la lista oficial del IEEE (unos 6 MB en formato CSV) y consúltela localmente. Se indica un agente de usuario de navegador porque el servidor del IEEE puede rechazar descargas que no lo llevan, y \opt{-UseBasicParsing} evita la pregunta de seguridad que \ps{} 5.1 muestra desde diciembre de 2025 al usar \cmd{Invoke-WebRequest} sin ese parámetro.
+	\paragraph{Consulta sin conexión} Para identificar muchas MAC, o sin depender de un servicio externo, descargue una vez la lista oficial del IEEE (unos 4 MB en formato CSV) y consúltela localmente. Se indica el agente de usuario completo de un navegador porque el servidor del IEEE rechaza muchas descargas automáticas: en las pruebas, respondió con el error 418 a ocho de nueve descargas con el valor genérico \val{Mozilla/5.0} y aceptó las seis que llevaban el agente completo. \opt{-UseBasicParsing} \opt{-UseBasicParsing} evita la pregunta de seguridad que \ps{} 5.1 muestra desde diciembre de 2025 al usar \cmd{Invoke-WebRequest} sin ese parámetro.
 	
 	\requiere{\usuario}{Descargar la lista de prefijos del IEEE (una sola vez)}
 	\begin{lstlisting}
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $oui = Join-Path $env:USERPROFILE 'oui.csv'
 $url = 'https://standards-oui.ieee.org/oui/oui.csv'
-Invoke-WebRequest -Uri $url -OutFile $oui -UseBasicParsing -UserAgent 'Mozilla/5.0'
+$agente = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+    '(KHTML, like Gecko) Chrome/131.0 Safari/537.36' -join ' '
+Invoke-WebRequest -Uri $url -OutFile $oui -UseBasicParsing -UserAgent $agente
 \end{lstlisting}
 	
 	El archivo tiene las columnas \val{Registry}, \val{Assignment} (el prefijo, sin separadores, como \val{FCFBFB}), \val{Organization Name} y \val{Organization Address}. El bloque siguiente lo carga en una tabla hash, que permite buscar un prefijo de forma instantánea, y define la función \cmd{Get-Fabricante}:
@@ -1442,6 +1447,8 @@ Test-NetConnection -ComputerName $gw -Port 22 -InformationLevel Quiet
 	\begin{lstlisting}
 Add-WindowsCapability -Online -Name 'OpenSSH.Client~~~~0.0.1.0'
 \end{lstlisting}
+
+	Use \ps{} 5.1 para este bloque. En PowerShell 7, los cmdlets del módulo Dism fallaron en las pruebas con «Clase no registrada»; \cmd{Get-WindowsCapability} funcionó después de cargar el módulo con \cmd{Import-Module Dism -UseWindowsPowerShell}.
 	
 	Para conectarse, indique el usuario de administración del router (\val{root} en OpenWrt, \val{admin} en muchos otros). La primera vez, SSH muestra la huella del servidor y pide confirmarla con \texttt{yes}.
 	
@@ -1718,13 +1725,17 @@ ping -f -l 1472 8.8.8.8 # si responde, el camino admite MTU 1500
 ping -f -l 1464 8.8.8.8 # pruebe valores menores si la anterior falla
 \end{lstlisting}
 	
-	Si la respuesta indica que el paquete necesita fragmentarse pero tiene activado el bit DF («Es necesario fragmentar el paquete pero se especificó DF»; en inglés, \texttt{Packet needs to be fragmented but DF set}), reduzca \opt{-l} hasta que responda. La columna \val{InterfaceMetric} de la misma tabla es la prioridad de cada interfaz: con Wi-Fi y cable conectados a la vez, Windows prefiere la de métrica menor. Para forzar que el cable tenga preferencia, y para volver después al cálculo automático:
+	Si la respuesta indica que el paquete necesita fragmentarse pero tiene activado el bit DF («Es necesario fragmentar el paquete pero se especificó DF»; en inglés, \texttt{Packet needs to be fragmented but DF set}), reduzca \opt{-l} hasta que responda. La columna \val{InterfaceMetric} de la misma tabla es la prioridad de cada interfaz: con Wi-Fi y cable conectados a la vez, Windows prefiere la de métrica menor. Para forzar que el cable tenga preferencia (tercera línea) y para volver después al cálculo automático (cuarta línea):
 	
 	\requiere{\admin}{Fijar la prioridad de una interfaz y restaurarla}
 	\begin{lstlisting}
-Set-NetIPInterface -InterfaceAlias 'Ethernet' -InterfaceMetric 10
-Set-NetIPInterface -InterfaceAlias 'Ethernet' -AutomaticMetric Enabled
+$interfaz = 'Ethernet' # <- cambie este valor
+$opc = @{ InterfaceAlias = $interfaz; PolicyStore = 'ActiveStore' }
+Set-NetIPInterface @opc -InterfaceMetric 10
+Set-NetIPInterface @opc -AutomaticMetric Enabled
 \end{lstlisting}
+
+	Con \opt{-PolicyStore ActiveStore} el cambio dura hasta que se reinicie el equipo o el adaptador. Sin ese parámetro se guarda también en la configuración persistente, y en las pruebas \opt{-AutomaticMetric Enabled} no borró el valor guardado: tras reiniciar el adaptador, la interfaz volvió a la métrica fija.
 	
 	\necesitaespacio{16\baselineskip}
 	\subsection{Resolución DNS avanzada y caché}\label{sec:dnsavanzado}
