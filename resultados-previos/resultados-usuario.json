@@ -1,0 +1,2000 @@
+{
+    "Fase":  "usuario",
+    "Fecha":  "2026-11-30T23:37:31",
+    "Windows":  "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "Idioma":  "es-ES",
+    "Motores":  [
+                    "51"
+                ],
+    "TipoInterfaz":  "Native 802.11",
+    "Prefijo":  24,
+    "Resultados":  [
+                       {
+                           "Id":  "B001",
+                           "Motor":  "51",
+                           "Linea":  559,
+                           "Priv":  "U",
+                           "Desc":  "Versión del intérprete y de Windows",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  5,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B002",
+                           "Motor":  "51",
+                           "Linea":  577,
+                           "Priv":  "U",
+                           "Desc":  "Abre una nueva ventana elevada (Windows pide confirmación)",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Abre una ventana elevada (requiere aceptar UAC); se prueba en la fase de administrador"
+                       },
+                       {
+                           "Id":  "B003",
+                           "Motor":  "51",
+                           "Linea":  584,
+                           "Priv":  "U",
+                           "Desc":  "¿Se está ejecutando como Administrador? (True o False)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B004",
+                           "Motor":  "51",
+                           "Linea":  600,
+                           "Priv":  "U",
+                           "Desc":  "Listar los cmdlets de un módulo y ver ejemplos de uno de ellos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  83,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B005",
+                           "Motor":  "51",
+                           "Linea":  692,
+                           "Priv":  "U",
+                           "Desc":  "Guarda el contenido del portapapeles como script en Documentos",
+                           "Esperado":  "ok",
+                           "Nota":  "Ruta cambiada a una carpeta temporal; sin abrir el Bloc de notas",
+                           "Segundos":  0.7,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B006",
+                           "Motor":  "51",
+                           "Linea":  706,
+                           "Priv":  "U",
+                           "Desc":  "Consultar y ajustar la política de ejecución para su usuario",
+                           "Esperado":  "ok",
+                           "Nota":  "Solo Get-ExecutionPolicy: no se cambia la politica permanente",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  7,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B007",
+                           "Motor":  "51",
+                           "Linea":  716,
+                           "Priv":  "U",
+                           "Desc":  "Permitir scripts solo en esta ventana (se pierde al cerrarla)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B008",
+                           "Motor":  "51",
+                           "Linea":  721,
+                           "Priv":  "U",
+                           "Desc":  "Ejecutar un único script sin tocar la política",
+                           "Esperado":  "ok",
+                           "Nota":  "Ejecuta el inventario completo desde una carpeta temporal",
+                           "Segundos":  10.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  8,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B009",
+                           "Motor":  "51",
+                           "Linea":  730,
+                           "Priv":  "U",
+                           "Desc":  "Desbloquear un script descargado tras revisarlo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.7,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B010",
+                           "Motor":  "51",
+                           "Linea":  743,
+                           "Priv":  "U",
+                           "Desc":  "Ejecutar el script guardado en el paso 1 (use una consola de Administrador si el script lo requiere)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  10.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  8,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B011",
+                           "Motor":  "51",
+                           "Linea":  781,
+                           "Priv":  "U",
+                           "Desc":  "Configuración IP de todas las interfaces",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  6.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  78,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B012",
+                           "Motor":  "51",
+                           "Linea":  790,
+                           "Priv":  "U",
+                           "Desc":  "Ficha de la interfaz principal",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  3.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  6,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B013",
+                           "Motor":  "51",
+                           "Linea":  814,
+                           "Priv":  "U",
+                           "Desc":  "Direcciones IPv4 asignadas, sin la de bucle local ni las automáticas",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B014",
+                           "Motor":  "51",
+                           "Linea":  825,
+                           "Priv":  "U",
+                           "Desc":  "Direcciones IPv6 en uso",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B015",
+                           "Motor":  "51",
+                           "Linea":  840,
+                           "Priv":  "U",
+                           "Desc":  "IP pública por HTTPS",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  11,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B016",
+                           "Motor":  "51",
+                           "Linea":  850,
+                           "Priv":  "U",
+                           "Desc":  "IP pública por DNS",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B017",
+                           "Motor":  "51",
+                           "Linea":  866,
+                           "Priv":  "U",
+                           "Desc":  "Rutas predeterminadas ordenadas por preferencia",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B018",
+                           "Motor":  "51",
+                           "Linea":  877,
+                           "Priv":  "U",
+                           "Desc":  "Ruta y dirección de origen que Windows usará hacia un destino",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  72,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B019",
+                           "Motor":  "51",
+                           "Linea":  882,
+                           "Priv":  "U",
+                           "Desc":  "Comprobar que la puerta de enlace responde",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  41.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  6,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B020",
+                           "Motor":  "51",
+                           "Linea":  892,
+                           "Priv":  "U",
+                           "Desc":  "Adaptadores físicos y virtuales con su estado y velocidad",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B021",
+                           "Motor":  "51",
+                           "Linea":  902,
+                           "Priv":  "U",
+                           "Desc":  "Solo adaptadores físicos conectados",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  104,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B022",
+                           "Motor":  "51",
+                           "Linea":  909,
+                           "Priv":  "U",
+                           "Desc":  "Detalles de la conexión Wi-Fi activa",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  25,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B023",
+                           "Motor":  "51",
+                           "Linea":  921,
+                           "Priv":  "U",
+                           "Desc":  "Rutas IPv4 sin las de multidifusión y difusión",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  34,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B024",
+                           "Motor":  "51",
+                           "Linea":  935,
+                           "Priv":  "A",
+                           "Desc":  "Añadir y quitar una ruta estática temporal",
+                           "Esperado":  "denegado",
+                           "Nota":  "Prueba sin elevar: debe fallar por permisos",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,New-NetRoute",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "No se encontraron objetos MSFT_NetRoute cuya propiedad \u0027DestinationPrefix\u0027 sea igual a \u0027198.51.100.0/24\u0027. Compruebe el valor de la propiedad e inténtelo de nuevo.",
+                                                               "Id":  "CmdletizationQuery_NotFound_DestinationPrefix,Remove-NetRoute",
+                                                               "Categoria":  "ObjectNotFound"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "B025",
+                           "Motor":  "51",
+                           "Linea":  955,
+                           "Priv":  "U",
+                           "Desc":  "Servidores DNS por interfaz y sufijos de búsqueda",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  17,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B026",
+                           "Motor":  "51",
+                           "Linea":  965,
+                           "Priv":  "A",
+                           "Desc":  "Fijar servidores DNS y restablecer los automáticos",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Cambia los servidores DNS del equipo; no se ejecuta para no alterar su configuracion"
+                       },
+                       {
+                           "Id":  "B027",
+                           "Motor":  "51",
+                           "Linea":  980,
+                           "Priv":  "U",
+                           "Desc":  "Ver el perfil de cada conexión",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B028",
+                           "Motor":  "51",
+                           "Linea":  987,
+                           "Priv":  "A",
+                           "Desc":  "Marcar una red como privada",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Cambia el perfil de red; no se ejecuta"
+                       },
+                       {
+                           "Id":  "B029",
+                           "Motor":  "51",
+                           "Linea":  994,
+                           "Priv":  "A",
+                           "Desc":  "Liberar y renovar la dirección por DHCP",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Corta la conexion durante la renovacion DHCP; no se ejecuta"
+                       },
+                       {
+                           "Id":  "B030",
+                           "Motor":  "51",
+                           "Linea":  1014,
+                           "Priv":  "U",
+                           "Desc":  "Vecinos IPv4 de la interfaz principal, ordenados por IP",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  3.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  16,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B031",
+                           "Motor":  "51",
+                           "Linea":  1039,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché de vecinos IPv4",
+                           "Esperado":  "denegado",
+                           "Nota":  "Prueba sin elevar: debe fallar por permisos",
+                           "Segundos":  1.4,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado.\r\n",
+                                                               "Id":  "Windows System Error 5,Remove-NetNeighbor",
+                                                               "Categoria":  "PermissionDenied"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "B032",
+                           "Motor":  "51",
+                           "Linea":  1053,
+                           "Priv":  "U",
+                           "Desc":  "Barrido de la subred y lista de equipos activos (con o sin respuesta al ping)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  5.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  7,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B033",
+                           "Motor":  "51",
+                           "Linea":  1122,
+                           "Priv":  "U",
+                           "Desc":  "Paso 1: guardar la lista de referencia",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  false,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "COMPROBACION FALLIDA"
+                       },
+                       {
+                           "Id":  "B034",
+                           "Motor":  "51",
+                           "Linea":  1130,
+                           "Priv":  "U",
+                           "Desc":  "Paso 2 (más tarde): comparar con la situación actual",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B035",
+                           "Motor":  "51",
+                           "Linea":  1160,
+                           "Priv":  "U",
+                           "Desc":  "Nombre de una IP por DNS inverso, por el sistema y por NetBIOS",
+                           "Esperado":  "ok",
+                           "Nota":  "IP de ejemplo sustituida por la puerta de enlace",
+                           "Segundos":  15.3,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "Excepción al llamar a \"GetHostEntry\" con los argumentos \"1\": \"Host desconocido\"",
+                                                               "Id":  "SocketException",
+                                                               "Categoria":  "NotSpecified"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  12,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "CON ERRORES"
+                       },
+                       {
+                           "Id":  "B036",
+                           "Motor":  "51",
+                           "Linea":  1171,
+                           "Priv":  "U",
+                           "Desc":  "Función Get-NombreEquipo y su aplicación a todos los vecinos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  21.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  5,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B037",
+                           "Motor":  "51",
+                           "Linea":  1196,
+                           "Priv":  "U",
+                           "Desc":  "MAC de los adaptadores propios",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  7,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B038",
+                           "Motor":  "51",
+                           "Linea":  1204,
+                           "Priv":  "U",
+                           "Desc":  "MAC de un equipo de la red a partir de su IP",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B039",
+                           "Motor":  "51",
+                           "Linea":  1221,
+                           "Priv":  "U",
+                           "Desc":  "Fabricante de una MAC mediante la API de macvendors",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B040",
+                           "Motor":  "51",
+                           "Linea":  1234,
+                           "Priv":  "U",
+                           "Desc":  "Descargar la lista de prefijos del IEEE (una sola vez)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  5.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B041",
+                           "Motor":  "51",
+                           "Linea":  1244,
+                           "Priv":  "U",
+                           "Desc":  "Cargar la lista y consultar fabricantes (de una MAC o de todos los vecinos)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  6,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B042",
+                           "Motor":  "51",
+                           "Linea":  1287,
+                           "Priv":  "U",
+                           "Desc":  "Función Get-TipoMac y clasificación de los vecinos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  5,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B043",
+                           "Motor":  "51",
+                           "Linea":  1304,
+                           "Priv":  "U",
+                           "Desc":  "¿Usa este equipo una MAC aleatoria?",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B044",
+                           "Motor":  "51",
+                           "Linea":  1321,
+                           "Priv":  "U",
+                           "Desc":  "Comprobación rápida de puertos característicos de un equipo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  6.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B045",
+                           "Motor":  "51",
+                           "Linea":  1343,
+                           "Priv":  "U",
+                           "Desc":  "Cabecera Server y título de la página web de un equipo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B046",
+                           "Motor":  "51",
+                           "Linea":  1398,
+                           "Priv":  "U",
+                           "Desc":  "Detectar el panel del router y abrirlo en el navegador",
+                           "Esperado":  "ok",
+                           "Nota":  "Sin abrir el navegador",
+                           "Segundos":  3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B047",
+                           "Motor":  "51",
+                           "Linea":  1419,
+                           "Priv":  "U",
+                           "Desc":  "Comprobar el cliente SSH y si el router acepta conexiones SSH",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  22.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B048",
+                           "Motor":  "51",
+                           "Linea":  1429,
+                           "Priv":  "A",
+                           "Desc":  "Instalar el cliente OpenSSH",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Instala software (cliente OpenSSH); se comprueba su presencia en el bloque 47"
+                       },
+                       {
+                           "Id":  "B049",
+                           "Motor":  "51",
+                           "Linea":  1436,
+                           "Priv":  "U",
+                           "Desc":  "Abrir una sesión SSH en el router",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Sesion SSH interactiva con credenciales del router"
+                       },
+                       {
+                           "Id":  "B050",
+                           "Motor":  "51",
+                           "Linea":  1443,
+                           "Priv":  "U",
+                           "Desc":  "Conexión a un router con algoritmos antiguos",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Sesion SSH interactiva con credenciales del router"
+                       },
+                       {
+                           "Id":  "B051",
+                           "Motor":  "51",
+                           "Linea":  1493,
+                           "Priv":  "U",
+                           "Desc":  "Leer las concesiones DHCP de OpenWrt desde PowerShell",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Requiere un router OpenWrt con acceso SSH"
+                       },
+                       {
+                           "Id":  "B052",
+                           "Motor":  "51",
+                           "Linea":  1509,
+                           "Priv":  "A",
+                           "Desc":  "Bloquear toda comunicación entre este PC y un equipo de la LAN",
+                           "Esperado":  "denegado",
+                           "Nota":  "Prueba sin elevar con IP de documentacion 192.0.2.50",
+                           "Segundos":  3.1,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "Acceso denegado. ",
+                                                               "Id":  "Windows System Error 5,New-NetFirewallRule",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "Acceso denegado. ",
+                                                               "Id":  "Windows System Error 5,New-NetFirewallRule",
+                                                               "Categoria":  "PermissionDenied"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "No se encontraron objetos MSFT_NetFirewallRule cuya propiedad \u0027RuleGroup\u0027 sea igual a \u0027Bloqueos LAN\u0027. Compruebe el valor de la propiedad e inténtelo de nuevo.",
+                                                               "Id":  "CmdletizationQuery_NotFound_RuleGroup,Get-NetFirewallRule",
+                                                               "Categoria":  "ObjectNotFound"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  5,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "LIMPIEZA-FW",
+                           "Motor":  "51",
+                           "Linea":  0,
+                           "Priv":  "-",
+                           "Desc":  "Limpieza: reglas de prueba que hubieran quedado",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B055",
+                           "Motor":  "51",
+                           "Linea":  1570,
+                           "Priv":  "U",
+                           "Desc":  "Puertos TCP en escucha y el programa que los abre",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  22,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B056",
+                           "Motor":  "51",
+                           "Linea":  1582,
+                           "Priv":  "U",
+                           "Desc":  "¿Qué programa está usando un puerto concreto?",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B057",
+                           "Motor":  "51",
+                           "Linea":  1593,
+                           "Priv":  "U",
+                           "Desc":  "Servicios alojados en el proceso que atiende un puerto",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B058",
+                           "Motor":  "51",
+                           "Linea":  1602,
+                           "Priv":  "U",
+                           "Desc":  "Conexiones establecidas hacia el exterior y programas que las mantienen",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  29,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B059",
+                           "Motor":  "51",
+                           "Linea":  1614,
+                           "Priv":  "U",
+                           "Desc":  "Puertos UDP abiertos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  31,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B060",
+                           "Motor":  "51",
+                           "Linea":  1626,
+                           "Priv":  "U",
+                           "Desc":  "netstat con PID",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  91,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B061",
+                           "Motor":  "51",
+                           "Linea":  1631,
+                           "Priv":  "A",
+                           "Desc":  "netstat con el nombre del ejecutable",
+                           "Esperado":  "denegado",
+                           "Nota":  "Prueba sin elevar: netstat -b exige elevacion",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  1,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "B062",
+                           "Motor":  "51",
+                           "Linea":  1641,
+                           "Priv":  "U",
+                           "Desc":  "Probar puertos TCP con Test-NetConnection",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  24.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  49,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B063",
+                           "Motor":  "51",
+                           "Linea":  1651,
+                           "Priv":  "U",
+                           "Desc":  "Función Test-PuertoTcp con tiempo de espera configurable",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  115.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  3,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B064",
+                           "Motor":  "51",
+                           "Linea":  1665,
+                           "Priv":  "U",
+                           "Desc":  "Trazar la ruta hasta un destino",
+                           "Esperado":  "ok",
+                           "Nota":  "Incluye pathping (varios minutos)",
+                           "Segundos":  275.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  73,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B065",
+                           "Motor":  "51",
+                           "Linea":  1674,
+                           "Priv":  "U",
+                           "Desc":  "Latencia y pérdida de paquetes durante 30 pings",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  16.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  31,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B066",
+                           "Motor":  "51",
+                           "Linea":  1700,
+                           "Priv":  "U",
+                           "Desc":  "MTU configurado y prueba del MTU real hacia Internet",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  7.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  20,
+                                           "CodigoSalida":  1,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B068",
+                           "Motor":  "51",
+                           "Linea":  1722,
+                           "Priv":  "U",
+                           "Desc":  "Consultas por tipo de registro y contra un servidor concreto",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  8.7,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "microsoft.com : Paquete DNS erróneo",
+                                                               "Id":  "BAD_PACKET,Microsoft.DnsClient.Commands.ResolveDnsName",
+                                                               "Categoria":  "ResourceUnavailable"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  85,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "CON ERRORES"
+                       },
+                       {
+                           "Id":  "B069",
+                           "Motor":  "51",
+                           "Linea":  1734,
+                           "Priv":  "U",
+                           "Desc":  "Comparar el tiempo de respuesta de varios servidores DNS",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B070",
+                           "Motor":  "51",
+                           "Linea":  1752,
+                           "Priv":  "U",
+                           "Desc":  "Ver la caché DNS (completa o filtrada)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B071",
+                           "Motor":  "51",
+                           "Linea":  1758,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché DNS",
+                           "Esperado":  "denegado",
+                           "Nota":  "Se comprueba si de verdad exige elevacion",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  1,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "B072",
+                           "Motor":  "51",
+                           "Linea":  1768,
+                           "Priv":  "U",
+                           "Desc":  "Ver las entradas activas del archivo hosts y abrirlo para editar",
+                           "Esperado":  "ok",
+                           "Nota":  "Sin abrir el Bloc de notas elevado",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B073",
+                           "Motor":  "51",
+                           "Linea":  1777,
+                           "Priv":  "U",
+                           "Desc":  "Servidores DoH conocidos por Windows 11",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  14,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B074",
+                           "Motor":  "51",
+                           "Linea":  1788,
+                           "Priv":  "U",
+                           "Desc":  "Perfiles guardados, conexión actual y redes cercanas",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  82,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B075",
+                           "Motor":  "51",
+                           "Linea":  1799,
+                           "Priv":  "A",
+                           "Desc":  "Listar todas las redes Wi-Fi guardadas con su clave",
+                           "Esperado":  "ok",
+                           "Nota":  "Sin elevar: claves_en_claro debe ser 0. La salida no se guarda; el borrado de la carpeta lo hace la comprobacion",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  32,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  "perfiles=30 claves_en_claro=29",
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B077",
+                           "Motor":  "51",
+                           "Linea":  1829,
+                           "Priv":  "A",
+                           "Desc":  "Generar y abrir el informe de Wi-Fi",
+                           "Esperado":  "denegado",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  1,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "B078",
+                           "Motor":  "51",
+                           "Linea":  1841,
+                           "Priv":  "U",
+                           "Desc":  "Bytes transferidos y errores por adaptador",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  8,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B079",
+                           "Motor":  "51",
+                           "Linea":  1854,
+                           "Priv":  "U",
+                           "Desc":  "Velocidad actual de subida y bajada (muestra de 5 segundos)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  6.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B080",
+                           "Motor":  "51",
+                           "Linea":  1877,
+                           "Priv":  "A",
+                           "Desc":  "Paso 1: filtrar y empezar a capturar",
+                           "Esperado":  "denegado",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "No se pudo establecer la comunicaci├│n con el controlador PktMon:Acceso denegado.",
+                                                               "Id":  "NativeCommandError",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "System.Management.Automation.RemoteException",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "No se pudo agregar el filtro: Acceso denegado.",
+                                                               "Id":  "NativeCommandError",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "System.Management.Automation.RemoteException",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "No se pudo establecer la comunicaci├│n con el controlador PktMon:Acceso denegado.",
+                                                               "Id":  "NativeCommandError",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "System.Management.Automation.RemoteException",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  5,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "DENEGADO (esperado)"
+                       },
+                       {
+                           "Id":  "LIMPIEZA-PKTMON",
+                           "Motor":  "51",
+                           "Linea":  0,
+                           "Priv":  "-",
+                           "Desc":  "Limpieza: detener pktmon si quedo activo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "No se pudo establecer la comunicaci├│n con el controlador PktMon:Acceso denegado.",
+                                                               "Id":  "NativeCommandError",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "System.Management.Automation.RemoteException",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  5,
+                                           "Comprobacion":  null,
+                                           "Denegado":  true,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "CON ERRORES"
+                       },
+                       {
+                           "Id":  "B082",
+                           "Motor":  "51",
+                           "Linea":  1903,
+                           "Priv":  "U",
+                           "Desc":  "Enviar un paquete mágico Wake-on-LAN",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B083",
+                           "Motor":  "51",
+                           "Linea":  1916,
+                           "Priv":  "U",
+                           "Desc":  "Desglose de tiempos de una petición HTTPS",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.2,
+                           "Detalle":  {
+                                           "Errores":  [
+                                                           {
+                                                               "Mensaje":  "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current",
+                                                               "Id":  "NativeCommandError",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "                                 Dload  Upload  Total   Spent   Left   Speed",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "System.Management.Automation.RemoteException",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "  0      0   0      0   0      0      0      0                              0",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "  0 119.3k   0      0   0      0      0      0                              0",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           },
+                                                           {
+                                                               "Mensaje":  "  0 119.3k   0      0   0      0      0      0                              0",
+                                                               "Id":  "NativeCommandErrorMessage",
+                                                               "Categoria":  "NotSpecified"
+                                                           }
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  25,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "CON ERRORES"
+                       },
+                       {
+                           "Id":  "B084",
+                           "Motor":  "51",
+                           "Linea":  1926,
+                           "Priv":  "A",
+                           "Desc":  "Reiniciar un adaptador",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Reinicia el adaptador y corta la conexion"
+                       },
+                       {
+                           "Id":  "B085",
+                           "Motor":  "51",
+                           "Linea":  1931,
+                           "Priv":  "A",
+                           "Desc":  "Restablecer la pila de red (requiere reiniciar)",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Restablece la pila de red y exige reiniciar Windows"
+                       },
+                       {
+                           "Id":  "B076",
+                           "Motor":  "51",
+                           "Linea":  1822,
+                           "Priv":  "A",
+                           "Desc":  "Eliminar un perfil Wi-Fi guardado",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Borra un perfil Wi-Fi guardado"
+                       },
+                       {
+                           "Id":  "B067",
+                           "Motor":  "51",
+                           "Linea":  1711,
+                           "Priv":  "A",
+                           "Desc":  "Fijar la prioridad de una interfaz y restaurarla",
+                           "Estado":  "OMITIDO",
+                           "Motivo":  "Cambia la metrica de la interfaz"
+                       },
+                       {
+                           "Id":  "B086",
+                           "Motor":  "51",
+                           "Linea":  1947,
+                           "Priv":  "U",
+                           "Desc":  "inventario-red.ps1",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  10.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  8,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       }
+                   ]
+}

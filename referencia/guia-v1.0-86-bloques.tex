@@ -1,0 +1,2148 @@
+% !TEX program = pdflatex
+% =====================================================================
+%  GUÍA TÉCNICA DE COMANDOS DE RED EN WINDOWS POWERSHELL
+%  Configuración, descubrimiento, identificación, control y diagnóstico
+%  de la red local desde Windows 10/11
+%
+%  Compatible con Windows PowerShell 5.1 y PowerShell 7 (en Windows)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Codificación, idioma y tipografía
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot,es-nolists,es-nosectiondot]{babel}
+\usepackage[a4paper,top=2.6cm,bottom=2.5cm,left=2.3cm,right=2.3cm,
+headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------
+% Tablas, listas, figuras, encabezados y títulos
+% ---------------------------------------------------------------------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% ---------------------------------------------------------------------
+% Código, cajas y diagramas
+% ---------------------------------------------------------------------
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,raster}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,chains,positioning}
+
+% ---------------------------------------------------------------------
+% URL e hipervínculos
+% ---------------------------------------------------------------------
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% =====================================================================
+% Colores
+% =====================================================================
+\definecolor{acento}{HTML}{1F4E79}
+\definecolor{acentoclaro}{HTML}{E3ECF6}
+\definecolor{codigofondo}{HTML}{F5F7FA}
+\definecolor{codigoborde}{HTML}{C3CCD7}
+\definecolor{codigocoment}{HTML}{5E6A78}
+\definecolor{codigoclave}{HTML}{0B4F8A}
+\definecolor{codigocadena}{HTML}{8A3B12}
+\definecolor{colcmd}{HTML}{0B4F8A}
+\definecolor{colopt}{HTML}{7A1F3D}
+\definecolor{colarch}{HTML}{1E6B3A}
+\definecolor{colnota}{HTML}{2B6CB0}
+\definecolor{colconsejo}{HTML}{2F7D4F}
+\definecolor{coladvert}{HTML}{B7791F}
+\definecolor{colimport}{HTML}{B83232}
+\definecolor{collimit}{HTML}{5A6270}
+\definecolor{colejemplo}{HTML}{5B4B9A}
+\definecolor{tablacab}{HTML}{E6EDF5}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=acento,
+	urlcolor=colnota!85!black,
+	citecolor=acento,
+	bookmarksnumbered=true,
+	bookmarksopen=true,
+	pdfstartview=FitH,
+	pdfauthor={Angel David Ojeda Peralta},
+	pdftitle={Guía técnica de comandos de red en Windows PowerShell},
+	pdfsubject={Configuración de red, descubrimiento e identificación de equipos, firewall y diagnóstico avanzado con PowerShell},
+	pdfkeywords={PowerShell, Windows, redes, ARP, DNS, TCP/IP, firewall, Wi-Fi}
+}
+
+% =====================================================================
+% Ajustes generales de composición
+% =====================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\setlist{itemsep=0.25em, topsep=0.35em, parsep=0.15em, leftmargin=1.6em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Títulos de sección
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titleformat{\section}
+{\normalfont\LARGE\bfseries\color{acento}}{\thesection}{0.6em}{}
+[\vspace{3pt}{\color{acento}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+{\normalfont\Large\bfseries\color{acento}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+{\normalfont\large\bfseries\color{acento!85!black}}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]
+{\normalfont\normalsize\bfseries\color{acento!85!black}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{0pt}{14pt}
+\titlespacing*{\subsection}{0pt}{18pt}{8pt}
+\titlespacing*{\subsubsection}{0pt}{14pt}{6pt}
+\titlespacing*{\paragraph}{0pt}{8pt}{0.6em}
+
+% Índice
+\makeatletter
+\renewcommand*\l@section[2]{%
+	\ifnum \c@tocdepth >\z@
+	\addpenalty\@secpenalty
+	\addvspace{1.0em \@plus\p@}%
+	\setlength\@tempdima{2.0em}%
+	\begingroup
+	\parindent \z@ \rightskip \@pnumwidth
+	\parfillskip -\@pnumwidth
+	\leavevmode \bfseries
+	\advance\leftskip\@tempdima
+	\hskip -\leftskip
+	#1\nobreak\hfil
+	\nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par
+	\endgroup
+	\fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.0em}{3.4em}}
+% Reservar espacio: si no cabe, pasa a la página siguiente
+\newcommand{\necesitaespacio}[1]{\par\penalty-100\begingroup
+	\setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+	\ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\penalty-\@M\fi\endgroup}
+\makeatother
+
+% Encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\small\color{acento!85!black}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{acento!85!black}Redes con PowerShell \textperiodcentered{} Windows 10/11}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+	\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% =====================================================================
+% Bloques de código (listings)
+% =====================================================================
+% Lenguaje PowerShell: palabras clave del lenguaje (clase 1) y cmdlets
+% de red usados en la guía (clase 2). El guion forma parte del nombre.
+\lstdefinelanguage{PowerShell}{
+	sensitive=false,
+	alsoletter={-},
+	morekeywords={begin,break,catch,continue,do,else,elseif,end,exit,filter,
+		finally,for,foreach,function,if,in,param,process,return,switch,throw,
+		trap,try,until,while},
+	morekeywords=[2]{Get-NetIPConfiguration,Get-NetIPAddress,Get-NetRoute,
+		Get-NetAdapter,Get-NetAdapterStatistics,Get-NetNeighbor,Remove-NetNeighbor,
+		Get-DnsClientServerAddress,Set-DnsClientServerAddress,Get-DnsClient,
+		Get-DnsClientGlobalSetting,Get-DnsClientCache,Clear-DnsClientCache,
+		Get-DnsClientDohServerAddress,Resolve-DnsName,Get-NetConnectionProfile,
+		Set-NetConnectionProfile,Get-NetIPInterface,Set-NetIPInterface,
+		Find-NetRoute,Test-NetConnection,Test-Connection,Get-NetTCPConnection,
+		Get-NetUDPEndpoint,New-NetFirewallRule,Get-NetFirewallRule,
+		Get-NetFirewallAddressFilter,Disable-NetFirewallRule,Enable-NetFirewallRule,
+		Remove-NetFirewallRule,Get-NetFirewallProfile,Restart-NetAdapter,
+		Invoke-RestMethod,Invoke-WebRequest,Get-Process,Get-CimInstance,
+		Select-Object,Where-Object,ForEach-Object,Sort-Object,Group-Object,
+		Format-Table,Format-List,Export-Csv,Import-Csv,Measure-Command,
+		Start-Process,Start-Sleep,Get-Date,Get-Content,Set-Content,Get-Clipboard,
+		Get-ChildItem,New-Item,Remove-Item,Join-Path,Test-Path,New-Object,
+		Out-Null,Write-Host,Write-Warning,Get-ExecutionPolicy,Set-ExecutionPolicy,
+		Unblock-File,Set-Location,Push-Location,Pop-Location,Get-Command,
+		Get-Help,Get-Module},
+	morecomment=[l]{\#},
+	morecomment=[s]{<\#}{\#>},
+	morestring=[b]",
+	morestring=[d]',
+}
+\lstdefinestyle{base}{
+	basicstyle=\ttfamily\small,
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false,
+	upquote=true,
+	breaklines=true,
+	breakatwhitespace=true,
+	postbreak=\mbox{\textcolor{codigocoment}{$\hookrightarrow$}\space},
+	tabsize=4,
+	aboveskip=8pt,
+	belowskip=8pt,
+	xleftmargin=6pt,
+	xrightmargin=6pt,
+	framesep=5pt,
+	framerule=0.4pt,
+	extendedchars=true,
+	literate=
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	{ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+	{¿}{{\textquestiondown}}1 {¡}{{\textexclamdown}}1
+	{«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+	{→}{{$\rightarrow$}}2 {←}{{$\leftarrow$}}2 {↓}{{$\downarrow$}}1
+	{—}{{\textemdash}}1 {–}{{\textendash}}1 {·}{{\textperiodcentered}}1
+	{º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1
+	{\%}{{\char37}}1
+}
+\lstdefinestyle{ps}{
+	style=base,
+	language=PowerShell,
+	keywordstyle=\color{codigoclave}\bfseries,
+	keywordstyle=[2]\color{colcmd},
+	commentstyle=\color{codigocoment}\itshape,
+	stringstyle=\color{codigocadena},
+	backgroundcolor=\color{codigofondo},
+	frame=single,
+	rulecolor=\color{codigoborde},
+}
+\lstdefinestyle{bash}{
+	style=base,
+	language=bash,
+	keywordstyle=\color{codigoclave}\bfseries,
+	commentstyle=\color{codigocoment}\itshape,
+	stringstyle=\color{codigocadena},
+	backgroundcolor=\color{codigofondo},
+	frame=single,
+	rulecolor=\color{codigoborde},
+}
+\lstdefinestyle{salida}{
+	style=base,
+	language={},
+	basicstyle=\ttfamily\footnotesize,
+	backgroundcolor=\color{white},
+	frame=single,
+	rulecolor=\color{codigoborde!70!white},
+}
+\lstdefinestyle{sintaxis}{
+	style=base,
+	language={},
+	basicstyle=\ttfamily\small\color{acento!90!black},
+	backgroundcolor=\color{acentoclaro!45!white},
+	frame=leftline,
+	framerule=2pt,
+	rulecolor=\color{acento},
+}
+\lstset{style=ps}
+
+% =====================================================================
+% Entornos de tabla reutilizables (longtable: se dividen entre páginas)
+% =====================================================================
+% Tabla de opciones: \begin{opciones}[Encabezado col. 1] ... \end{opciones}
+\newenvironment{opciones}[1][Opción]{%
+	\par\begingroup\small
+	\begin{longtable}{L{4.25cm}L{11.2cm}}
+		\toprule\rowcolor{tablacab}\cab{#1} & \cab{Significado, valores y uso} \\ \midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{#1} & \cab{Significado, valores y uso (continuación)} \\ \midrule
+		\endhead
+		\bottomrule
+		\endfoot}
+	{\end{longtable}\endgroup}
+% Tabla de errores frecuentes
+\newenvironment{errores}{%
+	\par\begingroup\small
+	\begin{longtable}{L{4.1cm}L{4.9cm}L{6.0cm}}
+		\toprule\rowcolor{tablacab}\cab{Problema} & \cab{Causa probable} & \cab{Solución} \\ \midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Problema} & \cab{Causa probable} & \cab{Solución} \\ \midrule
+		\endhead
+		\bottomrule
+		\endfoot}
+	{\end{longtable}\endgroup}
+
+% =====================================================================
+% Convenciones tipográficas en línea
+% =====================================================================
+\newcommand{\cmd}[1]{\texttt{\textcolor{colcmd}{#1}}}      % cmdlets y ejecutables
+\newcommand{\opt}[1]{\texttt{\textcolor{colopt}{#1}}}      % parámetros
+\newcommand{\arch}[1]{\texttt{\textcolor{colarch}{#1}}}    % archivos, rutas
+\newcommand{\val}[1]{\texttt{#1}}                          % valores literales
+\newcommand{\oblig}[1]{\texttt{<\textit{#1}>}}             % <obligatorio>
+\newcommand{\opcional}[1]{\texttt{[\textit{#1}]}}          % [opcional]
+\newcommand{\tecla}[1]{\tcbox[on line, boxsep=0pt, left=3pt, right=3pt,
+	top=1.5pt, bottom=1.5pt, colback=white, colframe=codigoborde,
+	boxrule=0.5pt, arc=2pt]{\footnotesize\sffamily #1}}
+\newcommand{\cab}[1]{\textbf{#1}}
+
+% =====================================================================
+% Indicador de privilegios: precede a cada bloque de órdenes
+%   \requiere{\usuario}{Descripción}   o   \requiere{\admin}{Descripción}
+% =====================================================================
+\newcommand{\insignia}[3]{\tcbox[on line, boxsep=0pt, left=4pt, right=4pt,
+	top=2pt, bottom=2pt, colback=#1!9!white, colframe=#1, boxrule=0.6pt,
+	arc=2pt]{\footnotesize\sffamily\bfseries\textcolor{#1!85!black}{#2\enspace#3}}}
+\newcommand{\usuario}{\insignia{colconsejo}{\ding{51}}{Usuario estándar}}
+\newcommand{\admin}{\insignia{colimport}{\ding{115}}{Administrador}}
+\newcommand{\requiere}[2]{\par\necesitaespacio{7\baselineskip}%
+	\noindent#1\enspace{\small\itshape\color{collimit}#2}\par\nopagebreak[4]\vspace{-3pt}}
+
+% =====================================================================
+% Cajas de aviso
+% =====================================================================
+\newcommand{\nuevacaja}[3]{%
+	\newtcolorbox{#1}[1][]{%
+		enhanced, breakable,
+		colback=#3!6!white, colframe=#3,
+		boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+		left=8pt, right=8pt, top=5pt, bottom=5pt,
+		before skip=9pt, after skip=9pt,
+		parbox=false,
+		title={#2\ifx\relax##1\relax\else\ ---\ ##1\fi},
+		fonttitle=\bfseries, coltitle=#3!80!black,
+		detach title,
+		before upper={\tcbtitle\textcolor{#3!80!black}{\textbf{.}}\enspace},
+	}%
+}
+\nuevacaja{nota}{Nota}{colnota}
+\nuevacaja{consejo}{Consejo}{colconsejo}
+\nuevacaja{advertencia}{Advertencia}{coladvert}
+\nuevacaja{importante}{Importante}{colimport}
+\nuevacaja{limitacion}{Limitación}{collimit}
+\nuevacaja{ejemplo}{Ejemplo}{colejemplo}
+
+% =====================================================================
+% Diagramas de flujo: elementos impares = datos; pares = herramientas
+%   \flujoh{a,b,c}  (horizontal)
+% =====================================================================
+\tikzset{
+	fdato/.style={draw=codigoborde, fill=codigofondo, rounded corners=2pt,
+		font=\small\ttfamily, inner xsep=7pt, inner ysep=4pt, align=center},
+	fherr/.style={draw=acento, fill=acentoclaro, rounded corners=2pt,
+		font=\small\sffamily\bfseries, text=acento, inner xsep=7pt,
+		inner ysep=4pt, align=center},
+	every join/.style={-{Stealth[length=2.2mm]}, semithick, draw=acento!75!black},
+}
+\newcommand{\flujoh}[1]{%
+	\begin{center}
+		\begin{tikzpicture}[start chain=going right, node distance=6mm]
+			\foreach \x [count=\i] in {#1} {%
+				\ifodd\i\relax
+				\node[fdato, on chain, join] {\x};
+				\else
+				\node[fherr, on chain, join] {\x};
+				\fi
+			}
+		\end{tikzpicture}
+\end{center}}
+
+% =====================================================================
+% Atajos de redacción
+% =====================================================================
+\newcommand{\bs}{\textbackslash{}}    % barra invertida en el texto
+\newcommand{\tl}{\textasciitilde{}}  % virgulilla (~) en el texto
+\newcommand{\ps}{Windows PowerShell}
+\newcommand{\cont}{\texttt{>{}>}}  % indicador de continuación sin ligadura
+\newcommand{\versionguia}{1.0.0}
+
+% =====================================================================
+\begin{document}
+	% =====================================================================
+
+	% ---------------------------------------------------------------------
+	% PORTADA
+	% ---------------------------------------------------------------------
+	\pagenumbering{Alph}% portada con numeración propia: evita el ancla page.1 duplicada
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture, overlay]
+			\fill[acento] (current page.north west) rectangle ([yshift=-8.3cm]current page.north east);
+			\node[anchor=north west, text=white, font=\sffamily\bfseries\fontsize{30}{36}\selectfont,
+			align=left, text width=17cm]
+			at ([xshift=2.3cm, yshift=-1.4cm]current page.north west)
+			{Guía técnica de comandos\\de red en Windows PowerShell};
+			\node[anchor=north west, text=white, font=\sffamily\fontsize{20}{24}\selectfont,
+			align=left, text width=17cm]
+			at ([xshift=2.3cm, yshift=-4cm]current page.north west)
+			{\textit{Angel David Ojeda Peralta · Físico} | \textit{Bases de datos}};
+			\node[anchor=north west, text=acentoclaro, font=\sffamily\Large, align=left, text width=17cm]
+			at ([xshift=2.3cm, yshift=-5.5cm]current page.north west)
+			{Configuración, descubrimiento de dispositivos, identificación,\\control y diagnóstico de la red local desde Windows 10/11};
+		\end{tikzpicture}
+
+		\vspace*{6.4cm}
+
+		{\sffamily\large\color{acento}\textbf{Manual de consulta rápida y referencia operativa}}
+
+		\vspace{0.6cm}
+
+		\begin{tcbraster}[raster columns=3, raster equal height, raster column skip=6pt,
+			raster row skip=6pt, colback=acentoclaro, colframe=acentoclaro, boxrule=0pt,
+			arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, fontupper=\sffamily\small]
+			\begin{tcolorbox}\textbf{\color{acento}Configuración local}\\ IP local y pública, puerta de enlace, rutas y DNS\end{tcolorbox}
+			\begin{tcolorbox}\textbf{\color{acento}Descubrimiento}\\ Caché de vecinos (ARP) y barrido de subred\end{tcolorbox}
+			\begin{tcolorbox}\textbf{\color{acento}Identificación}\\ Nombre de host, MAC, fabricante y MAC aleatorias\end{tcolorbox}
+			\begin{tcolorbox}\textbf{\color{acento}Gestión y control}\\ Panel del router, SSH y Firewall de Windows\end{tcolorbox}
+			\begin{tcolorbox}\textbf{\color{acento}Diagnóstico avanzado}\\ Puertos y procesos, TCP, DNS, Wi-Fi, tráfico, capturas\end{tcolorbox}
+			\begin{tcolorbox}\textbf{\color{acento}Scripts \texttt{.ps1}}\\ Bloques largos, política de ejecución e inventario\end{tcolorbox}
+		\end{tcbraster}
+
+		\vspace{0.9cm}
+
+		\begin{tcolorbox}[enhanced, colback=white, colframe=codigoborde, boxrule=0.5pt, arc=2pt,
+			left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
+			\textbf{\color{acento}Entorno de referencia}\par\smallskip
+			\begin{tabular}{@{}L{4.2cm}L{10.6cm}@{}}
+				Sistema operativo & Windows 11 (24H2, 25H2, 26H2) y Windows 10 22H2\\
+				Intérprete principal & Windows PowerShell 5.1 (\texttt{powershell.exe})\\
+				Intérprete compatible & PowerShell 7.x en Windows (\texttt{pwsh.exe})\\
+				Módulos utilizados & NetTCPIP, NetAdapter, DnsClient, NetSecurity, NetConnection (incluidos en Windows)\\
+			\end{tabular}
+		\end{tcolorbox}
+
+		\vfill
+		{\small\color{collimit}Cada bloque de órdenes indica si debe ejecutarse en una consola abierta como \textbf{Administrador} o si basta un \textbf{usuario estándar}. La sintaxis evita las construcciones exclusivas de PowerShell 7 para que funcione igual en ambos intérpretes.}
+
+		\vspace{0.4cm}
+		{\sffamily\color{acento}Versión \versionguia{} · Noviembre de 2026}\par\smallskip
+		{\footnotesize\color{collimit}© 2026 Angel David Ojeda Peralta · Licencia CC BY-NC-SA 4.0\\ Venta y uso comercial solo con autorización escrita del autor.\\ \url{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}\par}
+	\end{titlepage}
+
+	% ---------------------------------------------------------------------
+	% ÍNDICE
+	% ---------------------------------------------------------------------
+	\pagenumbering{roman}
+	\begingroup
+	\hypersetup{linkcolor=black}
+	\tableofcontents
+	\endgroup
+	\clearpage
+	\pagenumbering{arabic}
+
+	% =====================================================================
+	\section{Introducción}\label{sec:intro}
+	% =====================================================================
+
+	\necesitaespacio{8\baselineskip}
+	\subsection{Propósito de la guía}
+
+	Esta guía es un manual de referencia operativa para trabajar con la red desde \ps{} en Windows 10 y Windows 11. No está pensada para leerse de principio a fin: se abre cuando aparece una tarea concreta («¿cuál es mi IP pública?», «¿qué equipos hay conectados a mi red?», «¿de quién es esta dirección MAC?», «¿qué programa está usando el puerto 8080?») y se busca el bloque de órdenes correspondiente, que puede copiarse y pegarse directamente en la consola.
+
+	Cada tema sigue la misma lógica: primero se explica en pocas líneas \emph{qué} hace la orden y \emph{por qué} funciona así, después aparece el bloque listo para ejecutar y, cuando hace falta, una nota sobre cómo interpretar el resultado o sobre sus límites. Entender el porqué no es un adorno: en redes, saber qué información guarda cada componente (el adaptador, la caché de vecinos, el servidor DNS, el router) es lo que permite elegir la orden correcta y no sacar conclusiones equivocadas de su salida.
+
+	\necesitaespacio{8\baselineskip}
+	\subsection{Alcance}
+
+	La guía cubre cinco bloques temáticos, más dos capítulos preparatorios sobre el entorno y sobre la ejecución de bloques largos y scripts:
+
+	\begin{enumerate}[label=\arabic*.]
+		\item \textbf{Información local y configuración de red} (sección~\ref{sec:local}): IP local y pública, puerta de enlace, interfaces, tabla de rutas y DNS.
+		\item \textbf{Descubrimiento de dispositivos} (sección~\ref{sec:descubrimiento}): lectura pasiva de la caché de vecinos (ARP) y barrido activo de la subred para encontrar equipos que no responden al \emph{ping}.
+		\item \textbf{Identificación de equipos} (sección~\ref{sec:identificacion}): nombre de host, dirección MAC, fabricante según el prefijo OUI, detección de MAC aleatorias y pistas por servicios abiertos.
+		\item \textbf{Gestión y desconexión} (sección~\ref{sec:gestion}): qué se puede controlar realmente desde el PC, cómo abrir el panel del router, administración por SSH y bloqueo de equipos con el Firewall de Windows.
+		\item \textbf{Comandos avanzados y poco conocidos} (sección~\ref{sec:avanzados}): puertos y procesos, pruebas TCP, DNS, perfiles y claves Wi-Fi, estadísticas de tráfico, MTU, capturas de paquetes y Wake-on-LAN, entre otros.
+	\end{enumerate}
+
+	Todo se hace con componentes incluidos en Windows: cmdlets de los módulos de red y, cuando aportan algo que los cmdlets no ofrecen, utilidades clásicas como \cmd{netsh}, \cmd{ipconfig} o \cmd{pktmon}. No se instala software de terceros. La guía se centra en IPv4, que es lo que usan las redes domésticas y de oficina para el descubrimiento local; IPv6 se menciona donde cambia algo.
+
+	\begin{importante}[Uso responsable]
+		Las técnicas de descubrimiento e identificación de esta guía deben usarse en redes propias o con autorización expresa de quien las administra. Un barrido de subred es inocuo para los equipos, pero en una red corporativa o ajena puede infringir sus normas de uso o activar alertas de seguridad. La guía \textbf{no} trata técnicas ofensivas (suplantación ARP, desautenticación Wi-Fi, etc.): el control legítimo de otros dispositivos se ejerce desde el router, como explica la sección~\ref{sec:gestion}.
+	\end{importante}
+
+	\necesitaespacio{16\baselineskip}
+	\subsection{Localizador rápido: ¿qué necesito?}\label{sec:localizador}
+
+	La tabla responde a las preguntas más frecuentes con la orden esencial y la sección donde se explica con detalle, junto con sus variantes.
+
+	\begingroup\small
+	\necesitaespacio{10\baselineskip}
+	\begin{longtable}{L{4.3cm}L{7.3cm}C{1.75cm}C{1.3cm}}
+		\toprule\rowcolor{tablacab}\cab{Quiero\ldots} & \cab{Orden esencial} & \cab{Privilegio} & \cab{Sección}\\\midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Quiero\ldots} & \cab{Orden esencial} & \cab{Privilegio} & \cab{Sección}\\\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Ver toda mi configuración IP & \cmd{Get-NetIPConfiguration} & Usuario & \ref{sec:resumen}\\*
+		Saber mi IP pública & \cmd{Invoke-RestMethod https://api.ipify.org} & Usuario & \ref{sec:ippublica}\\
+		Conocer la puerta de enlace & \cmd{Get-NetRoute -DestinationPrefix 0.0.0.0/0} & Usuario & \ref{sec:gateway}\\
+		Ver los servidores DNS & \cmd{Get-DnsClientServerAddress} & Usuario & \ref{sec:dnsconfig}\\
+		Ver equipos vistos recientemente & \cmd{Get-NetNeighbor -AddressFamily IPv4} & Usuario & \ref{sec:pasivo}\\
+		Encontrar todos los equipos & Barrido asíncrono de la subred & Usuario & \ref{sec:barrido}\\
+		Obtener el nombre de una IP & \cmd{Resolve-DnsName 192.168.1.20} & Usuario & \ref{sec:nombres}\\
+		Saber el fabricante de una MAC & Tabla OUI del IEEE o API & Usuario & \ref{sec:oui}\\
+		Detectar MAC aleatorias & Bit «administrada localmente» & Usuario & \ref{sec:macaleatoria}\\
+		Abrir el panel del router & \cmd{Start-Process "http://\$gw"} & Usuario & \ref{sec:panel}\\
+		Bloquear un equipo de la LAN & \cmd{New-NetFirewallRule ... -Action Block} & Admin. & \ref{sec:firewall}\\
+		Saber qué proceso usa un puerto & \cmd{Get-NetTCPConnection -LocalPort 8080} & Usuario & \ref{sec:puertos}\\
+		Probar un puerto TCP remoto & \cmd{Test-NetConnection host -Port 443} & Usuario & \ref{sec:tcp}\\
+		Vaciar la caché DNS & \cmd{Clear-DnsClientCache} & Admin. & \ref{sec:dnsavanzado}\\
+		Ver claves Wi-Fi guardadas & \cmd{netsh wlan export profile key=clear} & Admin. & \ref{sec:wifi}\\
+		Medir el tráfico de cada adaptador & \cmd{Get-NetAdapterStatistics} & Usuario & \ref{sec:trafico}\\*
+		Capturar paquetes sin Wireshark & \cmd{pktmon start -{}-capture} & Admin. & \ref{sec:pktmon}\\
+	\end{longtable}
+	\endgroup
+
+	\necesitaespacio{14\baselineskip}
+	\subsection{Convenciones de la guía}\label{sec:convenciones}
+
+	\paragraph{Indicador de privilegios} Cada bloque de órdenes va precedido de una etiqueta que indica cómo debe abrirse PowerShell:
+
+	\begin{itemize}
+		\item \usuario{} La orden funciona en una consola normal. No hace falta (ni conviene) elevar privilegios.
+		\item \admin{} La orden modifica la configuración del sistema o lee información protegida, por lo que exige una consola abierta con \emph{Ejecutar como administrador} (sección~\ref{sec:admin}). En una consola normal fallará con «Acceso denegado».
+	\end{itemize}
+
+	\paragraph{Valores que debe cambiar} Cuando un bloque necesita un dato suyo (una IP, una MAC, el nombre de una interfaz), ese dato se asigna en la primera línea a una variable y se marca con el comentario \texttt{\# <- cambie este valor}. Basta con editar esa línea; el resto del bloque no se toca.
+
+	\paragraph{Bloques autónomos} Cada bloque puede ejecutarse por sí solo: si necesita, por ejemplo, la puerta de enlace, la calcula en sus primeras líneas en lugar de depender de una variable creada en otra sección. Por eso algunas líneas se repiten a lo largo de la guía.
+
+	\paragraph{Comentarios} Lo que va detrás de \texttt{\#} es un comentario: PowerShell lo ignora y puede copiarse sin problema.
+
+	\begingroup\small
+	\necesitaespacio{12\baselineskip}
+	\begin{longtable}{L{4.3cm}L{10.76cm}}
+		\toprule\rowcolor{tablacab}\cab{Aspecto} & \cab{Significado}\\\midrule
+		\endfirsthead
+		\bottomrule
+		\endfoot
+		\cmd{Get-NetNeighbor} & Cmdlets, funciones y ejecutables.\\*
+		\opt{-AddressFamily} & Parámetros de un cmdlet o de un ejecutable.\\
+		\arch{C:\bs{}Users\bs{}Public} & Archivos, carpetas y rutas.\\
+		\val{IPv4}, \val{Block} & Valores literales que se pasan a un parámetro.\\
+		\textcolor{codigofondo!50!black}{\rule{0.5cm}{0.25cm}} Bloque gris & Órdenes listas para copiar (sin el indicador \texttt{PS C:\bs{}>}).\\
+		Bloque con barra azul & Sintaxis general: no se copia tal cual, se adapta.\\*
+		Bloque blanco con marco & Salida de ejemplo o contenido que no es PowerShell.\\
+	\end{longtable}
+	\endgroup
+
+	\begin{nota}[Copiar desde el PDF]
+		Los bloques no incluyen el indicador \texttt{PS C:\bs{}>} para que puedan copiarse directamente, usan solo espacios (nunca tabuladores) y no emplean el acento grave \texttt{\textasciigrave} como continuación de línea, porque es invisible al final de una línea y se rompe con facilidad al copiar. Las líneas largas se dividen siempre después de una barra vertical \texttt{|}, de una coma o dentro de llaves, que es donde PowerShell sabe por sí solo que la orden continúa.
+	\end{nota}
+
+	% =====================================================================
+	\clearpage
+	\section{El entorno: Windows PowerShell}\label{sec:entorno}
+	% =====================================================================
+
+	Antes de ejecutar órdenes de red conviene saber en qué intérprete se está trabajando, con qué privilegios y qué particularidades tiene Windows a la hora de mostrar la información. Esta sección reúne esas comprobaciones previas.
+
+	\necesitaespacio{10\baselineskip}
+	\subsection{Windows PowerShell 5.1 y PowerShell 7}\label{sec:versiones}
+
+	En Windows conviven dos intérpretes. \textbf{\ps{} 5.1} (\arch{powershell.exe}) viene integrado en Windows 10 y 11 y se basa en .NET Framework. \textbf{PowerShell 7} (\arch{pwsh.exe}) es la versión multiplataforma basada en .NET moderno; en Windows se instala aparte (por ejemplo, con \cmd{winget install Microsoft.PowerShell}).
+
+	El 17 de noviembre de 2026 Microsoft anunció que \ps{} 5.1 queda \emph{en desuso} (\emph{deprecated}): ya no se desarrolla, pero sigue incluido en Windows y recibe actualizaciones de seguridad durante el ciclo de vida de cada versión. La próxima versión de Windows incluirá PowerShell 7, que funciona en paralelo con 5.1, y las versiones actuales (hasta Windows 11 26H2) mantienen 5.1. Todos los cmdlets de red de esta guía pertenecen a módulos de Windows que funcionan en ambos intérpretes, y la sintaxis evita deliberadamente lo que solo existe en PowerShell 7 (los operadores \texttt{??}, \texttt{\&\&} y \texttt{||}, el operador ternario o \opt{ForEach-Object -Parallel}). Así, un mismo bloque sirve hoy en 5.1 y mañana en 7.
+
+	Para saber qué intérprete y qué versión está usando:
+
+	\requiere{\usuario}{Versión del intérprete y de Windows}
+	\begin{lstlisting}
+$PSVersionTable.PSVersion # 5.1.x = Windows PowerShell; 7.x = PowerShell 7
+$PSVersionTable.PSEdition # Desktop (5.1) o Core (7)
+[Environment]::OSVersion.Version
+\end{lstlisting}
+
+	\necesitaespacio{12\baselineskip}
+	\subsection{Abrir PowerShell como Administrador}\label{sec:admin}
+
+	Windows separa los privilegios mediante el Control de cuentas de usuario (UAC): aunque su cuenta pertenezca al grupo de administradores, las ventanas se abren por defecto con privilegios de usuario estándar. Para obtener un \emph{token} administrativo hay que pedirlo explícitamente, y Windows muestra una confirmación. Las formas más directas son:
+
+	\begin{enumerate}[label=\arabic*.]
+		\item Pulse \tecla{Win}+\tecla{X} y elija \textbf{Terminal (Administrador)}. En Windows 10 la opción se llama \textbf{Windows PowerShell (Administrador)}.
+		\item Escriba \textit{PowerShell} en el menú Inicio y elija \textbf{Ejecutar como administrador}.
+		\item Desde una consola ya abierta, lance otra elevada con la orden siguiente (para PowerShell 7 cambie \texttt{powershell} por \texttt{pwsh}).
+	\end{enumerate}
+
+	\requiere{\usuario}{Abre una nueva ventana elevada (Windows pide confirmación)}
+	\begin{lstlisting}
+Start-Process -FilePath powershell -Verb RunAs
+\end{lstlisting}
+
+	Una consola elevada muestra la palabra \textbf{Administrador} en el título de la ventana. Si quiere comprobarlo desde la propia consola, por ejemplo al comienzo de un script:
+
+	\requiere{\usuario}{¿Se está ejecutando como Administrador? (True o False)}
+	\begin{lstlisting}
+$yo = [Security.Principal.WindowsIdentity]::GetCurrent()
+$rol = [Security.Principal.WindowsBuiltInRole]::Administrator
+(New-Object Security.Principal.WindowsPrincipal($yo)).IsInRole($rol)
+\end{lstlisting}
+
+	\begin{consejo}[Mínimo privilegio]
+		Use una consola de administrador solo para los bloques marcados como tales y ciérrela al terminar. Las consultas (ver la IP, listar vecinos, resolver nombres) no necesitan privilegios, y trabajar sin ellos evita cambios accidentales en la configuración.
+	\end{consejo}
+
+	\necesitaespacio{12\baselineskip}
+	\subsection{Los módulos de red y la canalización de objetos}\label{sec:modulos}
+
+	Los cmdlets de red de Windows se agrupan en módulos que se cargan solos al usarlos: \textbf{NetTCPIP} (direcciones, rutas, vecinos, conexiones TCP/UDP), \textbf{NetAdapter} (adaptadores y sus estadísticas), \textbf{DnsClient} (resolución y caché DNS), \textbf{NetSecurity} (Firewall de Windows) y \textbf{NetConnection} (perfiles de red). Para explorar lo que ofrece cada uno:
+
+	\requiere{\usuario}{Listar los cmdlets de un módulo y ver ejemplos de uno de ellos}
+	\begin{lstlisting}
+Get-Command -Module NetTCPIP, DnsClient | Sort-Object Name
+Get-Help Get-NetNeighbor -Examples
+\end{lstlisting}
+	
+	Si la ayuda aparece incompleta (solo la sintaxis), es porque Windows no trae los archivos de ayuda instalados: descárguelos una vez con \cmd{Update-Help} en una consola de Administrador.
+
+	La diferencia clave con \cmd{ipconfig} o \cmd{arp} es que los cmdlets devuelven \textbf{objetos}, no texto. Un objeto tiene propiedades con nombre (\val{IPAddress}, \val{State}, \val{InterfaceAlias}\ldots) que pueden filtrarse con \cmd{Where-Object}, elegirse con \cmd{Select-Object}, ordenarse con \cmd{Sort-Object} y exportarse con \cmd{Export-Csv} sin recortar columnas de texto. Por eso los bloques de esta guía siguen el patrón \emph{obtener} $\rightarrow$ \emph{filtrar} $\rightarrow$ \emph{seleccionar} $\rightarrow$ \emph{mostrar}, y \cmd{Format-Table} aparece siempre al final: convierte los objetos en texto para la pantalla, de modo que nada de lo que venga detrás podrá ya filtrarlos.
+
+	\flujoh{objetos,Where-Object,objetos filtrados,Format-Table,texto}
+
+	\necesitaespacio{8\baselineskip}
+	\subsection{Salidas traducidas: cmdlets frente a utilidades clásicas}
+
+	Las utilidades clásicas (\cmd{ipconfig}, \cmd{netsh}, \cmd{arp}, \cmd{nbtstat}) muestran su salida en el idioma de Windows: en un sistema en español, \cmd{netsh wlan show profiles} escribe «Perfil de todos los usuarios» y en uno en inglés «All User Profile». Analizar ese texto con expresiones regulares produce scripts que fallan al cambiar de idioma. Los cmdlets, en cambio, usan siempre los mismos nombres de propiedades en inglés. Regla práctica: \textbf{para leer a simple vista, cualquiera sirve; para procesar el resultado, use cmdlets} o, si no hay cmdlet, un formato estructurado (como el XML que exporta \cmd{netsh wlan export profile}, sección~\ref{sec:wifi}).
+
+	\necesitaespacio{8\baselineskip}
+	\subsection{Consideraciones previas}\label{sec:previas}
+
+	\begin{itemize}
+		\item \textbf{Interfaz correcta.} Muchos bloques eligen automáticamente «la interfaz activa con puerta de enlace». Si tiene una VPN conectada, un adaptador virtual de Hyper-V o WSL (\val{vEthernet}) o dos conexiones a la vez (Ethernet y Wi-Fi), compruebe con \cmd{Get-NetIPConfiguration} que la interfaz elegida es la de su red local; si no, desconecte la VPN o fije la interfaz por su nombre.
+		\item \textbf{Perfil de red.} Windows clasifica cada red como \val{Public} o \val{Private}. En una red pública el firewall es más restrictivo y su equipo responde menos a otros; para descubrir equipos en casa conviene que la red esté marcada como privada (sección~\ref{sec:perfil}).
+		\item \textbf{Aislamiento de clientes.} Muchas redes de invitados y puntos de acceso públicos impiden que los clientes se vean entre sí. En ellas solo verá la puerta de enlace, y no es un fallo de la guía.
+		\item \textbf{Mismo segmento.} El descubrimiento por ARP solo alcanza el segmento local (la misma subred y el mismo dominio de difusión). Un equipo detrás de otro router no aparece en su caché de vecinos.
+		\item \textbf{Antivirus y sistemas de detección.} Un barrido de cientos de direcciones en segundos puede ser señalado por un software de seguridad. En redes propias es inofensivo; en redes administradas por otros, consulte antes.
+	\end{itemize}
+
+	% =====================================================================
+	\clearpage
+	\section{Ejecución de bloques largos y scripts \texttt{.ps1}}\label{sec:bloques}
+	% =====================================================================
+
+	Los bloques de una sola línea se pegan y se ejecutan sin más. Los de varias líneas (bucles, funciones, el inventario completo del apéndice~\ref{sec:inventario}) plantean dudas típicas: aparece \cont{} y la consola parece «quedarse esperando», o el script no arranca por la política de ejecución. Esta sección explica qué ocurre en cada caso y cómo trabajar sin fricciones.
+
+	\necesitaespacio{14\baselineskip}
+	\subsection{Qué significa el indicador \texorpdfstring{\cont}{>>}}\label{sec:continuacion}
+
+	PowerShell lee cada orden con un analizador sintáctico (\emph{parser}). Cuando usted pulsa \tecla{Intro}, el analizador comprueba si lo escrito forma una instrucción completa. Si falta algo para cerrarla (una llave, un paréntesis, unas comillas) o si la línea termina en un símbolo que exige continuación (como \texttt{|}), PowerShell no ejecuta nada: muestra el \textbf{indicador de continuación} \cont{} y espera el resto. Es exactamente lo que hace falta para escribir un bucle o una función en varias líneas, de modo que ver \cont{} mientras se pega un bloque largo es normal.
+
+	El problema aparece cuando el \cont{} \emph{se queda} al final, después de haber pegado todo: significa que algo quedó sin cerrar o que la consola espera una confirmación.
+
+	\begingroup\small
+	\necesitaespacio{12\baselineskip}
+	\begin{longtable}{L{4.6cm}L{4.9cm}L{5.5cm}}
+		\toprule\rowcolor{tablacab}\cab{Situación} & \cab{Por qué aparece \cont{}} & \cab{Qué hacer}\\\midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Situación} & \cab{Por qué aparece \cont{}} & \cab{Qué hacer}\\\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Bloque pegado sin la última línea vacía & El analizador espera saber si la instrucción continúa (por ejemplo, si a un \texttt{if} le seguirá un \texttt{else}) & Pulse \tecla{Intro} una vez más sobre la línea vacía\\*
+		Llave, paréntesis o corchete sin cerrar & La instrucción está incompleta & Escriba el cierre que falta y pulse \tecla{Intro}, o cancele con \tecla{Ctrl}+\tecla{C}\\
+		Comillas sin cerrar & Todo lo que sigue se toma como parte de la cadena & Cancele con \tecla{Ctrl}+\tecla{C} y revise el texto copiado\\
+		Línea que termina en \texttt{|} & La canalización exige otro comando & Escriba el comando siguiente o cancele\\
+		Línea que termina en el acento grave \texttt{\textasciigrave} & Es el carácter de continuación explícita & Evítelo: esta guía no lo usa\\*
+		Copia incompleta desde el PDF & Faltan las últimas líneas del bloque & Cancele y vuelva a seleccionar el bloque entero\\
+	\end{longtable}
+	\endgroup
+
+	\necesitaespacio{10\baselineskip}
+	\subsection{Completar o cancelar una entrada}\label{sec:cancelar}
+
+	\begin{itemize}
+		\item \textbf{Completar:} si sabe qué falta, escríbalo en la línea \cont{} y pulse \tecla{Intro}. Si no falta nada, pulse \tecla{Intro} en una línea vacía: el analizador entiende que la instrucción terminó y la ejecuta.
+		\item \textbf{Cancelar:} \tecla{Ctrl}+\tecla{C} descarta \emph{toda} la entrada de varias líneas y devuelve el indicador normal \texttt{PS C:\bs{}>}. No se ejecuta nada de lo pegado. La misma combinación detiene una orden que ya está en marcha (por ejemplo, un \cmd{ping -t}).
+		\item \textbf{Limpiar sin cancelar:} con el módulo PSReadLine (presente por defecto en Windows 10/11), \tecla{Esc} borra la línea que se está editando, pero no siempre las anteriores de la misma entrada; \tecla{Ctrl}+\tecla{C} es la vía segura.
+	\end{itemize}
+
+	\necesitaespacio{14\baselineskip}
+	\subsection{Pegar correctamente en la consola}\label{sec:pegar}
+
+	Hay dos maneras de pegar y se comportan distinto:
+
+	\begin{itemize}
+		\item \tecla{Ctrl}+\tecla{V} (recomendada). PSReadLine inserta el bloque completo en el editor de la línea de órdenes, sin ejecutar nada. Puede revisarlo con las flechas y ejecutarlo con un solo \tecla{Intro}.
+		\item \textbf{Clic derecho}. La consola «teclea» el texto línea a línea, como si cada salto fuera un \tecla{Intro}. Cada instrucción completa se ejecuta en cuanto se termina de escribir, y las incompletas muestran \cont{}.
+	\end{itemize}
+
+	Windows Terminal puede mostrar el aviso «Está a punto de pegar texto que contiene varias líneas»: es una protección, no un error; acéptelo si el texto es el que quería pegar.
+
+	\begin{advertencia}[Por qué esta guía escribe \texttt{\} else \{} en la misma línea]
+		Con el pegado línea a línea, una línea que contiene solo \texttt{\}} cierra un \texttt{if} completo y PowerShell lo ejecuta en ese momento; si la línea siguiente empieza por \texttt{else} o \texttt{catch}, llega «huérfana» y se produce un error. Por eso todos los bloques escriben \texttt{\} else \{}, \texttt{\} catch \{} y \texttt{\} finally \{} en una misma línea, y no dejan líneas en blanco dentro de una instrucción. Si escribe sus propios scripts para pegarlos en la consola, siga la misma regla.
+	\end{advertencia}
+
+	\necesitaespacio{14\baselineskip}
+	\subsection{Guardar y ejecutar scripts \texttt{.ps1}}\label{sec:scripts}
+
+	Para bloques largos o que vaya a reutilizar, lo más cómodo es guardarlos como script: un archivo de texto con extensión \arch{.ps1}. Se ejecuta entero con una sola orden y evita los problemas del pegado.
+
+	\paragraph{Paso 1. Crear el archivo} La forma más directa es copiar el bloque desde el PDF y volcar el portapapeles en un archivo. Este método evita abrir un editor y además fija la codificación correcta.
+
+	\requiere{\usuario}{Guarda el contenido del portapapeles como script en Documentos}
+	\begin{lstlisting}
+$docs = [Environment]::GetFolderPath('MyDocuments')
+$ruta = Join-Path $docs 'inventario-red.ps1'
+Get-Clipboard -Raw | Set-Content -Path $ruta -Encoding UTF8
+notepad $ruta # opcional: revisar o editar el archivo
+\end{lstlisting}
+
+	\begin{importante}[Codificación y tildes]
+		\ps{} 5.1 interpreta los archivos \arch{.ps1} sin marca de orden de bytes (BOM) con la página de códigos de Windows, no como UTF-8. Si el script contiene letras con tilde, se verán caracteres extraños y, en casos raros, un carácter mal leído puede romper unas comillas. \opt{Set-Content -Encoding UTF8} en 5.1 escribe UTF-8 \emph{con} BOM, que es lo correcto; si guarda con el Bloc de notas, elija en «Codificación» la opción \textbf{UTF-8 con BOM}. PowerShell 7 lee bien ambos formatos. Los scripts de esta guía solo usan tildes en comentarios, por lo que funcionan incluso si la codificación no es la ideal.
+	\end{importante}
+
+	\paragraph{Paso 2. Permitir la ejecución de scripts} Windows cliente trae la \textbf{política de ejecución} en \val{Restricted}: permite órdenes interactivas pero bloquea cualquier archivo \arch{.ps1}, con un mensaje como «no se puede cargar el archivo\ldots{} porque la ejecución de scripts está deshabilitada en este sistema». La política no es una barrera de seguridad fuerte, sino una protección contra la ejecución accidental. El valor recomendado es \val{RemoteSigned}: ejecuta los scripts creados en su equipo y exige firma a los descargados de Internet. Aplicada al ámbito \val{CurrentUser}, no requiere privilegios de administrador.
+
+	\requiere{\usuario}{Consultar y ajustar la política de ejecución para su usuario}
+	\begin{lstlisting}
+Get-ExecutionPolicy -List
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+\end{lstlisting}
+
+	La orden pide confirmación; responda \texttt{S} (o \texttt{Y} en un sistema en inglés). Si \cmd{Get-ExecutionPolicy -List} muestra un valor en \val{MachinePolicy} o \val{UserPolicy}, la política la impone una directiva de grupo (habitual en equipos de empresa) y prevalece sobre su ajuste.
+
+	Si prefiere no cambiar la política de forma permanente, tiene dos alternativas puntuales:
+
+	\requiere{\usuario}{Permitir scripts solo en esta ventana (se pierde al cerrarla)}
+	\begin{lstlisting}
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+\end{lstlisting}
+
+	\requiere{\usuario}{Ejecutar un único script sin tocar la política}
+	\begin{lstlisting}
+$docs = [Environment]::GetFolderPath('MyDocuments')
+$ruta = Join-Path $docs 'inventario-red.ps1'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ruta
+\end{lstlisting}
+
+	Un script \emph{descargado} (navegador, correo) lleva una marca de origen en Internet y \val{RemoteSigned} lo bloquea. Después de revisar su contenido, quite la marca con \cmd{Unblock-File}:
+
+	\requiere{\usuario}{Desbloquear un script descargado tras revisarlo}
+	\begin{lstlisting}
+Unblock-File -Path "$env:USERPROFILE\Downloads\script.ps1"
+\end{lstlisting}
+
+	\paragraph{Paso 3. Ejecutar el script} PowerShell no ejecuta archivos de la carpeta actual por su nombre solo (una medida para evitar que un archivo malicioso suplante a un comando). Hay que indicar la ruta: relativa con \texttt{.\bs{}} o completa con el operador de llamada \texttt{\&}.
+
+	\begin{lstlisting}[style=sintaxis]
+.\nombre.ps1 # ruta relativa a la carpeta actual
+& "C:\ruta con espacios\nombre.ps1" # ruta completa con el operador &
+. .\nombre.ps1 # dot-sourcing: conserva variables y funciones
+\end{lstlisting}
+	
+	\requiere{\usuario}{Ejecutar el script guardado en el paso 1 (use una consola de Administrador si el script lo requiere)}
+	\begin{lstlisting}
+$docs = [Environment]::GetFolderPath('MyDocuments')
+Set-Location -Path $docs
+.\inventario-red.ps1
+\end{lstlisting}
+
+	El \emph{dot-sourcing} (un punto, un espacio y la ruta) ejecuta el script dentro de la sesión actual, de modo que sus variables y funciones quedan disponibles después; es útil para cargar las funciones auxiliares de la sección~\ref{sec:identificacion} y usarlas a mano.
+
+	\begin{nota}[Carpeta Documentos y OneDrive]
+		Si la copia de seguridad de OneDrive está activada, la carpeta Documentos puede estar en \arch{\%USERPROFILE\%\bs{}OneDrive\bs{}Documentos}. Por eso los bloques obtienen la ruta con \texttt{[Environment]::GetFolderPath('MyDocuments')}, que devuelve la ubicación real.
+	\end{nota}
+
+	\necesitaespacio{12\baselineskip}
+	\subsection{Alternativas para ejecutar bloques sin fricciones}\label{sec:editores}
+
+	\begin{itemize}
+		\item \textbf{Windows PowerShell ISE} (\arch{powershell\_ise.exe}). Entorno gráfico incluido con \ps{} 5.1: un panel de edición y otro de consola. \tecla{F5} ejecuta el script completo y \tecla{F8} solo la selección, lo que permite probar un bloque por partes. No admite PowerShell 7 y Microsoft ya no lo desarrolla, pero sigue siendo cómodo para pegar y probar. En algunas instalaciones aparece como característica opcional (Configuración $\rightarrow$ Sistema $\rightarrow$ Características opcionales). Para abrirlo como administrador, busque «ISE» en Inicio y elija \emph{Ejecutar como administrador}.
+		\item \textbf{Visual Studio Code} con la extensión oficial \textbf{PowerShell}. Es la herramienta que Microsoft recomienda para escribir scripts: resalta errores de sintaxis mientras escribe, \tecla{F8} ejecuta la selección y \tecla{F5} el archivo, y funciona con 5.1 y con 7.
+		\item \textbf{Windows Terminal}. No es un editor, pero mejora mucho la consola: pestañas, perfiles para \arch{powershell.exe} y \arch{pwsh.exe}, y un pegado multilínea fiable con \tecla{Ctrl}+\tecla{V}.
+	\end{itemize}
+
+	Para un uso ocasional basta la consola con \tecla{Ctrl}+\tecla{V}; para depurar o modificar un bloque largo, ISE o VS Code ahorran tiempo porque permiten ejecutar trozos y ver los errores en contexto.
+
+	% =====================================================================
+	\clearpage
+	\section{Información local y configuración de red}\label{sec:local}
+	% =====================================================================
+	
+	La configuración de red de un equipo se organiza en capas, y cada orden de esta sección consulta una de ellas. El \textbf{adaptador} es la tarjeta física o virtual (Ethernet, Wi-Fi, VPN) con su dirección MAC y su velocidad de enlace. Sobre él se asigna la \textbf{configuración IP}: una dirección, un prefijo que delimita la subred, una puerta de enlace y unos servidores DNS, normalmente entregados por el servidor DHCP del router. La \textbf{tabla de rutas} decide por qué adaptador sale cada paquete. Y fuera de su red, el router traduce todas las direcciones privadas a una sola \textbf{IP pública} mediante NAT.
+	
+	\flujoh{adaptador,IP y prefijo,tabla de rutas,router (NAT),IP pública}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Resumen de la configuración}\label{sec:resumen}
+	
+	\cmd{Get-NetIPConfiguration} es el equivalente moderno de \cmd{ipconfig}: muestra por cada interfaz su dirección, la puerta de enlace y los servidores DNS. Con \opt{-Detailed} añade la MAC, el estado del enlace y el perfil de red.
+	
+	\requiere{\usuario}{Configuración IP de todas las interfaces}
+	\begin{lstlisting}
+Get-NetIPConfiguration
+Get-NetIPConfiguration -Detailed
+ipconfig /all # vista clásica, con la salida traducida al idioma de Windows
+\end{lstlisting}
+	
+	El bloque siguiente localiza la interfaz principal, definida como la interfaz conectada que tiene puerta de enlace IPv4 (la que lleva el tráfico hacia Internet), y resume sus datos en un único objeto. El criterio de selección se reutiliza en muchos bloques de la guía.
+	
+	\requiere{\usuario}{Ficha de la interfaz principal}
+	\begin{lstlisting}
+$cfg = Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1
+$dir = $cfg.IPv4Address | Select-Object -First 1
+$dns = $cfg.DNSServer | Where-Object AddressFamily -eq 2 # 2 = IPv4
+[pscustomobject]@{
+    Interfaz = $cfg.InterfaceAlias
+    IPv4 = $dir.IPAddress
+    Prefijo = $dir.PrefixLength
+    PuertaEnlace = ($cfg.IPv4DefaultGateway | Select-Object -First 1).NextHop
+    DNS = $dns.ServerAddresses -join ', '
+    MAC = $cfg.NetAdapter.MacAddress
+}
+\end{lstlisting}
+	
+	\begin{nota}[Qué es el prefijo]
+		El \textbf{prefijo} (notación CIDR) indica cuántos de los 32 bits de la dirección identifican a la red; el resto identifica al equipo dentro de ella. Un prefijo \val{24} equivale a la máscara \val{255.255.255.0}: los tres primeros números son la red (por ejemplo, \val{192.168.1}) y el último distingue a cada equipo, con 254 direcciones utilizables (de \val{.1} a \val{.254}; la \val{.0} identifica la red y la \val{.255} es la de difusión). Con prefijo \val{23} hay 510 direcciones, y con \val{22}, 1022.
+	\end{nota}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Dirección IP local}\label{sec:iplocal}
+	
+	\requiere{\usuario}{Direcciones IPv4 asignadas, sin la de bucle local ni las automáticas}
+	\begin{lstlisting}
+Get-NetIPAddress -AddressFamily IPv4 |
+    Where-Object { $_.IPAddress -notlike '169.254.*' } |
+    Where-Object { $_.InterfaceAlias -notlike 'Loopback*' } |
+    Sort-Object InterfaceAlias |
+    Format-Table InterfaceAlias, IPAddress, PrefixLength, PrefixOrigin -AutoSize
+\end{lstlisting}
+	
+	La columna \val{PrefixOrigin} dice de dónde viene la dirección: \val{Dhcp} (asignada por el router), \val{Manual} (configurada a mano) o \val{WellKnown} (reservada). Una dirección \val{169.254.x.x} (APIPA) significa que el equipo pidió una dirección por DHCP y nadie le respondió: hay un problema de conexión con el router, no de configuración del PC.
+	
+	\requiere{\usuario}{Direcciones IPv6 en uso}
+	\begin{lstlisting}
+Get-NetIPAddress -AddressFamily IPv6 -AddressState Preferred |
+    Format-Table InterfaceAlias, IPAddress, PrefixOrigin, SuffixOrigin -AutoSize
+\end{lstlisting}
+	
+	En IPv6 es normal tener varias direcciones por interfaz: una de enlace local (\val{fe80::}), una o más globales y otras temporales de privacidad (\val{SuffixOrigin} = \val{Random}).
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Dirección IP pública}\label{sec:ippublica}
+	
+	Su PC solo conoce su dirección privada. La pública la tiene el router, que la comparte entre todos los equipos de la red mediante NAT. Para conocerla hay que preguntar a un servidor externo qué dirección ve llegar. Hay dos vías, y conviene conocer ambas.
+	
+	\paragraph{Vía HTTP} Un servicio web devuelve, como texto, la dirección desde la que se le consulta. La primera línea obliga a usar TLS 1.2, porque \ps{} 5.1 puede intentar protocolos antiguos que los servidores actuales rechazan («No se puede crear un canal seguro SSL/TLS»); en PowerShell 7 es inofensiva.
+	
+	\requiere{\usuario}{IP pública por HTTPS}
+	\begin{lstlisting}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Invoke-RestMethod -Uri 'https://api.ipify.org' # IPv4 pública
+Invoke-RestMethod -Uri 'https://api64.ipify.org' # IPv6 si su conexión la tiene
+Invoke-RestMethod -Uri 'https://ipinfo.io/json' # IP, ciudad aproximada y proveedor
+\end{lstlisting}
+	
+	\paragraph{Vía DNS} Los servidores de OpenDNS responden a la consulta del nombre especial \val{myip.opendns.com} con la dirección de quien pregunta. No depende de ningún servicio web y funciona aunque la navegación esté filtrada.
+	
+	\requiere{\usuario}{IP pública por DNS}
+	\begin{lstlisting}
+$srv = 'resolver1.opendns.com'
+$r = Resolve-DnsName -Name 'myip.opendns.com' -Server $srv -Type A -DnsOnly
+($r | Where-Object Type -eq 'A').IPAddress
+\end{lstlisting}
+	
+	\begin{nota}[CGNAT]
+		Si la IP pública obtenida no coincide con la dirección WAN que muestra el panel de su router, o si el router muestra una WAN en el rango \val{100.64.0.0/10}, su proveedor usa CGNAT: comparte una misma IP pública entre varios clientes. En ese caso no podrá abrir puertos hacia su red desde Internet, aunque la configuración del router sea correcta.
+	\end{nota}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Puerta de enlace predeterminada}\label{sec:gateway}
+	
+	La puerta de enlace es el router al que su equipo envía todo lo que no pertenece a su subred. En la tabla de rutas aparece como la \emph{ruta predeterminada}, con destino \val{0.0.0.0/0} («cualquier dirección»). Si hay varias (Wi-Fi y Ethernet a la vez, o una VPN), Windows elige la de menor métrica total, que es la suma de la métrica de la ruta y la de la interfaz.
+	
+	\requiere{\usuario}{Rutas predeterminadas ordenadas por preferencia}
+	\begin{lstlisting}
+Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+    Select-Object InterfaceAlias, NextHop, RouteMetric, InterfaceMetric,
+        @{ n = 'MetricaTotal'; e = { $_.RouteMetric + $_.InterfaceMetric } } |
+    Sort-Object MetricaTotal |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	La columna \val{NextHop} es la dirección de la puerta de enlace. Para saber qué camino tomaría \emph{de verdad} un paquete hacia un destino concreto (interfaz, IP de origen y siguiente salto), \cmd{Find-NetRoute} consulta la decisión del propio sistema:
+	
+	\requiere{\usuario}{Ruta y dirección de origen que Windows usará hacia un destino}
+	\begin{lstlisting}
+Find-NetRoute -RemoteIPAddress '8.8.8.8'
+\end{lstlisting}
+	
+	\requiere{\usuario}{Comprobar que la puerta de enlace responde}
+	\begin{lstlisting}
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+Test-Connection -ComputerName $gw -Count 4
+\end{lstlisting}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Interfaces de red}\label{sec:interfaces}
+	
+	\requiere{\usuario}{Adaptadores físicos y virtuales con su estado y velocidad}
+	\begin{lstlisting}
+Get-NetAdapter |
+    Sort-Object Status, Name |
+    Select-Object Name, Status, LinkSpeed, MacAddress, InterfaceDescription |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	El estado \val{Up} indica enlace activo; \val{Disconnected}, cable desconectado o Wi-Fi sin asociar; \val{Disabled}, adaptador desactivado en Windows. Con \opt{-Physical} solo aparecen las tarjetas reales, sin adaptadores de VPN, Hyper-V o WSL:
+	
+	\requiere{\usuario}{Solo adaptadores físicos conectados}
+	\begin{lstlisting}
+Get-NetAdapter -Physical | Where-Object Status -eq 'Up'
+\end{lstlisting}
+	
+	Para la conexión Wi-Fi actual (nombre de la red, punto de acceso, canal, banda, señal y velocidades negociadas) no existe un cmdlet equivalente, y se usa \cmd{netsh}:
+	
+	\requiere{\usuario}{Detalles de la conexión Wi-Fi activa}
+	\begin{lstlisting}
+netsh wlan show interfaces
+\end{lstlisting}
+	
+	\begin{advertencia}[Permiso de ubicación en Windows 11 24H2 y posteriores]
+		Desde Windows 11 24H2, las órdenes \cmd{netsh wlan} que revelan información de redes inalámbricas (nombre de la red, BSSID, redes cercanas) requieren que los \textbf{servicios de ubicación} estén activados, porque la lista de puntos de acceso permite deducir dónde está el equipo. Si la orden responde que necesita permiso de ubicación (en inglés, \texttt{Network shell commands need location permission to access WLAN information}), actívelos en Configuración $\rightarrow$ Privacidad y seguridad $\rightarrow$ Ubicación. Ser administrador no evita este requisito.
+	\end{advertencia}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Tabla de enrutamiento}\label{sec:rutas}
+	
+	\requiere{\usuario}{Rutas IPv4 sin las de multidifusión y difusión}
+	\begin{lstlisting}
+Get-NetRoute -AddressFamily IPv4 |
+    Where-Object DestinationPrefix -notmatch '^(224|255)\.' |
+    Sort-Object InterfaceAlias, RouteMetric |
+    Select-Object DestinationPrefix, NextHop, InterfaceAlias, RouteMetric |
+    Format-Table -AutoSize
+route print -4 # vista clásica
+\end{lstlisting}
+	
+	Cómo se lee: \val{DestinationPrefix} es el conjunto de destinos al que se aplica la ruta. Un \val{NextHop} de \val{0.0.0.0} significa «en el enlace»: el destino está en la misma subred y se le habla directamente, sin router. Cuando varias rutas coinciden con un destino, gana la de prefijo más largo (la más específica); a igualdad de prefijo, la de menor métrica.
+	
+	Si necesita llegar a otra red a través de un router distinto del predeterminado (por ejemplo, a la red de un laboratorio detrás de \val{192.168.1.254}), puede añadir una ruta estática. Con \opt{-PolicyStore ActiveStore} la ruta desaparece al reiniciar, lo que la hace ideal para pruebas:
+	
+	\requiere{\admin}{Añadir y quitar una ruta estática temporal}
+	\begin{lstlisting}
+$interfaz = 'Ethernet' # <- cambie este valor
+$destino = '10.10.0.0/16' # <- red de destino
+$salto = '192.168.1.254' # <- router que conoce esa red
+$param = @{
+    DestinationPrefix = $destino
+    InterfaceAlias = $interfaz
+    NextHop = $salto
+    PolicyStore = 'ActiveStore'
+}
+New-NetRoute @param
+Remove-NetRoute -DestinationPrefix $destino -Confirm:$false # para quitarla
+\end{lstlisting}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Configuración DNS}\label{sec:dnsconfig}
+	
+	El DNS traduce nombres (\val{www.ejemplo.com}) a direcciones IP. Cada interfaz tiene su propia lista de servidores DNS, normalmente la dirección del router, que a su vez reenvía las consultas al proveedor.
+	
+	\requiere{\usuario}{Servidores DNS por interfaz y sufijos de búsqueda}
+	\begin{lstlisting}
+Get-DnsClientServerAddress -AddressFamily IPv4 |
+    Where-Object { $_.ServerAddresses } |
+    Format-Table InterfaceAlias, ServerAddresses -AutoSize
+Get-DnsClientGlobalSetting # sufijos que se añaden a los nombres cortos
+\end{lstlisting}
+	
+	Cambiar los servidores DNS de una interfaz (por ejemplo, para usar Cloudflare y Quad9 en lugar de los del proveedor) y volver después a los que entrega el router por DHCP:
+	
+	\requiere{\admin}{Fijar servidores DNS y restablecer los automáticos}
+	\begin{lstlisting}
+$interfaz = 'Wi-Fi' # <- cambie este valor
+$servidores = '1.1.1.1', '9.9.9.9'
+Set-DnsClientServerAddress -InterfaceAlias $interfaz -ServerAddresses $servidores
+Set-DnsClientServerAddress -InterfaceAlias $interfaz -ResetServerAddresses
+\end{lstlisting}
+	
+	Ejecute solo la línea que necesite: la tercera fija los servidores y la cuarta deshace el cambio.
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Perfil de red y renovación DHCP}\label{sec:perfil}
+	
+	El perfil (\val{Public}, \val{Private} o \val{DomainAuthenticated}) determina qué reglas del firewall se aplican. En una red \val{Public} el equipo no responde al descubrimiento de red de otros equipos; en casa suele convenir \val{Private}.
+	
+	\requiere{\usuario}{Ver el perfil de cada conexión}
+	\begin{lstlisting}
+Get-NetConnectionProfile |
+    Select-Object Name, InterfaceAlias, NetworkCategory, IPv4Connectivity |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	\requiere{\admin}{Marcar una red como privada}
+	\begin{lstlisting}
+Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private
+\end{lstlisting}
+	
+	Si el equipo obtuvo una dirección incorrecta o quiere forzar que el router le asigne una nueva, renueve la concesión DHCP. Durante unos segundos se perderá la conexión, así que no lo haga desde una sesión remota.
+	
+	\requiere{\admin}{Liberar y renovar la dirección por DHCP}
+	\begin{lstlisting}
+ipconfig /release
+ipconfig /renew
+\end{lstlisting}
+	
+	% =====================================================================
+	\clearpage
+	\section{Descubrimiento de dispositivos en la red local}\label{sec:descubrimiento}
+	% =====================================================================
+	
+	Para enviar un paquete a otro equipo de su misma subred, Windows necesita la dirección MAC de destino, porque en la red local (Ethernet o Wi-Fi) las tramas se entregan por MAC y no por IP. La obtiene con el protocolo \textbf{ARP}: difunde a toda la red la pregunta «¿quién tiene la IP 192.168.1.20?», el dueño responde con su MAC y Windows guarda la pareja IP--MAC en la \textbf{caché de vecinos}. Esa caché es, por tanto, un registro de los equipos con los que su PC ha hablado recientemente.
+	
+	De ahí salen las dos estrategias de descubrimiento. La \textbf{pasiva} lee la caché tal como está: es instantánea y no genera tráfico, pero solo muestra los equipos con los que ya hubo comunicación. La \textbf{activa} provoca comunicación con todas las direcciones de la subred (un barrido) para que la caché se llene, y después la lee.
+	
+	\flujoh{subred,barrido ICMP,solicitudes ARP,caché de vecinos,inventario}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Inspección pasiva: la caché de vecinos}\label{sec:pasivo}
+	
+	\requiere{\usuario}{Vecinos IPv4 de la interfaz principal, ordenados por IP}
+	\begin{lstlisting}
+$indice = (Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1).InterfaceIndex
+Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
+    Where-Object { $_.State -ne 'Unreachable' -and $_.State -ne 'Permanent' } |
+    Sort-Object { [version]$_.IPAddress } |
+    Format-Table IPAddress, LinkLayerAddress, State -AutoSize
+arp -a # vista clásica de la misma caché
+\end{lstlisting}
+	
+	La ordenación con \texttt{[version]} trata cada dirección como cuatro números, de modo que \val{192.168.1.9} va antes que \val{192.168.1.10} (un orden alfabético las invertiría). La columna \val{State} indica la vigencia de cada entrada:
+	
+	\begin{opciones}[Estado]
+		\val{Reachable} & Confirmado hace poco (segundos): el equipo está presente.\\*
+		\val{Stale} & La entrada caducó pero se conserva; el equipo estuvo presente y probablemente lo sigue. Se volverá a comprobar en la próxima comunicación.\\
+		\val{Delay}, \val{Probe} & Windows está verificando la entrada en este momento.\\
+		\val{Incomplete} & Se preguntó por esa IP y aún no hubo respuesta.\\
+		\val{Unreachable} & Se preguntó y nadie respondió: no hay equipo con esa IP.\\*
+		\val{Permanent} & Entrada fija: difusión (\val{FF-FF-FF-FF-FF-FF}), multidifusión (\val{01-00-5E-\ldots}) o entradas estáticas. No son dispositivos.\\
+	\end{opciones}
+	
+	Antes de un barrido conviene vaciar la caché, para que el resultado refleje solo los equipos presentes ahora y no los que estuvieron hace horas:
+	
+	\requiere{\admin}{Vaciar la caché de vecinos IPv4}
+	\begin{lstlisting}
+Remove-NetNeighbor -AddressFamily IPv4 -Confirm:$false
+\end{lstlisting}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Descubrimiento activo: barrido de la subred}\label{sec:barrido}
+	
+	El barrido envía un \emph{ping} (eco ICMP) a cada dirección de la subred. La idea clave es que, para enviar ese ping, Windows \emph{primero} tiene que resolver la MAC del destino por ARP. Muchos equipos descartan los pings (por ejemplo, Windows con el firewall en perfil público, o teléfonos en reposo), pero ninguno puede ignorar ARP sin quedarse sin red. Por eso, tras el barrido, la caché de vecinos contiene también a los \textbf{equipos silenciosos}: no respondieron al ping, pero su MAC quedó registrada.
+	
+	Hay tres maneras de hacer el barrido. \cmd{Test-Connection} dirección por dirección es simple pero lento: en \ps{} 5.1 cada dirección vacía hace esperar varios segundos, y una subred /24 puede tardar más de diez minutos. \opt{ForEach-Object -Parallel} lo acelera, pero solo existe en PowerShell 7. La tercera, que es la que usa esta guía, recurre a la clase \texttt{Ping} de .NET con su método asíncrono \texttt{SendPingAsync}: lanza todos los pings a la vez y espera una sola vez, de modo que una /24 completa se explora en uno o dos segundos y el código funciona igual en 5.1 y en 7.
+	
+	El bloque calcula la subred a partir de la IP y el prefijo de la interfaz principal. Para ello convierte la dirección en un número de 32 bits, le aplica la máscara con un Y lógico (\texttt{-band}) y recorre las direcciones intermedias. Por seguridad, explora como máximo las 1022 primeras direcciones de la subred (el tamaño de una /22); en redes domésticas, que suelen ser /24, eso cubre la subred completa. Si la interfaz tiene prefijo /31 o /32 (habitual en algunas VPN), no hay subred que explorar y el bloque se detiene con un mensaje.
+	
+	\requiere{\usuario}{Barrido de la subred y lista de equipos activos (con o sin respuesta al ping)}
+	\begin{lstlisting}
+# 1. Interfaz principal, su dirección y su prefijo
+$cfg = Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1
+$dir = $cfg.IPv4Address | Select-Object -First 1
+$prefijo = [int]$dir.PrefixLength
+$indice = $cfg.InterfaceIndex
+if ($prefijo -gt 30) { throw "Prefijo /$prefijo sin subred que explorar." }
+# 2. Dirección como número de 32 bits; red = dirección Y máscara
+$b = ([IPAddress]$dir.IPAddress).GetAddressBytes()
+[Array]::Reverse($b)
+$num = [int64][BitConverter]::ToUInt32($b, 0)
+$mascara = [int64]([math]::Pow(2, 32) - [math]::Pow(2, 32 - $prefijo))
+$red = $num -band $mascara
+$hosts = [math]::Min([int]([math]::Pow(2, 32 - $prefijo) - 2), 1022)
+# 3. Lista de direcciones de la subred
+$ips = @(foreach ($i in 1..$hosts) {
+    $x = [BitConverter]::GetBytes([uint32]($red + $i))
+    [Array]::Reverse($x)
+    [IPAddress]::new($x).IPAddressToString
+})
+# 4. Pings asíncronos en lotes de 256 direcciones
+$vivos = @()
+for ($k = 0; $k -lt $ips.Count; $k += 256) {
+    $lote = @($ips[$k..([math]::Min($k + 255, $ips.Count - 1))])
+    $tareas = @(foreach ($d in $lote) {
+        (New-Object System.Net.NetworkInformation.Ping).SendPingAsync($d, 1000)
+    })
+    try {
+        [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
+    } catch { }
+    for ($j = 0; $j -lt $lote.Count; $j++) {
+        $t = $tareas[$j]
+        if ($t.Status -eq 'RanToCompletion' -and $t.Result.Status -eq 'Success') {
+            $vivos += $lote[$j]
+        }
+    }
+}
+# 5. Vecinos resueltos por ARP (incluye los que ignoran el ping)
+Start-Sleep -Milliseconds 500
+$vecinos = @(Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' })
+$macs = @{}
+foreach ($v in $vecinos) { $macs[$v.IPAddress] = $v.LinkLayerAddress }
+# 6. Resultado: unión de ambas fuentes
+$todas = @($vivos) + @($macs.Keys) | Sort-Object { [version]$_ } -Unique
+$todas | ForEach-Object {
+    [pscustomobject]@{
+        IP = $_
+        MAC = $macs[$_]
+        RespondePing = $vivos -contains $_
+    }
+} | Format-Table -AutoSize
+"$($todas.Count) direcciones activas en $($cfg.InterfaceAlias)"
+\end{lstlisting}
+	
+	Cómo interpretar el resultado: los equipos con \val{RespondePing} en \val{True} contestaron al eco ICMP; los que tienen \val{False} pero muestran MAC son los silenciosos, detectados por ARP. Su propio equipo aparece sin MAC, porque no está en su propia caché de vecinos. Si un dispositivo que sabe que está encendido no aparece, puede estar en otra subred (red de invitados), en una red con aislamiento de clientes o, si es un teléfono, en reposo profundo con el Wi-Fi suspendido; repita el barrido tras activarlo.
+	
+	\begin{consejo}[Ajustar la espera]
+		El \texttt{1000} de \texttt{SendPingAsync(\$d, 1000)} es el tiempo máximo de espera de cada ping, en milisegundos. En redes Wi-Fi con mucha latencia o con dispositivos que tardan en despertar, súbalo a \val{2000}; en una red cableada puede bajarlo a \val{500}. El tiempo total del barrido es aproximadamente esa espera por cada lote de 256 direcciones.
+	\end{consejo}
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Vigilar altas y bajas de dispositivos}\label{sec:vigilar}
+	
+	Una vez conoce los equipos habituales de su red, puede guardar esa lista como referencia y compararla más adelante para detectar dispositivos nuevos. La comparación se hace por MAC, que identifica al equipo aunque el router le cambie la IP. Ejecute el barrido de la sección~\ref{sec:barrido} antes de cada paso para que la caché esté completa.
+	
+	\requiere{\usuario}{Paso 1: guardar la lista de referencia}
+	\begin{lstlisting}
+$base = Join-Path $env:USERPROFILE 'vecinos-referencia.csv'
+Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+    Select-Object IPAddress, LinkLayerAddress |
+    Export-Csv -Path $base -NoTypeInformation -Encoding UTF8
+\end{lstlisting}
+	
+	\requiere{\usuario}{Paso 2 (más tarde): comparar con la situación actual}
+	\begin{lstlisting}
+$base = Join-Path $env:USERPROFILE 'vecinos-referencia.csv'
+$antes = Import-Csv -Path $base
+$ahora = Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+    Select-Object IPAddress, LinkLayerAddress
+$cmp = @{ ReferenceObject = $antes; DifferenceObject = $ahora }
+Compare-Object @cmp -Property LinkLayerAddress -PassThru |
+    Select-Object IPAddress, LinkLayerAddress, @{ n = 'Cambio'; e = {
+        if ($_.SideIndicator -eq '=>') { 'Nuevo' } else { 'Ausente' } } }
+\end{lstlisting}
+	
+	% =====================================================================
+	\clearpage
+	\section{Identificación de equipos}\label{sec:identificacion}
+	% =====================================================================
+	
+	Una lista de direcciones IP dice poco. Para saber \emph{qué} es cada equipo se combinan cuatro pistas: su \textbf{nombre} (si lo anuncia), su \textbf{dirección MAC}, el \textbf{fabricante} que revela el prefijo de esa MAC y los \textbf{servicios} que ofrece. Ninguna es concluyente por sí sola, pero juntas suelen bastar: un equipo llamado \val{DESKTOP-4K2J8},  con MAC de Intel y el puerto 445 abierto es, casi con seguridad, un PC con Windows.
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Nombre de host: resolución inversa}\label{sec:nombres}
+	
+	La resolución inversa pregunta «¿qué nombre corresponde a esta IP?». En una red doméstica, la respuesta suele venir de una de estas fuentes:
+	
+	\begin{itemize}
+		\item \textbf{DNS del router (registro PTR).} Muchos routers registran el nombre que cada dispositivo declara al pedir su IP por DHCP y lo sirven como respuesta inversa. Es la fuente más útil y la primera que se consulta.
+		\item \textbf{NetBIOS.} Los equipos Windows y los NAS con Samba responden con su nombre a una consulta NetBIOS si tienen ese servicio activo.
+		\item \textbf{mDNS (Bonjour).} Los dispositivos Apple, muchas impresoras y televisores anuncian nombres \val{.local}. Windows no los expone en una consulta inversa sencilla; el panel del router (lista de clientes DHCP) suele mostrarlos.
+	\end{itemize}
+	
+	\requiere{\usuario}{Nombre de una IP por DNS inverso, por el sistema y por NetBIOS}
+	\begin{lstlisting}
+$equipo = '192.168.1.20' # <- cambie este valor
+$r = Resolve-DnsName -Name $equipo -Type PTR -QuickTimeout -ErrorAction Ignore
+$r | Where-Object Type -eq 'PTR' | Select-Object -ExpandProperty NameHost
+[System.Net.Dns]::GetHostEntry($equipo).HostName
+nbtstat -A $equipo # tabla de nombres NetBIOS (equipos Windows y Samba)
+\end{lstlisting}
+	
+	\cmd{Resolve-DnsName} consulta solo el DNS; \texttt{GetHostEntry} usa el resolvedor completo de Windows, que puede recurrir a otros mecanismos, y lanza una excepción si ninguno da respuesta. La función siguiente combina ambos y devuelve \val{\$null} en lugar de un error, lo que permite aplicarla a listas:
+	
+	\requiere{\usuario}{Función Get-NombreEquipo y su aplicación a todos los vecinos}
+	\begin{lstlisting}
+function Get-NombreEquipo ([string]$Ip) {
+    $r = Resolve-DnsName -Name $Ip -Type PTR -QuickTimeout -ErrorAction Ignore |
+        Where-Object Type -eq 'PTR' | Select-Object -First 1
+    if ($r) { return $r.NameHost }
+    try {
+        $h = [System.Net.Dns]::GetHostEntry($Ip).HostName
+        if ($h -ne $Ip) { return $h }
+    } catch { }
+    return $null
+}
+Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+    Select-Object IPAddress, LinkLayerAddress,
+        @{ n = 'Nombre'; e = { Get-NombreEquipo $_.IPAddress } } |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	La resolución puede tardar uno o dos segundos por cada equipo sin nombre, porque se agotan los tiempos de espera; es normal. Los nombres que devuelve el router suelen terminar en un sufijo local (\val{.home}, \val{.lan}, \val{.local}).
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Dirección MAC}\label{sec:mac}
+	
+	La MAC es un identificador de 48 bits que se escribe como seis pares hexadecimales (\val{FC-FB-FB-01-FA-21}). Los tres primeros pares identifican al fabricante (el OUI) y los tres últimos, a la tarjeta concreta. Una limitación importante: la MAC solo es visible \textbf{dentro del mismo segmento de red}. Los routers reescriben las cabeceras de enlace al reenviar, así que no hay forma de obtener la MAC de un equipo situado en otra red.
+	
+	\requiere{\usuario}{MAC de los adaptadores propios}
+	\begin{lstlisting}
+Get-NetAdapter | Select-Object Name, Status, MacAddress, PermanentAddress
+getmac /v /fo list # vista clásica
+\end{lstlisting}
+	
+	Para obtener la MAC de otro equipo de la red, basta con comunicarse con él una vez (aunque no responda al ping, la resolución ARP se produce) y leer después la caché de vecinos:
+	
+	\requiere{\usuario}{MAC de un equipo de la red a partir de su IP}
+	\begin{lstlisting}
+$equipo = '192.168.1.20' # <- cambie este valor
+Test-Connection -ComputerName $equipo -Count 1 -Quiet | Out-Null
+Get-NetNeighbor -IPAddress $equipo -ErrorAction Ignore |
+    Select-Object IPAddress, LinkLayerAddress, State
+\end{lstlisting}
+	
+	Si el estado es \val{Unreachable} o la MAC aparece como \val{00-00-00-00-00-00}, no hay ningún equipo en esa dirección.
+	
+	\necesitaespacio{14\baselineskip}
+	\subsection{Fabricante por prefijo OUI}\label{sec:oui}
+	
+	El IEEE asigna a cada fabricante bloques de direcciones MAC. El bloque grande (MA-L, tradicionalmente llamado OUI) fija los primeros 24 bits, es decir, los tres primeros pares, y el IEEE publica la lista completa de asignaciones. Consultar esa lista con el prefijo de una MAC revela quién fabricó la tarjeta de red (que no siempre coincide con la marca del dispositivo: un televisor puede llevar un chip Wi-Fi de otra empresa).
+	
+	\paragraph{Consulta en línea} El servicio \url{https://macvendors.com} devuelve el fabricante como texto. Sin clave admite una consulta por segundo y 1000 al día por dirección IP; si se superan, responde con el error 429. Una MAC sin coincidencia produce un error 404, que el bloque convierte en un mensaje.
+	
+	\requiere{\usuario}{Fabricante de una MAC mediante la API de macvendors}
+	\begin{lstlisting}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$mac = 'FC-FB-FB-01-FA-21' # <- cambie este valor
+try {
+    Invoke-RestMethod -Uri "https://api.macvendors.com/$mac"
+} catch {
+    'Sin coincidencia: prefijo no registrado, MAC aleatoria o limite de consultas'
+}
+\end{lstlisting}
+	
+	\paragraph{Consulta sin conexión} Para identificar muchas MAC, o sin depender de un servicio externo, descargue una vez la lista oficial del IEEE (unos 6 MB en formato CSV) y consúltela localmente. Se indica un agente de usuario de navegador porque el servidor del IEEE puede rechazar descargas que no lo llevan, y \opt{-UseBasicParsing} evita la pregunta de seguridad que \ps{} 5.1 muestra desde diciembre de 2025 al usar \cmd{Invoke-WebRequest} sin ese parámetro.
+	
+	\requiere{\usuario}{Descargar la lista de prefijos del IEEE (una sola vez)}
+	\begin{lstlisting}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$oui = Join-Path $env:USERPROFILE 'oui.csv'
+$url = 'https://standards-oui.ieee.org/oui/oui.csv'
+Invoke-WebRequest -Uri $url -OutFile $oui -UseBasicParsing -UserAgent 'Mozilla/5.0'
+\end{lstlisting}
+	
+	El archivo tiene las columnas \val{Registry}, \val{Assignment} (el prefijo, sin separadores, como \val{FCFBFB}), \val{Organization Name} y \val{Organization Address}. El bloque siguiente lo carga en una tabla hash, que permite buscar un prefijo de forma instantánea, y define la función \cmd{Get-Fabricante}:
+	
+	\requiere{\usuario}{Cargar la lista y consultar fabricantes (de una MAC o de todos los vecinos)}
+	\begin{lstlisting}
+$tabla = @{}
+Import-Csv -Path (Join-Path $env:USERPROFILE 'oui.csv') -Encoding UTF8 |
+    ForEach-Object { $tabla[$_.Assignment] = $_.'Organization Name' }
+function Get-Fabricante ([string]$Mac) {
+    $hex = ($Mac -replace '[^0-9A-Fa-f]', '').ToUpper()
+    if ($hex.Length -lt 6) { return $null }
+    $tabla[$hex.Substring(0, 6)]
+}
+Get-Fabricante 'FC-FB-FB-01-FA-21'
+Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+    Select-Object IPAddress, LinkLayerAddress,
+        @{ n = 'Fabricante'; e = { Get-Fabricante $_.LinkLayerAddress } } |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	\begin{limitacion}[Bloques medianos y pequeños]
+		Además de los bloques MA-L, el IEEE asigna bloques más pequeños (MA-M de 28 bits y MA-S de 36 bits) a empresas que necesitan menos direcciones. En la lista MA-L, esos prefijos aparecen a nombre de «IEEE Registration Authority». Si obtiene ese resultado, el fabricante real está en las listas \url{https://standards-oui.ieee.org/oui28/mam.csv} y \url{https://standards-oui.ieee.org/oui36/oui36.csv}, que se consultan con los primeros 7 o 9 dígitos hexadecimales.
+	\end{limitacion}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Direcciones MAC aleatorias o privadas}\label{sec:macaleatoria}
+	
+	Los sistemas actuales (Windows, Android, iOS) pueden usar una MAC inventada en lugar de la de fábrica, para que las redes Wi-Fi no puedan seguir al dispositivo de un lugar a otro. Estas direcciones no pertenecen a ningún fabricante, así que la consulta OUI no las encuentra. Por suerte, se reconocen sin consultar nada, porque el estándar reserva un bit para ellas.
+	
+	El primer par de la MAC es un byte de 8 bits, y sus dos bits menos significativos tienen un significado especial. El bit 0 (I/G) vale 1 en las direcciones de grupo (multidifusión) y 0 en las individuales. El bit 1 (U/L) vale 0 en las direcciones \emph{universales}, asignadas por el fabricante, y 1 en las \emph{administradas localmente}, que es como se marcan las aleatorias. En la práctica basta con mirar el \textbf{segundo carácter} de la MAC:
+	
+	\begingroup\small
+	\necesitaespacio{8\baselineskip}
+	\begin{longtable}{L{4.6cm}L{4.4cm}L{6.0cm}}
+		\toprule\rowcolor{tablacab}\cab{Segundo carácter} & \cab{Bits I/G y U/L} & \cab{Significado}\\\midrule
+		\endfirsthead
+		\bottomrule
+		\endfoot
+		\val{0 4 8 C} & individual, universal & MAC de fábrica: la consulta OUI es válida.\\*
+		\val{2 6 A E} & individual, local & MAC aleatoria, privada o asignada por software.\\
+		\val{1 3 5 7 9 B D F} & de grupo & Multidifusión o difusión: no es un dispositivo.\\
+	\end{longtable}
+	\endgroup
+	
+	Por ejemplo, \val{DA-A1-19-\ldots} es aleatoria (\val{A} en segunda posición) y \val{FC-FB-FB-\ldots} es de fábrica (\val{C}). La función siguiente hace esta clasificación con operaciones de bits y la aplica a todos los vecinos:
+	
+	\requiere{\usuario}{Función Get-TipoMac y clasificación de los vecinos}
+	\begin{lstlisting}
+function Get-TipoMac ([string]$Mac) {
+    if (-not $Mac -or $Mac -eq '00-00-00-00-00-00') { return 'Desconocida' }
+    $o = [Convert]::ToInt32($Mac.Substring(0, 2), 16)
+    if ($o -band 1) { return 'Multidifusion' }
+    if ($o -band 2) { return 'Aleatoria o local' }
+    return 'Global (de fabrica)'
+}
+Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+    Select-Object IPAddress, LinkLayerAddress,
+        @{ n = 'TipoMAC'; e = { Get-TipoMac $_.LinkLayerAddress } } |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	Para saber si su propio PC está usando una MAC aleatoria, compare la dirección actual de cada adaptador con la permanente grabada en el hardware:
+	
+	\requiere{\usuario}{¿Usa este equipo una MAC aleatoria?}
+	\begin{lstlisting}
+Get-NetAdapter -Physical |
+    Select-Object Name, MacAddress, PermanentAddress, @{ n = 'MacAleatoria'; e = {
+        $fija = $_.PermanentAddress
+        [bool]$fija -and ($_.MacAddress -replace '-') -ne $fija } }
+\end{lstlisting}
+	
+	En Windows, la opción está en Configuración $\rightarrow$ Red e Internet $\rightarrow$ Wi-Fi $\rightarrow$ Direcciones de hardware aleatorias (general o por red). En Android aparece en los detalles de cada red como «MAC aleatoria», y en iOS como «Dirección Wi-Fi privada».
+	
+	\paragraph{Cómo manejar las MAC aleatorias} Una MAC aleatoria suele mantenerse fija para cada red Wi-Fi, aunque algunos sistemas pueden rotarla periódicamente. Para identificar el dispositivo, apóyese en el nombre que anuncia (sección~\ref{sec:nombres}), en la lista de clientes del router o en sus servicios abiertos (sección~\ref{sec:huella}). Si necesita una identificación estable (para reservar una IP o aplicar un filtro en el router), desactive la dirección privada \emph{solo para su red de confianza} en ese dispositivo. Tenga en cuenta, además, que un filtro por MAC en el router es fácil de esquivar justamente cambiando la MAC: sirve para ordenar la red, no como medida de seguridad.
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Pistas por servicios abiertos}\label{sec:huella}
+	
+	Cada tipo de dispositivo escucha en puertos característicos: una impresora en el 9100 o el 631, una cámara IP en el 554, un equipo Windows en el 445, un Chromecast en el 8008 y el 8009. Comprobar qué puertos TCP acepta conexiones ayuda a reconocer lo que la MAC y el nombre no aclaran. El bloque intenta una conexión TCP a cada puerto con una espera breve; una conexión aceptada significa que hay un servicio escuchando.
+	
+	\requiere{\usuario}{Comprobación rápida de puertos característicos de un equipo}
+	\begin{lstlisting}
+$equipo = '192.168.1.20' # <- cambie este valor
+$puertos = [ordered]@{
+    22 = 'SSH'; 23 = 'Telnet'; 53 = 'DNS'; 80 = 'HTTP'; 443 = 'HTTPS'
+    139 = 'NetBIOS'; 445 = 'SMB (Windows o NAS)'; 548 = 'AFP (Apple)'
+    554 = 'RTSP (camara IP)'; 631 = 'IPP (impresora)'; 3389 = 'Escritorio remoto'
+    5000 = 'UPnP o NAS'; 8008 = 'Chromecast o TV'; 8009 = 'Chromecast'
+    8080 = 'HTTP alternativo'; 9100 = 'Impresion directa'; 62078 = 'iPhone o iPad'
+}
+foreach ($p in $puertos.GetEnumerator()) {
+    $c = New-Object System.Net.Sockets.TcpClient
+    try {
+        if ($c.ConnectAsync($equipo, $p.Key).Wait(400)) {
+            '{0,-6} abierto {1}' -f $p.Key, $p.Value
+        }
+    } catch { } finally { $c.Close() }
+}
+\end{lstlisting}
+	
+	Si el equipo tiene un servidor web (puertos 80 u 8080), su respuesta suele delatar el modelo: la cabecera \val{Server} y el título de la página de inicio de un router, una impresora o una cámara llevan a menudo la marca y el modelo.
+	
+	\requiere{\usuario}{Cabecera Server y título de la página web de un equipo}
+	\begin{lstlisting}
+$equipo = '192.168.1.20' # <- cambie este valor
+try {
+    $w = Invoke-WebRequest -Uri "http://$equipo" -UseBasicParsing -TimeoutSec 5
+    'Servidor: ' + $w.Headers['Server']
+    if ($w.Content -match '(?is)<title>(.*?)</title>') {
+        'Titulo: ' + $Matches[1].Trim()
+    }
+} catch {
+    'Sin respuesta web: ' + $_.Exception.Message
+}
+\end{lstlisting}
+	
+	Una respuesta «401 No autorizado» también es informativa: indica un panel protegido por contraseña, típico de routers, cámaras y NAS.
+	
+	% =====================================================================
+	\clearpage
+	\section{Gestión y desconexión de dispositivos}\label{sec:gestion}
+	% =====================================================================
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Alcance técnico real desde PowerShell}\label{sec:alcance}
+	
+	Es frecuente esperar que, una vez localizado un dispositivo, PowerShell permita «desconectarlo de la red». Conviene entender por qué no es así. En una red doméstica, el router concentra tres funciones: es el \textbf{punto de acceso} Wi-Fi (decide qué dispositivos se asocian), el \textbf{conmutador} que reparte el tráfico entre ellos y el \textbf{servidor DHCP} que les asigna direcciones. Su PC es un cliente más, al mismo nivel que el teléfono o el televisor, y no tiene autoridad sobre los demás. Por tanto, el control legítimo de la red se ejerce \emph{en el router}, y lo que PowerShell aporta es el camino para llegar a él y el control de su propio equipo.
+	
+	\flujoh{Su PC,PowerShell,router,panel web o SSH,dispositivos}
+	
+	\begingroup\small
+	\necesitaespacio{12\baselineskip}
+	\begin{longtable}{L{4.4cm}L{4.4cm}L{6.2cm}}
+		\toprule\rowcolor{tablacab}\cab{Objetivo} & \cab{¿Desde PowerShell?} & \cab{Dónde se hace realmente}\\\midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Objetivo} & \cab{¿Desde PowerShell?} & \cab{Dónde se hace realmente}\\\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Ver qué equipos hay & Sí (secciones \ref{sec:descubrimiento} y \ref{sec:identificacion}) & El router tiene además la lista completa de clientes DHCP y Wi-Fi.\\*
+		Expulsar un equipo de la Wi-Fi & No directamente & Router: expulsar cliente, filtro MAC o cambio de contraseña Wi-Fi. Por SSH en routers compatibles (sección~\ref{sec:ssh}).\\
+		Impedir que un equipo se comunique con su PC & Sí, con el Firewall de Windows & En su propio PC (sección~\ref{sec:firewall}).\\
+		Limitar la velocidad de un equipo & No & Router: control de calidad de servicio (QoS) o control parental.\\
+		Dar siempre la misma IP a un equipo & No & Router: reserva de DHCP por MAC.\\*
+		Abrir el panel de administración & Sí & Navegador lanzado desde PowerShell (sección~\ref{sec:panel}).\\
+	\end{longtable}
+	\endgroup
+	
+	\begin{importante}[Lo que esta guía no hace]
+		Existen técnicas para cortar la conexión de otros equipos sin acceso al router (suplantación ARP, tramas de desautenticación Wi-Fi). Son ataques: interrumpen la red, pueden ser delito si la red no es suya y no se tratan aquí. Si necesita sacar a alguien de su red, cambie la contraseña Wi-Fi o use las funciones del router.
+	\end{importante}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Localizar y abrir el panel web del router}\label{sec:panel}
+	
+	El panel de administración del router se sirve casi siempre en la dirección de la puerta de enlace, por HTTP o HTTPS. El bloque obtiene esa dirección, comprueba qué puertos web responden y abre el navegador predeterminado en ella.
+	
+	\requiere{\usuario}{Detectar el panel del router y abrirlo en el navegador}
+	\begin{lstlisting}
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+"Puerta de enlace: $gw"
+foreach ($p in 80, 443, 8080, 8443) {
+    $c = New-Object System.Net.Sockets.TcpClient
+    try {
+        if ($c.ConnectAsync($gw, $p).Wait(800)) { "Puerto $p abierto" }
+    } catch { } finally { $c.Close() }
+}
+Start-Process "http://$gw"
+\end{lstlisting}
+	
+	Si solo responde el 443, abra \texttt{https://} en su lugar (\cmd{Start-Process "https://\$gw"}). Es normal que el navegador advierta de un certificado no válido: los routers usan certificados autofirmados. El usuario y la contraseña iniciales suelen estar en la etiqueta del router; si siguen siendo los de fábrica, cámbielos al entrar. Las direcciones más habituales son \val{192.168.0.1}, \val{192.168.1.1}, \val{192.168.1.254} y \val{10.0.0.1}.
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Administración remota por SSH}\label{sec:ssh}
+	
+	Los routers con firmware abierto (OpenWrt), los de gama profesional (MikroTik, Ubiquiti) y algunos domésticos permiten administrarse por SSH, con más control que el panel web. Windows 10 (desde la versión 1809) y Windows 11 traen el cliente OpenSSH instalado; compruébelo así:
+	
+	\requiere{\usuario}{Comprobar el cliente SSH y si el router acepta conexiones SSH}
+	\begin{lstlisting}
+Get-Command ssh -ErrorAction Ignore
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+Test-NetConnection -ComputerName $gw -Port 22 -InformationLevel Quiet
+\end{lstlisting}
+	
+	Si \cmd{Get-Command} no devuelve nada, instale el cliente, que es una característica opcional de Windows:
+	
+	\requiere{\admin}{Instalar el cliente OpenSSH}
+	\begin{lstlisting}
+Add-WindowsCapability -Online -Name 'OpenSSH.Client~~~~0.0.1.0'
+\end{lstlisting}
+	
+	Para conectarse, indique el usuario de administración del router (\val{root} en OpenWrt, \val{admin} en muchos otros). La primera vez, SSH muestra la huella del servidor y pide confirmarla con \texttt{yes}.
+	
+	\requiere{\usuario}{Abrir una sesión SSH en el router}
+	\begin{lstlisting}
+ssh root@192.168.1.1
+\end{lstlisting}
+	
+	Los routers con firmware antiguo pueden rechazar la conexión con mensajes como \texttt{no matching host key type found} o \texttt{no matching key exchange method found}, porque solo ofrecen algoritmos que OpenSSH ya no activa por defecto. Puede habilitarlos solo para esa conexión, sin cambiar la configuración general de SSH:
+
+	\requiere{\usuario}{Conexión a un router con algoritmos antiguos}
+	\begin{lstlisting}
+$clave = 'HostKeyAlgorithms=+ssh-rsa' # para "no matching host key type"
+$kex = 'KexAlgorithms=+diffie-hellman-group14-sha1' # para "key exchange"
+ssh -o $clave -o $kex admin@192.168.1.1
+\end{lstlisting}
+
+	Cada opción solo añade el algoritmo a la lista permitida, así que puede usar las dos a la vez aunque el router solo necesite una.
+	
+	\paragraph{OpenWrt: ver clientes, expulsar y bloquear} Las órdenes siguientes se escriben \emph{dentro} de la sesión SSH, en la shell del router (no en PowerShell). La lista de concesiones DHCP muestra cada cliente con su MAC, IP y nombre; \cmd{ubus} y \cmd{iw} muestran los clientes Wi-Fi asociados. Los nombres de las interfaces inalámbricas varían según la versión (\val{phy0-ap0} en las recientes, \val{wlan0} en las antiguas); la primera orden de \cmd{ubus} los lista.
+	
+	\requiere{\usuario}{En la shell del router OpenWrt (PowerShell normal con la sesión SSH abierta)}
+	\begin{lstlisting}[style=bash]
+cat /tmp/dhcp.leases # caducidad, MAC, IP y nombre de cada cliente
+ubus list 'hostapd.*' # interfaces Wi-Fi gestionadas por hostapd
+iw dev phy0-ap0 station dump # clientes asociados a esa interfaz
+\end{lstlisting}
+	
+	Para expulsar a un cliente e impedir que vuelva a asociarse durante un tiempo (\val{ban\_time}, en milisegundos):
+	
+	\requiere{\usuario}{En la shell del router OpenWrt: expulsar un cliente durante 10 minutos}
+	\begin{lstlisting}[style=bash]
+ubus call hostapd.phy0-ap0 del_client '{
+  "addr": "aa:bb:cc:dd:ee:ff", "reason": 5,
+  "deauth": true, "ban_time": 600000 }'
+\end{lstlisting}
+	
+	Para un bloqueo permanente, añada la MAC a la lista de denegación de la red inalámbrica. En la configuración estándar, \val{default\_radio0} y \val{default\_radio1} son las redes de cada banda; repita las líneas para ambas si el dispositivo puede usar las dos.
+	
+	\requiere{\usuario}{En la shell del router OpenWrt: filtro MAC permanente}
+	\begin{lstlisting}[style=bash]
+uci set wireless.default_radio0.macfilter='deny'
+uci add_list wireless.default_radio0.maclist='aa:bb:cc:dd:ee:ff'
+uci commit wireless
+wifi reload
+\end{lstlisting}
+	
+	En MikroTik (RouterOS 7), las órdenes de consulta equivalentes son las siguientes; la segunda corresponde al paquete inalámbrico actual (\val{wifi}) y la tercera al antiguo (\val{wireless}), así que use la que exista en su equipo:
+	
+	\requiere{\usuario}{En la shell del router MikroTik (PowerShell normal con la sesión SSH abierta)}
+	\begin{lstlisting}[style=bash]
+/ip dhcp-server lease print
+/interface wifi registration-table print
+/interface wireless registration-table print
+\end{lstlisting}
+	
+	Los routers de los proveedores de Internet rara vez permiten SSH; en ellos, use el panel web.
+	
+	También puede ejecutar una orden del router desde PowerShell y procesar su salida como objetos. Por ejemplo, convertir las concesiones DHCP de OpenWrt en una tabla:
+	
+	\requiere{\usuario}{Leer las concesiones DHCP de OpenWrt desde PowerShell}
+	\begin{lstlisting}
+$router = '192.168.1.1' # <- cambie este valor
+ssh "root@$router" 'cat /tmp/dhcp.leases' | ForEach-Object {
+    $c = $_ -split ' '
+    [pscustomobject]@{ MAC = $c[1]; IP = $c[2]; Nombre = $c[3] }
+}
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Bloquear o aislar equipos con el Firewall de Windows}\label{sec:firewall}
+	
+	El Firewall de Windows filtra el tráfico \emph{que entra y sale de su PC}. Una regla de bloqueo contra la IP de otro equipo impide que ese equipo se comunique con el suyo (no podrá acceder a sus carpetas compartidas, ni enviarle tráfico, ni recibirlo de usted), pero \textbf{no} lo desconecta de la red ni le quita Internet. Es la herramienta adecuada para aislar su PC de un dispositivo sospechoso o ruidoso.
+	
+	Las reglas se crean en pareja (entrada y salida) y se agrupan bajo el nombre \val{Bloqueos LAN}, para poder listarlas, desactivarlas o borrarlas todas a la vez. La tabla de parámetros se pasa con \emph{splatting} (\texttt{@regla}), que evita líneas largas. La primera orden comprueba que el firewall está activo en todos los perfiles, porque una regla de bloqueo no sirve de nada con el firewall apagado.
+	
+	\requiere{\admin}{Bloquear toda comunicación entre este PC y un equipo de la LAN}
+	\begin{lstlisting}
+Get-NetFirewallProfile | Format-Table Name, Enabled -AutoSize
+$equipo = '192.168.1.50' # <- IP del equipo a bloquear
+$regla = @{
+    DisplayName = "Bloqueo LAN $equipo"
+    RemoteAddress = $equipo
+    Action = 'Block'
+    Profile = 'Any'
+    Group = 'Bloqueos LAN'
+}
+New-NetFirewallRule @regla -Direction Inbound | Out-Null
+New-NetFirewallRule @regla -Direction Outbound | Out-Null
+Get-NetFirewallRule -Group 'Bloqueos LAN' |
+    Format-Table DisplayName, Direction, Action, Enabled -AutoSize
+\end{lstlisting}
+	
+	El parámetro \opt{-RemoteAddress} admite también rangos (\val{192.168.1.100-192.168.1.120}) y subredes (\val{192.168.1.128/25}). Para revisar qué direcciones cubre cada regla del grupo:
+	
+	\requiere{\admin}{Listar las reglas de bloqueo con sus direcciones}
+	\begin{lstlisting}
+Get-NetFirewallRule -Group 'Bloqueos LAN' | ForEach-Object {
+    [pscustomobject]@{
+        Regla = $_.DisplayName
+        Direccion = $_.Direction
+        Activa = $_.Enabled
+        Remota = ($_ | Get-NetFirewallAddressFilter).RemoteAddress -join ', '
+    }
+} | Format-Table -AutoSize
+\end{lstlisting}
+	
+	\requiere{\admin}{Desactivar, reactivar o eliminar los bloqueos}
+	\begin{lstlisting}
+Disable-NetFirewallRule -Group 'Bloqueos LAN' # suspender sin borrar
+Enable-NetFirewallRule -Group 'Bloqueos LAN' # reactivar
+Remove-NetFirewallRule -DisplayName 'Bloqueo LAN 192.168.1.50' # una regla
+Remove-NetFirewallRule -Group 'Bloqueos LAN' # todas las del grupo
+\end{lstlisting}
+	
+	Ejecute solo la línea que necesite. Para comprobar el efecto, un \cmd{Test-Connection} hacia el equipo bloqueado debe fallar. Curiosamente, el equipo seguirá apareciendo en la caché de vecinos: ARP funciona por debajo de IP y el firewall no lo filtra, lo que confirma que el dispositivo sigue en la red.
+	
+	\begin{advertencia}[No bloquee la puerta de enlace]
+		Si la IP bloqueada es la del router, su PC perderá el acceso a Internet y al DNS. Compruebe la dirección antes de crear la regla.
+	\end{advertencia}
+	
+	\begin{limitacion}[Reglas por IP]
+		El Firewall de Windows filtra por IP, no por MAC. Si el router asigna otra dirección al equipo bloqueado, la regla deja de aplicarse. Para que el bloqueo sea estable, cree en el router una reserva de DHCP que fije la IP de ese dispositivo (sección~\ref{sec:alcance}).
+	\end{limitacion}
+	
+	% =====================================================================
+	\clearpage
+	\section{Comandos avanzados y poco conocidos}\label{sec:avanzados}
+	% =====================================================================
+	
+	Esta sección reúne órdenes de alto valor práctico que la mayoría de usuarios no conoce: averiguar qué proceso ocupa un puerto, probar puertos TCP remotos con precisión, comparar servidores DNS, recuperar claves Wi-Fi, medir el tráfico real, encontrar el MTU de la conexión, capturar paquetes sin instalar nada o encender un equipo por la red.
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Puertos abiertos y procesos asociados}\label{sec:puertos}
+	
+	Cada conexión TCP o puerto UDP abierto en Windows pertenece a un proceso, identificado por su PID (\val{OwningProcess}). Cruzar ese número con \cmd{Get-Process} dice qué programa está detrás. La propiedad calculada \texttt{\$proc}, definida al principio de los bloques, hace ese cruce para cada fila.
+	
+	\requiere{\usuario}{Puertos TCP en escucha y el programa que los abre}
+	\begin{lstlisting}
+$proc = @{ n = 'Proceso'; e = {
+    (Get-Process -Id $_.OwningProcess -ErrorAction Ignore).ProcessName } }
+Get-NetTCPConnection -State Listen |
+    Select-Object LocalAddress, LocalPort, OwningProcess, $proc |
+    Sort-Object LocalPort |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	Una \val{LocalAddress} de \val{0.0.0.0} o \val{::} indica que el puerto escucha en todas las interfaces, es decir, que es accesible desde la red si el firewall lo permite; \val{127.0.0.1} o \val{::1}, que solo es accesible desde el propio equipo.
+	
+	\requiere{\usuario}{¿Qué programa está usando un puerto concreto?}
+	\begin{lstlisting}
+$puerto = 8080 # <- cambie este valor
+Get-NetTCPConnection -LocalPort $puerto -ErrorAction Ignore |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    ForEach-Object { Get-Process -Id $_ } |
+    Select-Object Id, ProcessName, Path
+\end{lstlisting}
+	
+	La ruta (\val{Path}) de los procesos de otros usuarios o del sistema solo aparece en una consola de Administrador. Muchos servicios de Windows comparten un mismo proceso \arch{svchost.exe}; para saber cuáles hay dentro de él:
+	
+	\requiere{\usuario}{Servicios alojados en el proceso que atiende un puerto}
+	\begin{lstlisting}
+$puerto = 135 # <- puerto atendido por svchost
+$idp = (Get-NetTCPConnection -LocalPort $puerto -State Listen |
+    Select-Object -First 1).OwningProcess
+Get-CimInstance -ClassName Win32_Service -Filter "ProcessId = $idp" |
+    Select-Object Name, DisplayName, State
+\end{lstlisting}
+	
+	\requiere{\usuario}{Conexiones establecidas hacia el exterior y programas que las mantienen}
+	\begin{lstlisting}
+$proc = @{ n = 'Proceso'; e = {
+    (Get-Process -Id $_.OwningProcess -ErrorAction Ignore).ProcessName } }
+$con = Get-NetTCPConnection -State Established |
+    Where-Object { $_.RemoteAddress -notin '127.0.0.1', '::1' } |
+    Select-Object RemoteAddress, RemotePort, $proc
+$con | Sort-Object Proceso | Format-Table -AutoSize
+$con | Group-Object Proceso | Sort-Object Count -Descending |
+    Select-Object Count, Name
+\end{lstlisting}
+	
+	\requiere{\usuario}{Puertos UDP abiertos}
+	\begin{lstlisting}
+$proc = @{ n = 'Proceso'; e = {
+    (Get-Process -Id $_.OwningProcess -ErrorAction Ignore).ProcessName } }
+Get-NetUDPEndpoint |
+    Select-Object LocalAddress, LocalPort, OwningProcess, $proc |
+    Sort-Object LocalPort |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	La utilidad clásica \cmd{netstat} ofrece la misma información en texto. Con \opt{-b} muestra el ejecutable de cada conexión, pero eso exige privilegios:
+	
+	\requiere{\usuario}{netstat con PID}
+	\begin{lstlisting}
+netstat -ano
+\end{lstlisting}
+	
+	\requiere{\admin}{netstat con el nombre del ejecutable}
+	\begin{lstlisting}
+netstat -abno
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Pruebas de conectividad TCP y de ruta}\label{sec:tcp}
+	
+	Un \emph{ping} solo demuestra que un equipo responde a ICMP. Lo que de verdad importa para un servicio es si su puerto TCP acepta conexiones. \cmd{Test-NetConnection} hace las dos pruebas y además muestra la interfaz y la IP de origen usadas.
+	
+	\requiere{\usuario}{Probar puertos TCP con Test-NetConnection}
+	\begin{lstlisting}
+$sitio = 'www.microsoft.com'
+Test-NetConnection -ComputerName $sitio -Port 443
+Test-NetConnection $sitio -CommonTCPPort HTTP -InformationLevel Detailed
+Test-NetConnection -ComputerName '192.168.1.20' -Port 445 -InformationLevel Quiet
+\end{lstlisting}
+	
+	La línea clave del resultado es \val{TcpTestSucceeded}. \opt{-CommonTCPPort} acepta \val{HTTP}, \val{RDP}, \val{SMB} y \val{WINRM}; \opt{-InformationLevel Quiet} devuelve solo \val{True} o \val{False}, ideal para scripts. Su inconveniente es la lentitud cuando el puerto está cerrado (puede tardar más de 20 segundos). Para comprobar muchos puertos, la función siguiente usa una conexión con tiempo límite:
+	
+	\requiere{\usuario}{Función Test-PuertoTcp con tiempo de espera configurable}
+	\begin{lstlisting}
+function Test-PuertoTcp ([string]$Equipo, [int]$Puerto, [int]$Ms = 1000) {
+    $c = New-Object System.Net.Sockets.TcpClient
+    try {
+        return $c.ConnectAsync($Equipo, $Puerto).Wait($Ms)
+    } catch { return $false } finally { $c.Close() }
+}
+Test-PuertoTcp 'www.microsoft.com' 443
+1..1024 | Where-Object { Test-PuertoTcp '192.168.1.1' $_ 100 } # tarda 1-2 min
+\end{lstlisting}
+	
+	Para ver el camino que siguen los paquetes hasta un destino (cada router intermedio es un «salto»):
+	
+	\requiere{\usuario}{Trazar la ruta hasta un destino}
+	\begin{lstlisting}
+Test-NetConnection -ComputerName '8.8.8.8' -TraceRoute -Hops 20
+tracert -d 8.8.8.8 # clásico; -d evita resolver nombres y acelera
+pathping -n 8.8.8.8 # pérdida y latencia por salto (tarda varios minutos)
+\end{lstlisting}
+	
+	Para medir la estabilidad de la conexión (latencia y paquetes perdidos) durante un periodo, el bloque siguiente envía 30 pings con la clase \texttt{Ping} y resume el resultado. Es útil para demostrar cortes intermitentes al soporte técnico del proveedor.
+	
+	\requiere{\usuario}{Latencia y pérdida de paquetes durante 30 pings}
+	\begin{lstlisting}
+$destino = '8.8.8.8' # <- o la IP del router para probar solo la LAN
+$p = New-Object System.Net.NetworkInformation.Ping
+$tiempos = @()
+$perdidos = 0
+foreach ($i in 1..30) {
+    $r = $p.Send($destino, 1000)
+    if ($r.Status -eq 'Success') {
+        $tiempos += $r.RoundtripTime
+    } else { $perdidos++ }
+    $hora = Get-Date -Format 'HH:mm:ss'
+    $linea = '{0} {1,-10} {2} ms' -f $hora, $r.Status, $r.RoundtripTime
+    Write-Host $linea
+    Start-Sleep -Milliseconds 500
+}
+$m = $tiempos | Measure-Object -Average -Minimum -Maximum
+'Perdidos: {0}/30 min {1} ms media {2:N1} ms max {3} ms' -f $perdidos,
+    $m.Minimum, $m.Average, $m.Maximum
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{MTU y prioridad de interfaces}\label{sec:mtu}
+	
+	El MTU es el tamaño máximo de paquete que admite un enlace (1500 bytes en Ethernet). Si en algún punto del camino es menor (conexiones PPPoE, VPN, túneles) y la fragmentación está bloqueada, aparecen síntomas extraños: páginas que cargan a medias o conexiones que se cuelgan. Para averiguar el MTU real, se envían pings con el bit «no fragmentar» (\opt{-f}) y un tamaño de carga (\opt{-l}) creciente. El tamaño útil máximo más 28 bytes de cabeceras (20 de IP y 8 de ICMP) es el MTU: con 1500, la carga máxima es 1472.
+	
+	\requiere{\usuario}{MTU configurado y prueba del MTU real hacia Internet}
+	\begin{lstlisting}
+Get-NetIPInterface -AddressFamily IPv4 -ConnectionState Connected |
+    Sort-Object InterfaceMetric |
+    Format-Table InterfaceAlias, NlMtu, InterfaceMetric -AutoSize
+ping -f -l 1472 8.8.8.8 # si responde, el camino admite MTU 1500
+ping -f -l 1464 8.8.8.8 # pruebe valores menores si la anterior falla
+\end{lstlisting}
+	
+	Si la respuesta indica que el paquete necesita fragmentarse pero tiene activado el bit DF (en inglés, \texttt{Packet needs to be fragmented but DF set}), reduzca \opt{-l} hasta que responda. La columna \val{InterfaceMetric} de la misma tabla es la prioridad de cada interfaz: con Wi-Fi y cable conectados a la vez, Windows prefiere la de métrica menor. Para forzar que el cable tenga preferencia, y para volver después al cálculo automático:
+	
+	\requiere{\admin}{Fijar la prioridad de una interfaz y restaurarla}
+	\begin{lstlisting}
+Set-NetIPInterface -InterfaceAlias 'Ethernet' -InterfaceMetric 10
+Set-NetIPInterface -InterfaceAlias 'Ethernet' -AutomaticMetric Enabled
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Resolución DNS avanzada y caché}\label{sec:dnsavanzado}
+	
+	\cmd{Resolve-DnsName} es el equivalente moderno de \cmd{nslookup}: consulta cualquier tipo de registro y devuelve objetos. Tres parámetros lo convierten en una herramienta de diagnóstico: \opt{-Server} pregunta a un servidor concreto en lugar de al configurado, \opt{-DnsOnly} evita los mecanismos alternativos (LLMNR, NetBIOS) y \opt{-NoHostsFile} ignora el archivo \arch{hosts}.
+	
+	\requiere{\usuario}{Consultas por tipo de registro y contra un servidor concreto}
+	\begin{lstlisting}
+Resolve-DnsName -Name 'www.wikipedia.org' -Type A # direcciones IPv4
+Resolve-DnsName -Name 'www.wikipedia.org' -Type AAAA # direcciones IPv6
+Resolve-DnsName -Name 'gmail.com' -Type MX # servidores de correo
+Resolve-DnsName -Name 'microsoft.com' -Type TXT # SPF, verificaciones
+Resolve-DnsName -Name 'microsoft.com' -Type NS # servidores autoritativos
+Resolve-DnsName -Name 'www.wikipedia.org' -Server '1.1.1.1' -DnsOnly -NoHostsFile
+\end{lstlisting}
+	
+	Si la respuesta del DNS configurado difiere de la de un servidor público para el mismo nombre, hay un filtro o una redirección en medio (control parental del router, bloqueo del proveedor o un problema de seguridad). Para elegir el servidor DNS más rápido desde su conexión:
+	
+	\requiere{\usuario}{Comparar el tiempo de respuesta de varios servidores DNS}
+	\begin{lstlisting}
+$nombre = 'www.wikipedia.org'
+$servidores = @('1.1.1.1', '8.8.8.8', '9.9.9.9')
+$servidores += Get-DnsClientServerAddress -AddressFamily IPv4 |
+    Select-Object -ExpandProperty ServerAddresses
+$opc = @{ DnsOnly = $true; NoHostsFile = $true }
+$opc += @{ QuickTimeout = $true; ErrorAction = 'Ignore' }
+foreach ($s in $servidores | Select-Object -Unique) {
+    $t = Measure-Command { Resolve-DnsName -Name $nombre -Server $s @opc }
+    '{0,-16} {1,8:N1} ms' -f $s, $t.TotalMilliseconds
+}
+\end{lstlisting}
+	
+	Ejecútelo dos o tres veces y fíjese en los valores estables: la primera consulta a cada servidor puede ser más lenta porque aún no tiene el nombre en su caché.
+	
+	\paragraph{La caché DNS de Windows} Windows guarda durante un tiempo (el TTL de cada registro) las respuestas recibidas. Consultarla revela a qué dominios se ha conectado el equipo recientemente, y vaciarla resuelve los problemas de una dirección que cambió y Windows sigue recordando la antigua.
+	
+	\requiere{\usuario}{Ver la caché DNS (completa o filtrada)}
+	\begin{lstlisting}
+Get-DnsClientCache | Select-Object Entry, Data, TimeToLive | Sort-Object Entry
+Get-DnsClientCache | Where-Object Entry -like '*microsoft*'
+\end{lstlisting}
+	
+	\requiere{\admin}{Vaciar la caché DNS}
+	\begin{lstlisting}
+Clear-DnsClientCache
+ipconfig /flushdns # equivalente clásico
+\end{lstlisting}
+
+	Se indica Administrador porque es el requisito que documentan Microsoft y la mayoría de configuraciones. En algunos equipos la orden también funciona en una consola normal; si falla por falta de privilegios, el mensaje lo dice expresamente y basta con repetirla en una consola elevada.
+	
+	\paragraph{El archivo hosts} Tiene prioridad sobre el DNS: una línea \texttt{127.0.0.1 ejemplo.com} hace que ese nombre apunte al propio equipo. Leerlo no requiere privilegios; para editarlo, el bloque abre el Bloc de notas elevado (Windows pide confirmación).
+	
+	\requiere{\usuario}{Ver las entradas activas del archivo hosts y abrirlo para editar}
+	\begin{lstlisting}
+$hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+Get-Content -Path $hosts | Where-Object { $_ -notmatch '^\s*(#|$)' }
+Start-Process -FilePath notepad.exe -ArgumentList $hosts -Verb RunAs
+\end{lstlisting}
+	
+	\paragraph{DNS cifrado (DoH)} Windows 11 puede cifrar las consultas DNS con HTTPS (DNS over HTTPS) cuando el servidor configurado figura en su lista de servidores compatibles. Para ver esa lista y sus plantillas:
+	
+	\requiere{\usuario}{Servidores DoH conocidos por Windows 11}
+	\begin{lstlisting}
+Get-DnsClientDohServerAddress |
+    Format-Table ServerAddress, DohTemplate, AutoUpgrade -AutoSize
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Perfiles y claves Wi-Fi}\label{sec:wifi}
+	
+	Windows guarda un \emph{perfil} por cada red Wi-Fi a la que se ha conectado, con su nombre, su tipo de seguridad y su clave. \cmd{netsh wlan} es la única herramienta integrada para gestionarlos.
+	
+	\requiere{\usuario}{Perfiles guardados, conexión actual y redes cercanas}
+	\begin{lstlisting}
+netsh wlan show profiles
+netsh wlan show interfaces
+netsh wlan show networks mode=bssid # canal, señal y seguridad de cada red
+\end{lstlisting}
+	
+	Recuerde que en Windows 11 24H2 y posteriores las dos últimas órdenes requieren los servicios de ubicación activados (sección~\ref{sec:interfaces}).
+	
+	Para recuperar las claves guardadas, la forma habitual es \texttt{netsh wlan show profile name=... key=clear} y leer la línea «Contenido de la clave»; pero esa línea está traducida y cambia con el idioma del sistema. El bloque siguiente es independiente del idioma: exporta los perfiles a XML con la clave en claro, lee cada archivo con el analizador XML de .NET y borra después la carpeta temporal para no dejar las claves en el disco.
+	
+	\requiere{\admin}{Listar todas las redes Wi-Fi guardadas con su clave}
+	\begin{lstlisting}
+$carpeta = Join-Path $env:TEMP ('wifi-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $carpeta | Out-Null
+Push-Location -Path $carpeta
+netsh wlan export profile key=clear | Out-Null
+Pop-Location
+Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
+    $x = New-Object System.Xml.XmlDocument
+    $x.Load($_.FullName)
+    [pscustomobject]@{
+        Red = $x.WLANProfile.SSIDConfig.SSID.name
+        Autenticacion = $x.WLANProfile.MSM.security.authEncryption.authentication
+        Clave = $x.WLANProfile.MSM.security.sharedKey.keyMaterial
+    }
+} | Format-Table -AutoSize
+Remove-Item -Path $carpeta -Recurse -Force
+\end{lstlisting}
+	
+	\cmd{netsh} escribe los archivos en su carpeta de trabajo, que PowerShell fija en la ubicación actual; por eso el bloque entra en la carpeta temporal con \cmd{Push-Location} en lugar de pasar la ruta como argumento, lo que evita problemas con nombres de usuario que contienen espacios.
+	
+	Para borrar un perfil cuyo nombre lleva espacios, el símbolo de \emph{detención del análisis} \texttt{-{}-\%} hace que PowerShell entregue el resto de la línea a \cmd{netsh} tal cual, con las comillas intactas:
+	
+	\requiere{\admin}{Eliminar un perfil Wi-Fi guardado}
+	\begin{lstlisting}
+netsh --% wlan delete profile name="Red antigua"
+\end{lstlisting}
+	
+	Windows genera también un informe HTML detallado del historial inalámbrico de los últimos tres días (conexiones, desconexiones y sus motivos, errores), muy útil para diagnosticar cortes de Wi-Fi:
+	
+	\requiere{\admin}{Generar y abrir el informe de Wi-Fi}
+	\begin{lstlisting}
+netsh wlan show wlanreport
+$carpeta = Join-Path $env:ProgramData 'Microsoft\Windows\WlanReport'
+Start-Process -FilePath (Join-Path $carpeta 'wlan-report-latest.html')
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Estadísticas de tráfico}\label{sec:trafico}
+	
+	\cmd{Get-NetAdapterStatistics} devuelve los contadores acumulados de cada adaptador desde que se activó: bytes y paquetes enviados y recibidos, y también descartes y errores, que son los que delatan un cable o un controlador defectuoso.
+	
+	\requiere{\usuario}{Bytes transferidos y errores por adaptador}
+	\begin{lstlisting}
+Get-NetAdapterStatistics |
+    Select-Object Name, ReceivedBytes, SentBytes |
+    Format-Table -AutoSize
+Get-NetAdapterStatistics |
+    Select-Object Name, ReceivedDiscardedPackets, ReceivedPacketErrors,
+        OutboundDiscardedPackets, OutboundPacketErrors |
+    Format-Table -AutoSize
+\end{lstlisting}
+	
+	Para obtener la velocidad \emph{actual}, se toman dos muestras separadas por unos segundos y se divide la diferencia entre el tiempo. Este método evita los contadores de rendimiento de Windows, cuyos nombres están traducidos y cambian con el idioma del sistema.
+	
+	\requiere{\usuario}{Velocidad actual de subida y bajada (muestra de 5 segundos)}
+	\begin{lstlisting}
+$segundos = 5
+$a = Get-NetAdapterStatistics
+Start-Sleep -Seconds $segundos
+$b = Get-NetAdapterStatistics
+foreach ($x in $b) {
+    $y = $a | Where-Object Name -eq $x.Name
+    $bajada = ($x.ReceivedBytes - $y.ReceivedBytes) * 8 / $segundos / 1000
+    $subida = ($x.SentBytes - $y.SentBytes) * 8 / $segundos / 1000
+    [pscustomobject]@{
+        Adaptador = $x.Name
+        'Bajada kbit/s' = [math]::Round($bajada, 1)
+        'Subida kbit/s' = [math]::Round($subida, 1)
+    }
+}
+\end{lstlisting}
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Capturar paquetes con pktmon}\label{sec:pktmon}
+	
+	Windows 10 y 11 incluyen \cmd{pktmon} (Packet Monitor), un capturador de paquetes integrado. Sus capturas se convierten al formato \arch{.pcapng}, que se abre con Wireshark en cualquier otro equipo. Es la forma de ver qué tráfico envía realmente un programa o un dispositivo sin instalar nada en el equipo afectado. El proceso tiene tres pasos: definir filtros (opcionales pero muy recomendables, para no capturar todo), capturar y convertir.
+	
+	\requiere{\admin}{Paso 1: filtrar y empezar a capturar}
+	\begin{lstlisting}
+$etl = Join-Path $env:USERPROFILE 'captura.etl'
+pktmon filter remove # borra filtros anteriores
+pktmon filter add -i 192.168.1.20 # opcional: solo el tráfico de esa IP
+pktmon start --capture --comp nics --pkt-size 0 --file-name $etl
+\end{lstlisting}
+	
+	\opt{-{}-comp nics} captura solo en los adaptadores de red (evita duplicados de cada capa interna) y \opt{-{}-pkt-size 0} guarda los paquetes completos (por defecto solo los primeros 128 bytes). Reproduzca entonces la actividad que quiere observar.
+	
+	\requiere{\admin}{Paso 2: detener y convertir a pcapng}
+	\begin{lstlisting}
+pktmon stop
+$etl = Join-Path $env:USERPROFILE 'captura.etl'
+$pcap = Join-Path $env:USERPROFILE 'captura.pcapng'
+pktmon etl2pcap $etl --out $pcap
+pktmon filter remove
+\end{lstlisting}
+	
+	Para ver los paquetes en directo en la consola, sin archivo, use \cmd{pktmon start -{}-capture -{}-log-mode real-time} y deténgalo con \tecla{Ctrl}+\tecla{C}.
+	
+	\necesitaespacio{16\baselineskip}
+	\subsection{Otras órdenes de alto valor}\label{sec:joyas}
+	
+	\paragraph{Encender un equipo por la red (Wake-on-LAN)} Un equipo apagado con Wake-on-LAN activado en la BIOS y en el adaptador se enciende al recibir un «paquete mágico»: seis bytes \val{FF} seguidos de su MAC repetida dieciséis veces, enviado por difusión. PowerShell puede construirlo y enviarlo con la clase \texttt{UdpClient}:
+	
+	\requiere{\usuario}{Enviar un paquete mágico Wake-on-LAN}
+	\begin{lstlisting}
+$mac = '00-11-22-33-44-55' # <- MAC del equipo que quiere encender
+$bytes = $mac -split '[:-]' | ForEach-Object { [Convert]::ToByte($_, 16) }
+$paquete = [byte[]]((,0xFF * 6) + ($bytes * 16))
+$udp = New-Object System.Net.Sockets.UdpClient
+$udp.EnableBroadcast = $true
+[void]$udp.Send($paquete, $paquete.Length, '255.255.255.255', 9)
+$udp.Close()
+\end{lstlisting}
+	
+	\paragraph{Medir los tiempos de una petición web} Windows incluye \cmd{curl.exe} (no confundir con \cmd{curl}, que en \ps{} 5.1 es un alias de \cmd{Invoke-WebRequest}). Su opción \opt{-w} desglosa cuánto tarda cada fase: resolución DNS, conexión TCP, negociación TLS y primer byte. Si el tiempo grande está en el DNS, el problema no es la web ni su conexión.
+	
+	\requiere{\usuario}{Desglose de tiempos de una petición HTTPS}
+	\begin{lstlisting}
+$formato = 'dns %{time_namelookup}s | tcp %{time_connect}s | ' +
+    'tls %{time_appconnect}s | total %{time_total}s\n'
+curl.exe -s -o NUL -w $formato https://www.wikipedia.org
+curl.exe -I https://www.wikipedia.org # solo las cabeceras de respuesta
+\end{lstlisting}
+	
+	\paragraph{Reiniciar un adaptador o la pila de red} Cuando un adaptador se queda en un estado incoherente, reiniciarlo equivale a desconectarlo y conectarlo. Si el problema persiste, los dos \cmd{netsh} restablecen Winsock y la configuración TCP/IP a sus valores de fábrica; después hay que reiniciar Windows y volver a configurar las IP fijas, si las había.
+	
+	\requiere{\admin}{Reiniciar un adaptador}
+	\begin{lstlisting}
+Restart-NetAdapter -Name 'Wi-Fi' # <- nombre según Get-NetAdapter
+\end{lstlisting}
+	
+	\requiere{\admin}{Restablecer la pila de red (requiere reiniciar)}
+	\begin{lstlisting}
+netsh winsock reset
+netsh int ip reset
+\end{lstlisting}
+	
+	% =====================================================================
+	\clearpage
+	\appendix
+	\section{Script completo: inventario de la red}\label{sec:inventario}
+	% =====================================================================
+	
+	Este script reúne en un solo archivo las técnicas de las secciones~\ref{sec:descubrimiento} y~\ref{sec:identificacion}: calcula la subred, hace el barrido asíncrono, lee la caché de vecinos, resuelve los nombres en paralelo (con un límite de 5 segundos), clasifica las MAC, añade el fabricante si encuentra el archivo \arch{oui.csv} de la sección~\ref{sec:oui} y guarda el resultado en un CSV que se abre directamente con Excel (usa el separador de listas de su configuración regional).
+	
+	Guárdelo como \arch{inventario-red.ps1} siguiendo la sección~\ref{sec:scripts} y ejecútelo desde su carpeta con la orden \texttt{.\bs{}inventario-red.ps1}. También puede pegarse en la consola con \tecla{Ctrl}+\tecla{V}.
+	
+	\requiere{\usuario}{inventario-red.ps1}
+	\begin{lstlisting}
+# =====================================================================
+# inventario-red.ps1 - Inventario de los equipos de la red local
+# Windows PowerShell 5.1 o PowerShell 7 en Windows. Usuario estándar.
+# Resultado: tabla en pantalla y archivo CSV en la carpeta del usuario.
+# =====================================================================
+
+# --- Configuración
+$EsperaMs = 1000 # espera por ping, en milisegundos
+$ArchivoOui = Join-Path $env:USERPROFILE 'oui.csv' # opcional
+$ArchivoCsv = Join-Path $env:USERPROFILE 'inventario-red.csv'
+
+# --- Función auxiliar: tipo de dirección MAC
+function Get-TipoMac ([string]$Mac) {
+    if (-not $Mac -or $Mac -eq '00-00-00-00-00-00') { return 'Desconocida' }
+    $o = [Convert]::ToInt32($Mac.Substring(0, 2), 16)
+    if ($o -band 1) { return 'Multidifusion' }
+    if ($o -band 2) { return 'Aleatoria o local' }
+    return 'Global (de fabrica)'
+}
+
+# --- 1. Interfaz principal y subred
+$cfg = Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1
+if (-not $cfg) { throw 'No hay ninguna interfaz conectada con puerta de enlace.' }
+$dir = $cfg.IPv4Address | Select-Object -First 1
+$gw = ($cfg.IPv4DefaultGateway | Select-Object -First 1).NextHop
+$prefijo = [int]$dir.PrefixLength
+if ($prefijo -gt 30) { throw "Prefijo /$prefijo sin subred que explorar." }
+$b = ([IPAddress]$dir.IPAddress).GetAddressBytes()
+[Array]::Reverse($b)
+$num = [int64][BitConverter]::ToUInt32($b, 0)
+$mascara = [int64]([math]::Pow(2, 32) - [math]::Pow(2, 32 - $prefijo))
+$red = $num -band $mascara
+$hosts = [math]::Min([int]([math]::Pow(2, 32 - $prefijo) - 2), 1022)
+Write-Host "Explorando $hosts direcciones en $($cfg.InterfaceAlias)..."
+
+# --- 2. Barrido asíncrono por lotes de 256
+$ips = @(foreach ($i in 1..$hosts) {
+    $x = [BitConverter]::GetBytes([uint32]($red + $i))
+    [Array]::Reverse($x)
+    [IPAddress]::new($x).IPAddressToString
+})
+$vivos = @()
+for ($k = 0; $k -lt $ips.Count; $k += 256) {
+    $lote = @($ips[$k..([math]::Min($k + 255, $ips.Count - 1))])
+    $tareas = @(foreach ($d in $lote) {
+        (New-Object System.Net.NetworkInformation.Ping).SendPingAsync($d, $EsperaMs)
+    })
+    try {
+        [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
+    } catch { }
+    for ($j = 0; $j -lt $lote.Count; $j++) {
+        $t = $tareas[$j]
+        if ($t.Status -eq 'RanToCompletion' -and $t.Result.Status -eq 'Success') {
+            $vivos += $lote[$j]
+        }
+    }
+}
+
+# --- 3. Caché de vecinos (incluye equipos que ignoran el ping)
+Start-Sleep -Milliseconds 500
+$indice = $cfg.InterfaceIndex
+$vecinos = @(Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' })
+$macs = @{}
+foreach ($v in $vecinos) { $macs[$v.IPAddress] = $v.LinkLayerAddress }
+$todas = @(@($vivos) + @($macs.Keys) | Sort-Object { [version]$_ } -Unique)
+
+# --- 4. Nombres por resolución inversa, en paralelo (máximo 5 s)
+$tareasDns = @{}
+foreach ($ip in $todas) {
+    $tareasDns[$ip] = [System.Net.Dns]::GetHostEntryAsync($ip)
+}
+$lista = [Threading.Tasks.Task[]]@($tareasDns.Values)
+try { [void][Threading.Tasks.Task]::WaitAll($lista, 5000) } catch { }
+
+# --- 5. Tabla de fabricantes (solo si existe oui.csv)
+$tabla = @{}
+if (Test-Path -Path $ArchivoOui) {
+    Import-Csv -Path $ArchivoOui -Encoding UTF8 |
+        ForEach-Object { $tabla[$_.Assignment] = $_.'Organization Name' }
+}
+
+# --- 6. Resultado
+$resultado = foreach ($ip in $todas) {
+    $mac = $macs[$ip]
+    $nota = ''
+    if ($ip -eq $dir.IPAddress) {
+        $mac = $cfg.NetAdapter.MacAddress
+        $nota = 'Este equipo'
+    }
+    if ($ip -eq $gw) { $nota = 'Puerta de enlace' }
+    $nombre = $null
+    $t = $tareasDns[$ip]
+    if ($t.Status -eq 'RanToCompletion' -and $t.Result.HostName -ne $ip) {
+        $nombre = $t.Result.HostName
+    }
+    $fabricante = $null
+    if ($mac -and $tabla.Count) {
+        $fabricante = $tabla[($mac -replace '[^0-9A-Fa-f]', '').Substring(0, 6)]
+    }
+    [pscustomobject]@{
+        IP = $ip
+        MAC = $mac
+        TipoMAC = Get-TipoMac $mac
+        Fabricante = $fabricante
+        Nombre = $nombre
+        Ping = $vivos -contains $ip
+        Nota = $nota
+    }
+}
+$resultado | Format-Table -AutoSize
+$opcCsv = @{ Path = $ArchivoCsv; NoTypeInformation = $true; Encoding = 'UTF8' }
+$resultado | Export-Csv @opcCsv -UseCulture
+Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
+\end{lstlisting}
+	
+	% =====================================================================
+	\clearpage
+	\section{Referencia rápida}\label{sec:refrapida}
+	% =====================================================================
+	
+	\begingroup\small
+	\begin{longtable}{L{6.6cm}L{6.3cm}C{1.9cm}}
+		\toprule\rowcolor{tablacab}\cab{Orden} & \cab{Para qué sirve} & \cab{Privilegio}\\\midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Orden} & \cab{Para qué sirve} & \cab{Privilegio}\\\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		\multicolumn{3}{l}{\textbf{\color{acento}Configuración local}}\\*
+		\cmd{Get-NetIPConfiguration} & Resumen IP por interfaz & Usuario\\
+		\cmd{Get-NetIPAddress -AddressFamily IPv4} & Direcciones IPv4 & Usuario\\
+		\cmd{Invoke-RestMethod https://api.ipify.org} & IP pública & Usuario\\
+		\cmd{Get-NetRoute -DestinationPrefix 0.0.0.0/0} & Puerta de enlace & Usuario\\
+		\cmd{Find-NetRoute -RemoteIPAddress 8.8.8.8} & Ruta real hacia un destino & Usuario\\
+		\cmd{Get-NetAdapter} & Adaptadores, estado, velocidad y MAC & Usuario\\
+		\cmd{Get-NetRoute -AddressFamily IPv4} & Tabla de rutas & Usuario\\
+		\cmd{New-NetRoute} / \cmd{Remove-NetRoute} & Rutas estáticas & Admin.\\
+		\cmd{Get-DnsClientServerAddress} & Servidores DNS & Usuario\\
+		\cmd{Set-DnsClientServerAddress} & Cambiar servidores DNS & Admin.\\
+		\cmd{Get-NetConnectionProfile} & Perfil público o privado & Usuario\\
+		\cmd{Set-NetConnectionProfile} & Cambiar el perfil de red & Admin.\\
+		\cmd{ipconfig /release}, \cmd{/renew} & Renovar la concesión DHCP & Admin.\\
+		\multicolumn{3}{l}{\textbf{\color{acento}Descubrimiento e identificación}}\\*
+		\cmd{Get-NetNeighbor -AddressFamily IPv4} & Caché de vecinos (ARP) & Usuario\\
+		\cmd{Remove-NetNeighbor} & Vaciar la caché de vecinos & Admin.\\
+		\texttt{Ping.SendPingAsync} (sección~\ref{sec:barrido}) & Barrido de la subred & Usuario\\
+		\cmd{Resolve-DnsName \oblig{IP} -Type PTR} & Nombre por DNS inverso & Usuario\\
+		\cmd{nbtstat -A \oblig{IP}} & Nombre NetBIOS & Usuario\\
+		\cmd{Get-Fabricante} (sección~\ref{sec:oui}) & Fabricante por OUI & Usuario\\
+		\cmd{Get-TipoMac} (sección~\ref{sec:macaleatoria}) & Detectar MAC aleatorias & Usuario\\
+		\multicolumn{3}{l}{\textbf{\color{acento}Gestión y control}}\\*
+		\cmd{Start-Process "http://\$gw"} & Abrir el panel del router & Usuario\\
+		\cmd{ssh root@\oblig{router}} & Administrar el router por SSH & Usuario\\
+		\cmd{New-NetFirewallRule -Action Block} & Bloquear un equipo & Admin.\\
+		\cmd{Remove-NetFirewallRule -Group} & Quitar bloqueos & Admin.\\
+		\multicolumn{3}{l}{\textbf{\color{acento}Diagnóstico avanzado}}\\*
+		\cmd{Get-NetTCPConnection -State Listen} & Puertos en escucha & Usuario\\
+		\cmd{Get-NetUDPEndpoint} & Puertos UDP abiertos & Usuario\\
+		\cmd{netstat -abno} & Conexiones con ejecutable & Admin.\\
+		\cmd{Test-NetConnection \oblig{host} -Port \oblig{n}} & Probar un puerto TCP & Usuario\\
+		\cmd{Test-NetConnection -TraceRoute} & Trazar la ruta & Usuario\\
+		\cmd{ping -f -l 1472 \oblig{destino}} & Comprobar el MTU & Usuario\\
+		\cmd{Set-NetIPInterface -InterfaceMetric} & Prioridad de interfaces & Admin.\\
+		\cmd{Resolve-DnsName -Server \oblig{IP}} & Consultar un DNS concreto & Usuario\\
+		\cmd{Get-DnsClientCache} & Ver la caché DNS & Usuario\\
+		\cmd{Clear-DnsClientCache} & Vaciar la caché DNS & Admin.\\
+		\cmd{Get-DnsClientDohServerAddress} & Servidores DNS cifrado & Usuario\\
+		\cmd{netsh wlan show profiles} & Perfiles Wi-Fi & Usuario\\
+		\cmd{netsh wlan export profile key=clear} & Claves Wi-Fi & Admin.\\
+		\cmd{netsh wlan show wlanreport} & Informe de Wi-Fi & Admin.\\
+		\cmd{Get-NetAdapterStatistics} & Tráfico y errores & Usuario\\
+		\cmd{pktmon start -{}-capture} & Captura de paquetes & Admin.\\
+		\cmd{curl.exe -w} & Tiempos de una petición web & Usuario\\
+		\cmd{Restart-NetAdapter} & Reiniciar un adaptador & Admin.\\*
+		\cmd{netsh winsock reset} & Restablecer la pila de red & Admin.\\
+	\end{longtable}
+	\endgroup
+	
+	% =====================================================================
+	\section{Errores frecuentes}\label{sec:errores}
+	% =====================================================================
+	
+	\begin{errores}
+		«No se puede cargar el archivo\ldots{} la ejecución de scripts está deshabilitada» & Política de ejecución \val{Restricted} & \cmd{Set-ExecutionPolicy -Scope CurrentUser RemoteSigned} (sección~\ref{sec:scripts})\\*
+		«Acceso denegado» o \val{0x80070005} & La orden requiere privilegios & Abra PowerShell como Administrador (sección~\ref{sec:admin})\\
+		La consola muestra \cont{} y no hace nada & Instrucción incompleta o falta un \tecla{Intro} final & Pulse \tecla{Intro} en la línea vacía o cancele con \tecla{Ctrl}+\tecla{C} (sección~\ref{sec:continuacion})\\
+		Error «El término \texttt{'else'} no se reconoce\ldots» al pegar & Pegado línea a línea con \texttt{else} en su propia línea & Pegue con \tecla{Ctrl}+\tecla{V} o escriba \texttt{\} else \{} en una línea\\
+		\cmd{netsh wlan} pide permiso de ubicación & Windows 11 24H2 o posterior con la ubicación desactivada & Active la ubicación en Privacidad y seguridad\\
+		«No se puede crear un canal seguro SSL/TLS» & \ps{} 5.1 intenta un protocolo antiguo & Ejecute antes la línea de \texttt{Tls12} (sección~\ref{sec:ippublica})\\
+		\cmd{Invoke-WebRequest} pide confirmación de seguridad & Cambio de seguridad de \ps{} 5.1 (diciembre de 2025) & Añada \opt{-UseBasicParsing}\\
+		El barrido no encuentra un equipo encendido & Otra subred, aislamiento de clientes o dispositivo en reposo & Compruebe la subred; despierte el dispositivo y repita\\
+		Se analiza la interfaz equivocada & VPN, Hyper-V o dos conexiones activas & Desconecte la VPN o fije la interfaz (sección~\ref{sec:previas})\\
+		La API de fabricantes devuelve error 429 & Más de una consulta por segundo o de 1000 al día & Espere o use la lista local del IEEE (sección~\ref{sec:oui})\\
+		Caracteres extraños (\texttt{Ã³}) en un script & Archivo UTF-8 sin BOM leído por 5.1 & Guárdelo como UTF-8 con BOM (sección~\ref{sec:scripts})\\*
+		\cmd{Test-NetConnection} tarda mucho & El puerto está cerrado y espera el tiempo máximo & Use \cmd{Test-PuertoTcp} (sección~\ref{sec:tcp})\\
+	\end{errores}
+	
+\end{document}
