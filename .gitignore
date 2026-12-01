@@ -1,3 +1,8 @@
+# Capturas personales (pueden mostrar la IP pública) y archivos de Windows
+Captura de pantalla*.png
+desktop.ini
+*.listo
+
 # Salidas de compilación y extracción temporales
 build/
 bloques/

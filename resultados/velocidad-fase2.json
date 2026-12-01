@@ -1,0 +1,20 @@
+{
+    "Fecha": "2026-12-01",
+    "Nota": "Cifras copiadas de las ejecuciones de esta sesión (fase 2). Sin IP ni datos del proveedor.",
+    "CloudflareNavegador": { "BajadaMbps": 200, "SubidaMbps": 191, "LatenciaReposoMs": 20.1, "LatenciaDuranteBajadaMs": 18.6, "LatenciaDuranteSubidaMs": 24.6, "PerdidaPaquetesPct": 0 },
+    "LimiteDown": { "bytes=99999999": "200", "bytes=100000000": "403", "bytes=250000000": "403" },
+    "B090_Guia": {
+        "PS51": [ { "BajadaMbps": 143.4, "SubidaMbps": 24.0 }, { "BajadaMbps": 109.9, "SubidaMbps": 31.1 } ],
+        "PS7":  [ { "BajadaMbps": 134.7, "SubidaMbps": 30.6 }, { "BajadaMbps": 114.0, "SubidaMbps": 25.2 } ]
+    },
+    "Subida25MB_Metodos": {
+        "PS51": { "curl.exe": 12.1, "WebClient.UploadData": 136.6, "Invoke-WebRequest": 183.5, "4xCurlParalelo": 147.0 },
+        "PS7":  { "curl.exe": 50.3, "WebClient.UploadData": 135.2, "Invoke-WebRequest": 84.0, "4xCurlParalelo": 155.4 }
+    },
+    "Subida10MB_curl_tiempos": { "Expect100Continue": "no es la causa: starttransfer 0,3 s; total 2,3-2,7 s (29-35 Mbit/s)" },
+    "B091_Bufferbloat": {
+        "Original_bytes100000000_PS51": { "ReposoMs": 17, "CargaMs": 17, "AumentoMs": 0, "RecibidoMB": 0 },
+        "bytes50000000_PS51": { "ReposoMs": 17, "CargaMs": 20, "AumentoMs": 3, "RecibidoMB": 187 },
+        "bytes50000000_PS7": { "ReposoMs": 17, "CargaMs": 19, "AumentoMs": 2, "RecibidoMB": 180 }
+    }
+}
