@@ -1,0 +1,51 @@
+{
+  "Version": "7.7.0",
+  "B088": {
+    "Archivo": "b088_L2001.ps1",
+    "Errores": 0,
+    "LineaSenal": "Senal medida: -50 dBm"
+  },
+  "B089": {
+    "Archivo": "b089_L2036.ps1",
+    "Errores": 0,
+    "Filas": 16,
+    "Bandas": [
+      "2,4 GHz",
+      "5 GHz"
+    ],
+    "BandasValidas": true
+  },
+  "B090": {
+    "Archivo": "b090_L2072.ps1",
+    "Errores": [],
+    "Bajada": "Bajada: 33,8 Mbit/s",
+    "Subida": "Subida: 76,4 Mbit/s"
+  },
+  "B091": {
+    "Archivo": "b091_L2095.ps1",
+    "Errores": [],
+    "Resultado": "Reposo: 16 ms | con carga: 20 ms | aumento: 4 ms",
+    "MBRecibidosDuranteLaPrueba": 177.0
+  },
+  "CurlRestantes": 0,
+  "B095_Avanzadas": {
+    "Archivo": "b095_L2161.ps1",
+    "Errores": 0,
+    "Lineas": 13
+  },
+  "B095_Energia": {
+    "Archivo": "b096_L2173.ps1",
+    "Errores": [
+      "Uno de los dispositivos conectados al sistema no funciona."
+    ],
+    "Lineas": 0
+  },
+  "B096": {
+    "Archivo": "b097_L2198.ps1",
+    "Errores": 0,
+    "Filas": 7,
+    "Secuencia": "Correcta=6, Medio=1",
+    "OrdenCorrecto": true,
+    "CarpetaBorrada": true
+  }
+}

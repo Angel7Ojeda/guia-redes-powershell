@@ -1,0 +1,44 @@
+﻿{
+    "Version":  "5.1.26100.9818",
+    "Elevado":  true,
+    "B067_Bloque":  "b067_L1731.ps1",
+    "B067":  {
+                 "Antes":  {
+                               "IPv4-ActiveStore":  "m=35 auto=Enabled",
+                               "IPv4-PersistentStore":  "m= auto=",
+                               "IPv6-ActiveStore":  "m=35 auto=Enabled",
+                               "IPv6-PersistentStore":  "m=10 auto=Enabled",
+                               "Registro":  "-"
+                           },
+                 "TrasFijar":  {
+                                   "IPv4-ActiveStore":  "m=10 auto=Disabled",
+                                   "IPv4-PersistentStore":  "m= auto=",
+                                   "IPv6-ActiveStore":  "m=10 auto=Disabled",
+                                   "IPv6-PersistentStore":  "m=10 auto=Enabled",
+                                   "Registro":  "-"
+                               },
+                 "TrasRestaurar":  {
+                                       "IPv4-ActiveStore":  "m=35 auto=Enabled",
+                                       "IPv4-PersistentStore":  "m= auto=",
+                                       "IPv6-ActiveStore":  "m=35 auto=Enabled",
+                                       "IPv6-PersistentStore":  "m=10 auto=Enabled",
+                                       "Registro":  "-"
+                                   },
+                 "Errores":  [
+
+                             ],
+                 "FijoEnActivo":  true,
+                 "PersistenteSinCambios":  true,
+                 "Restaurado":  true
+             },
+    "B028_Bloque":  "b028_L1000.ps1",
+    "B028":  {
+                 "Antes":  "Public",
+                 "Tras":  "Private",
+                 "Final":  "Public",
+                 "Errores":  {
+
+                             },
+                 "Restaurado":  true
+             }
+}

@@ -1,0 +1,974 @@
+﻿{
+    "Fase":  "admin",
+    "Fecha":  "2026-12-01T03:11:41",
+    "Windows":  "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "Idioma":  "es-ES",
+    "Motores":  [
+                    "51",
+                    "7"
+                ],
+    "TipoInterfaz":  "Native 802.11",
+    "Prefijo":  24,
+    "Resultados":  [
+                       {
+                           "Id":  "B003",
+                           "Motor":  "51",
+                           "Linea":  594,
+                           "Priv":  "U",
+                           "Desc":  "¿Se está ejecutando como Administrador? (True o False)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B031",
+                           "Motor":  "51",
+                           "Linea":  1053,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché de vecinos IPv4",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B024",
+                           "Motor":  "51",
+                           "Linea":  948,
+                           "Priv":  "A",
+                           "Desc":  "Añadir y quitar una ruta estática temporal",
+                           "Esperado":  "ok",
+                           "Nota":  "Ruta de documentacion 198.51.100.0/24 por la puerta de enlace; se crea y se borra",
+                           "Segundos":  1.1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  23,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "PREP-FW",
+                           "Motor":  "51",
+                           "Linea":  0,
+                           "Priv":  "-",
+                           "Desc":  "Preparacion: sin reglas de prueba previas",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B052",
+                           "Motor":  "51",
+                           "Linea":  1529,
+                           "Priv":  "A",
+                           "Desc":  "Bloquear toda comunicación entre este PC y un equipo de la LAN",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  9,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B053",
+                           "Motor":  "51",
+                           "Linea":  1548,
+                           "Priv":  "A",
+                           "Desc":  "Listar las reglas de bloqueo con sus direcciones",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054a",
+                           "Motor":  "51",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054b",
+                           "Motor":  "51",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054c",
+                           "Motor":  "51",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B052r",
+                           "Motor":  "51",
+                           "Linea":  1529,
+                           "Priv":  "A",
+                           "Desc":  "Bloquear toda comunicación entre este PC y un equipo de la LAN",
+                           "Esperado":  "ok",
+                           "Nota":  "Se recrean para probar el borrado por grupo",
+                           "Segundos":  2.4,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  9,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054d",
+                           "Motor":  "51",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B061",
+                           "Motor":  "51",
+                           "Linea":  1651,
+                           "Priv":  "A",
+                           "Desc":  "netstat con el nombre del ejecutable",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  177,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B072",
+                           "Motor":  "51",
+                           "Linea":  1791,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché DNS con la utilidad clásica",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B076",
+                           "Motor":  "51",
+                           "Linea":  1831,
+                           "Priv":  "U",
+                           "Desc":  "Listar todas las redes Wi-Fi guardadas con su clave",
+                           "Esperado":  "ok",
+                           "Nota":  "Elevado: claves_en_claro debe igualar a perfiles con clave. La salida no se guarda",
+                           "Segundos":  0.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  32,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  "perfiles=30 claves_en_claro=29",
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B078",
+                           "Motor":  "51",
+                           "Linea":  1861,
+                           "Priv":  "A",
+                           "Desc":  "Generar y abrir el informe de Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  11.7,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  16,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B081",
+                           "Motor":  "51",
+                           "Linea":  1909,
+                           "Priv":  "A",
+                           "Desc":  "Paso 1: filtrar y empezar a capturar",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  18,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "TRAFICO",
+                           "Motor":  "51",
+                           "Linea":  0,
+                           "Priv":  "-",
+                           "Desc":  "Trafico hacia la puerta de enlace durante la captura",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  3.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B082",
+                           "Motor":  "51",
+                           "Linea":  1919,
+                           "Priv":  "A",
+                           "Desc":  "Paso 2: detener y convertir a pcapng",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  9,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B094",
+                           "Motor":  "51",
+                           "Linea":  2160,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar y reactivar la búsqueda de redes en el adaptador Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "Desactiva y reactiva en el acto; la conexion se mantiene",
+                           "Segundos":  1.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B101",
+                           "Motor":  "51",
+                           "Linea":  2286,
+                           "Priv":  "A",
+                           "Desc":  "Ver, añadir y quitar un filtro de bloqueo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  14,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B096",
+                           "Motor":  "51",
+                           "Linea":  2185,
+                           "Priv":  "A",
+                           "Desc":  "Opciones de energía del adaptador Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  10,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B002",
+                           "Motor":  "51",
+                           "Linea":  587,
+                           "Priv":  "U",
+                           "Desc":  "Abre una nueva ventana elevada (Windows pide confirmación)",
+                           "Esperado":  "ok",
+                           "Nota":  "Abre y cierra al instante una consola elevada",
+                           "Segundos":  1.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "5.1.26100.9818"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B003",
+                           "Motor":  "7",
+                           "Linea":  594,
+                           "Priv":  "U",
+                           "Desc":  "¿Se está ejecutando como Administrador? (True o False)",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  1,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B031",
+                           "Motor":  "7",
+                           "Linea":  1053,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché de vecinos IPv4",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.7,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B024",
+                           "Motor":  "7",
+                           "Linea":  948,
+                           "Priv":  "A",
+                           "Desc":  "Añadir y quitar una ruta estática temporal",
+                           "Esperado":  "ok",
+                           "Nota":  "Ruta de documentacion 198.51.100.0/24 por la puerta de enlace; se crea y se borra",
+                           "Segundos":  1.3,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  23,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "PREP-FW",
+                           "Motor":  "7",
+                           "Linea":  0,
+                           "Priv":  "-",
+                           "Desc":  "Preparacion: sin reglas de prueba previas",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B052",
+                           "Motor":  "7",
+                           "Linea":  1529,
+                           "Priv":  "A",
+                           "Desc":  "Bloquear toda comunicación entre este PC y un equipo de la LAN",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  9,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B053",
+                           "Motor":  "7",
+                           "Linea":  1548,
+                           "Priv":  "A",
+                           "Desc":  "Listar las reglas de bloqueo con sus direcciones",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.2,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  4,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054a",
+                           "Motor":  "7",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054b",
+                           "Motor":  "7",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054c",
+                           "Motor":  "7",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B052r",
+                           "Motor":  "7",
+                           "Linea":  1529,
+                           "Priv":  "A",
+                           "Desc":  "Bloquear toda comunicación entre este PC y un equipo de la LAN",
+                           "Esperado":  "ok",
+                           "Nota":  "Se recrean para probar el borrado por grupo",
+                           "Segundos":  2.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  9,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B054d",
+                           "Motor":  "7",
+                           "Linea":  1560,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar, reactivar o eliminar los bloqueos",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  2.5,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  0,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B061",
+                           "Motor":  "7",
+                           "Linea":  1651,
+                           "Priv":  "A",
+                           "Desc":  "netstat con el nombre del ejecutable",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.7,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  208,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B072",
+                           "Motor":  "7",
+                           "Linea":  1791,
+                           "Priv":  "A",
+                           "Desc":  "Vaciar la caché DNS con la utilidad clásica",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  0.6,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B076",
+                           "Motor":  "7",
+                           "Linea":  1831,
+                           "Priv":  "U",
+                           "Desc":  "Listar todas las redes Wi-Fi guardadas con su clave",
+                           "Esperado":  "ok",
+                           "Nota":  "Elevado: claves_en_claro debe igualar a perfiles con clave. La salida no se guarda",
+                           "Segundos":  0.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  32,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  "perfiles=30 claves_en_claro=29",
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B078",
+                           "Motor":  "7",
+                           "Linea":  1861,
+                           "Priv":  "A",
+                           "Desc":  "Generar y abrir el informe de Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  11.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  16,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B094",
+                           "Motor":  "7",
+                           "Linea":  2160,
+                           "Priv":  "A",
+                           "Desc":  "Desactivar y reactivar la búsqueda de redes en el adaptador Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "Desactiva y reactiva en el acto; la conexion se mantiene",
+                           "Segundos":  1.9,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  2,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  null,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B101",
+                           "Motor":  "7",
+                           "Linea":  2286,
+                           "Priv":  "A",
+                           "Desc":  "Ver, añadir y quitar un filtro de bloqueo",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  14,
+                                           "CodigoSalida":  0,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       },
+                       {
+                           "Id":  "B096",
+                           "Motor":  "7",
+                           "Linea":  2185,
+                           "Priv":  "A",
+                           "Desc":  "Opciones de energía del adaptador Wi-Fi",
+                           "Esperado":  "ok",
+                           "Nota":  "",
+                           "Segundos":  1.8,
+                           "Detalle":  {
+                                           "Errores":  [
+
+                                                       ],
+                                           "Terminante":  "",
+                                           "Lineas":  10,
+                                           "CodigoSalida":  null,
+                                           "Comprobacion":  true,
+                                           "Denegado":  false,
+                                           "AvisoUbicacion":  false,
+                                           "Prep":  null,
+                                           "Version":  "7.7.0"
+                                       },
+                           "Estado":  "OK"
+                       }
+                   ]
+}

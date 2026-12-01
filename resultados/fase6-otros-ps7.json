@@ -1,0 +1,9 @@
+{
+  "Version": "7.7.0",
+  "B040_Bloque": "b040_L1250.ps1",
+  "B040_RutaSustituida": true,
+  "B040": "OK 3.71 MB",
+  "SinNoType_PrimeraLinea": "\"A\"",
+  "ConNoType_PrimeraLinea": "\"A\"",
+  "ConNoType_Aviso": "El parámetro \"NoTypeInformation\" está obsoleto. This parameter is obsolete and has no effect. The default behavior is to not include type information. Use -IncludeTypeInformation to include type information."
+}

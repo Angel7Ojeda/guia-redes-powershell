@@ -1,0 +1,9 @@
+﻿{
+    "Version":  "5.1.26100.9818",
+    "B040_Bloque":  "b040_L1250.ps1",
+    "B040_RutaSustituida":  true,
+    "B040":  "OK 3.71 MB",
+    "SinNoType_PrimeraLinea":  "#TYPE System.Management.Automation.PSCustomObject",
+    "ConNoType_PrimeraLinea":  "",
+    "ConNoType_Aviso":  ""
+}
