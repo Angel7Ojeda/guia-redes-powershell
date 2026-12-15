@@ -12,9 +12,15 @@ function Subred([string]$ip, [int]$prefijo) {
     $num = [int64][BitConverter]::ToUInt32($b, 0)
     $mascara = [int64]([math]::Pow(2, 32) - [math]::Pow(2, 32 - $prefijo))
     $red = $num -band $mascara
-    $hosts = [math]::Min([int]([math]::Pow(2, 32 - $prefijo) - 2), 1022)
-    $ips = @(foreach ($i in 1..$hosts) {
-        $x = [BitConverter]::GetBytes([uint32]($red + $i))
+    $total = [int64][math]::Pow(2, 32 - $prefijo) - 2
+    $inicio = $red + 1
+    if ($total -gt 1022) {
+        $fin = $red + $total - 1021
+        $inicio = [math]::Max($red + 1, [math]::Min($num - 511, $fin))
+    }
+    $hosts = [int][math]::Min($total, 1022)
+    $ips = @(foreach ($i in 0..($hosts - 1)) {
+        $x = [BitConverter]::GetBytes([uint32]($inicio + $i))
         [Array]::Reverse($x)
         [IPAddress]::new($x).IPAddressToString
     })
@@ -30,20 +36,22 @@ Prueba '/22 primera' $a[0] '10.20.36.1'
 Prueba '/22 última' $a[-1] '10.20.39.254'
 $a = Subred '172.16.5.9' 16
 Prueba '/16 limitado' $a.Count 1022
-Prueba '/16 primera' $a[0] '172.16.0.1'
+Prueba '/16 centrado incluye propia IP' ($a -contains '172.16.5.9') 'True'
+$a = Subred '172.16.0.10' 16
+Prueba '/16 inicio acotado' $a[0] '172.16.0.1'
 $a = Subred '192.168.0.130' 25
 Prueba '/25 rango' "$($a[0])..$($a[-1])" '192.168.0.129..192.168.0.254'
 $a = Subred '255.255.255.1' 24
 Prueba 'dirección alta (uint32)' $a[-1] '255.255.255.254'
 
-# 2. Lotes de 256
+# 2. Lotes de 64
 $ips = (Subred '10.0.0.5' 22)
 $lotes = 0; $total = 0
-for ($k = 0; $k -lt $ips.Count; $k += 256) {
-    $lote = @($ips[$k..([math]::Min($k + 255, $ips.Count - 1))])
+for ($k = 0; $k -lt $ips.Count; $k += 64) {
+    $lote = @($ips[$k..([math]::Min($k + 63, $ips.Count - 1))])
     $lotes++; $total += $lote.Count
 }
-Prueba 'lotes /22' "$lotes/$total" '4/1022'
+Prueba 'lotes /22' "$lotes/$total" '16/1022'
 
 # 3. Ordenación y unión sin duplicados
 $vivos = @('192.168.1.10', '192.168.1.9', '192.168.1.100')
@@ -53,8 +61,9 @@ Prueba 'unión ordenada' ($todas -join ',') '192.168.1.2,192.168.1.9,192.168.1.1
 
 # 4. Tipo de MAC
 function Get-TipoMac ([string]$Mac) {
-    if (-not $Mac -or $Mac -eq '00-00-00-00-00-00') { return 'Desconocida' }
-    $o = [Convert]::ToInt32($Mac.Substring(0, 2), 16)
+    $hex = $Mac -replace '[^0-9A-Fa-f]', ''
+    if ($hex.Length -lt 2 -or $hex -match '^0+$') { return 'Desconocida' }
+    $o = [Convert]::ToInt32($hex.Substring(0, 2), 16)
     if ($o -band 1) { return 'Multidifusion' }
     if ($o -band 2) { return 'Aleatoria o local' }
     return 'Global (de fabrica)'
@@ -66,6 +75,7 @@ Prueba 'multidifusión' (Get-TipoMac '01-00-5E-00-00-FB') 'Multidifusion'
 Prueba 'difusión' (Get-TipoMac 'FF-FF-FF-FF-FF-FF') 'Multidifusion'
 Prueba 'vacía' (Get-TipoMac '') 'Desconocida'
 Prueba 'ceros' (Get-TipoMac '00-00-00-00-00-00') 'Desconocida'
+Prueba 'corta/no hex' (Get-TipoMac 'Z') 'Desconocida'
 
 # 5. Fabricante desde CSV con el formato del IEEE
 $csv = Join-Path ([IO.Path]::GetTempPath()) 'oui-prueba.csv'
@@ -99,7 +109,7 @@ Prueba 'WoL final' (($paquete[96..101] | ForEach-Object { $_.ToString('X2') }) -
 function Test-PuertoTcp ([string]$Equipo, [int]$Puerto, [int]$Ms = 1000) {
     $c = New-Object System.Net.Sockets.TcpClient
     try {
-        return $c.ConnectAsync($Equipo, $Puerto).Wait($Ms)
+        return ($c.ConnectAsync($Equipo, $Puerto).Wait($Ms) -and $c.Connected)
     } catch { return $false } finally { $c.Close() }
 }
 $l = [System.Net.Sockets.TcpListener]::new([IPAddress]::Loopback, 0)
@@ -141,3 +151,4 @@ $m = [pscustomobject]@{ Minimum = 10; Average = 12.345; Maximum = 20 }
 Prueba 'resumen ping' ('Perdidos: {0}/30 min {1} ms media {2:N1} ms max {3} ms' -f 2, $m.Minimum, $m.Average, $m.Maximum) ('Perdidos: 2/30 min 10 ms media {0:N1} ms max 20 ms' -f 12.345)
 
 "Fallos: $fallos"
+if ($fallos) { exit 1 }

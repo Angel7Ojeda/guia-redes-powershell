@@ -14,9 +14,10 @@
 #
 # Resultado: resultados-usuario.json y resultados-admin.json, junto a
 # este script. Al final pregunta si desea ejecutar la fase de
-# administrador (Windows pedira confirmacion).
+# administrador (Windows pedira confirmacion). Con -Rapido omite los
+# bloques mas lentos (pathping y barrido secuencial de 1024 puertos).
 # =====================================================================
-param([switch]$Admin)
+param([switch]$Admin, [switch]$Rapido)
 
 $ErrorActionPreference = 'Continue'
 $banco = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('__BANCO__')) | ConvertFrom-Json
@@ -59,8 +60,9 @@ function Anonimo([string]$t) {
     $t
 }
 
-# Inventario (para los bloques que ejecutan el script guardado)
-Guardar (Join-Path $tmp 'inv\inventario-red.ps1') (Tokens (Texto64 $banco.Inventario))
+# Script ligero para B008 y B010 (prueban la invocacion de un .ps1 sin repetir
+# el inventario completo 4 veces extra; el inventario real se prueba en su bloque)
+Guardar (Join-Path $tmp 'inv\inventario-red.ps1') (Tokens "Set-Content -Path '__TMP__\inventario-red.csv' -Value 'IP' -Encoding UTF8`r`nexit 0`r`n")
 
 # --- Proceso hijo que ejecuta un bloque y resume su resultado
 $runner = @'
@@ -128,9 +130,15 @@ function Ejecutar($exe, [string[]]$argumentos, [int]$segundos) {
     $o = $p.StandardOutput.ReadToEndAsync()
     $e = $p.StandardError.ReadToEndAsync()
     $fin = $p.WaitForExit($segundos * 1000)
-    if (-not $fin) { try { $p.Kill() } catch { } }
+    if (-not $fin) {
+        try { & taskkill.exe /PID $p.Id /T /F 2>$null | Out-Null } catch { }
+        try { if (-not $p.HasExited) { $p.Kill() } } catch { }
+    } else {
+        try { [void]$o.Wait(2000); [void]$e.Wait(2000) } catch { }
+    }
+    $errTxt = if ($fin -and $e.IsCompleted) { $e.Result } else { '' }
     [pscustomobject]@{ Fin = $fin; Codigo = $(if ($fin) { $p.ExitCode } else { $null })
-        Stderr = $(if ($fin) { $e.Result } else { '' }) }
+        Stderr = $errTxt }
 }
 
 # --- Ejecucion
@@ -155,6 +163,10 @@ foreach ($m in $motores.Keys) {
         $base = [ordered]@{ Id = $p.Id; Motor = $m; Linea = $p.Linea; Priv = $p.Priv; Desc = $p.Desc }
         if ($p.Omitido) {
             if ($m -eq '51') { $base.Estado = 'OMITIDO'; $base.Motivo = $p.Omitido; [void]$resultados.Add($base) }
+            continue
+        }
+        if ($Rapido -and $p.Lento) {
+            if ($m -eq '51') { $base.Estado = 'OMITIDO'; $base.Motivo = 'Omitido con -Rapido'; [void]$resultados.Add($base) }
             continue
         }
         if ($p.Motores -ne 'ambos' -and $p.Motores -ne $m) { continue }
@@ -205,6 +217,7 @@ if (-not $Admin) {
     $r = Read-Host 'Ejecutar ahora la fase de administrador? Windows pedira confirmacion (S/N)'
     if ($r -match '^[sSyY]') {
         $arg = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Admin"
+        if ($Rapido) { $arg += ' -Rapido' }
         try { Start-Process -FilePath $motores['51'] -Verb RunAs -ArgumentList $arg -Wait }
         catch { Write-Warning 'No se pudo abrir la consola elevada.' }
     }

@@ -22,9 +22,9 @@ Este repositorio combina dos licencias.
 
 2. El código
 
-   Makefile, latexmkrc, el contenido de la carpeta tests/, los scripts de la
-   carpeta docs/verificacion/scripts y los archivos de la carpeta .github/ se
-   distribuyen bajo la licencia MIT:
+   Makefile, latexmkrc, el contenido de las carpetas scripts/ y tests/, los
+   scripts de la carpeta docs/verificacion/scripts y los archivos de la
+   carpeta .github/ se distribuyen bajo la licencia MIT:
 
 MIT License
 

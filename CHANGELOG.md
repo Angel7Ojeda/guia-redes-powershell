@@ -8,6 +8,29 @@ Este archivo recoge los cambios relevantes de cada versión publicada de la guí
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-14
+
+### Añadido
+
+- Carpeta `scripts/` con 29 scripts `.ps1` listos para descargar (UTF-8 con BOM y CRLF) y su índice en `scripts/README.md`, generados directamente desde `src/guia-redes-powershell.tex` con `make scripts` y comprobados en las pruebas de humo (`tests/smoke.sh` y `tests/smoke.ps1`).
+- Empaquetado automático de `scripts-guia-redes-powershell.zip` (junto con su suma SHA-256) en el flujo de publicación de versiones.
+- Sección 7.5 («Ataques en la red local: cómo funcionan y cómo detectarlos»): explicación a nivel de protocolo de la suplantación ARP, las tramas de desautenticación Wi-Fi, el servidor DHCP fraudulento y el punto de acceso gemelo, junto con dos bloques defensivos para comprobar la MAC de la puerta de enlace, buscar MAC duplicadas en ARP y revisar el servidor DHCP y los DNS recibidos.
+
+### Corregido
+
+- Barrido de subred e `inventario-red.ps1`: dos pasadas en lotes de 64 con liberación explícita (`.Dispose()`) de cada objeto `Ping`, ventana de 1022 direcciones centrada alrededor de la IP local en redes mayores a `/22`, filtrado estricto de vecinos ARP a la subred activa, columna `EstadoARP` (`Reachable`, `Stale`, `Local`) y MAC propia tomada del adaptador.
+- Comprobación de puertos TCP (`puertos-caracteristicos.ps1`, `abrir-panel-router.ps1` y `Test-PuertoTcp`): verificación de `$c.Connected` para evitar falsos positivos en `ConnectAsync().Wait()`; escaneo en paralelo en `puertos-caracteristicos.ps1` (espera de 1 s) con soporte para pasar la IP como argumento.
+- Consulta de fabricante por API (`consultar-mac-api.ps1`): descarta antes MAC aleatorias o de multidifusión sin llamar a `macvendors`, distingue HTTP 404, 429 y errores de red, y admite la MAC como argumento.
+- Resolución de nombres (`Get-NombreEquipo` e `inventario-red.ps1`) y clasificación de MAC (`Get-TipoMac`): `Resolve-DnsName` consulta directamente al DNS de la puerta de enlace (`-Server $gw`) con respaldo de `GetHostEntry` y `nbtstat -A` (compatible en español e inglés); `Get-TipoMac` valida al menos dos dígitos hexadecimales antes de leer el primer octeto; las consultas de vecinos filtran por la interfaz principal e incluyen `Delay` y `Probe`.
+- Referencias cruzadas de canales con radar (DFS) y SQM en el capítulo de Wi-Fi: apuntan ahora a la sección 9.8 (ajustes de velocidad del router) en lugar de la 9.7 (seguridad).
+- Auditoría de perfiles Wi-Fi: el cifrado `TKIP` se marca ahora como seguridad obsoleta (`ALTO`) incluso cuando acompaña a `WPA2PSK`, en coherencia con la sección 9.7.
+- Limpieza de carpetas temporales con `try / finally` (y restauración de ubicación con `Pop-Location`) en los bloques de claves Wi-Fi, auditoría de perfiles y paso a conexión manual, evitando que una interrupción deje archivos XML en `%TEMP%`.
+- Selección de la puerta de enlace por métrica total (`RouteMetric + InterfaceMetric`) en los bloques de comprobación de la puerta de enlace, panel del router y comprobación SSH, en coherencia con la sección 4.4.
+- Comprobación de interfaz activa antes de calcular la subred en el barrido y en la ficha de la interfaz principal, y `-ErrorAction Ignore` en `Get-Process` al consultar qué programa usa un puerto.
+- Aviso de ejecutar solo la línea necesaria en el bloque de ruta estática temporal, comentario aclaratorio en el borrado de reglas del firewall y corrección de erratas menores de texto y resaltado de cmdlets (`New-NetRoute`, `Remove-NetRoute`, `Add-WindowsCapability`).
+- Higiene de privacidad: se añade `privado/` a `.gitignore`, se redacta la huella SHA-256 de perfiles Wi-Fi en `docs/verificacion/resultados/privilegios-wifi-admin.json` (pasando el script a HMAC-SHA256 con clave local) y se sustituye el nombre de adaptador virtual en `fase3-estado-inicial.json`.
+- Pruebas: reparación de `tests/herramientas/prueba-capitulo-wifi.ps1` (incluyendo prueba para `WPA2PSK + TKIP`), actualización de una nota en `generar_banco.py`, retirada del archivo residual `tests/herramientas/latexmkrc-del-repositorio` y optimización del banco `tests/pruebas-guia-red.ps1` (cierre del árbol de procesos al vencer el tiempo límite, sin repetir el inventario completo en los bloques de invocación de scripts y opción `-Rapido`).
+
 ## [1.1.1] - 2026-12-01
 
 Sin cambios en el contenido de la guía respecto a la 1.1.0, cuya publicación se retiró al reorganizar el repositorio.
