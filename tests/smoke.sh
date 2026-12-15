@@ -8,7 +8,8 @@
 #   - copiado desde el PDF: cada línea de código sale igual con pdftotext,
 #     pdftotext -raw y pdfminer, y ninguna se parte con una marca de corte;
 #   - el contenido de cada bloque reconstruido desde el PDF es idéntico al .tex;
-#   - el banco de pruebas (tests/pruebas-guia-red.ps1) está al día con la guía.
+#   - el banco de pruebas (tests/pruebas-guia-red.ps1) y los scripts de
+#     scripts/ están al día con la guía.
 # La sintaxis de los bloques en PowerShell 5.1 y 7 la comprueba tests/smoke.ps1
 # en Windows; el banco completo se ejecuta en un equipo real (README.md).
 set -u
@@ -88,6 +89,14 @@ if cmp -s build/banco-control.ps1 tests/pruebas-guia-red.ps1; then
     pasa "tests/pruebas-guia-red.ps1 corresponde a la guía actual"
 else
     falla "tests/pruebas-guia-red.ps1 no corresponde a la guía: ejecute 'make banco'"
+fi
+
+echo "== Scripts descargables al día"
+if salida=$(python3 "$HERR/generar_scripts.py" --check "$SRC" scripts); then
+    pasa "$salida"
+else
+    falla "scripts/ no corresponde a la guía: ejecute 'make scripts'"
+    echo "$salida" | sed 's/^/           /'
 fi
 
 echo

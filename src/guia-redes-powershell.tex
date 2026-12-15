@@ -164,6 +164,7 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 		finally,for,foreach,function,if,in,param,process,return,switch,throw,
 		trap,try,until,while},
 	morekeywords=[2]{Get-NetIPConfiguration,Get-NetIPAddress,Get-NetRoute,
+		New-NetRoute,Remove-NetRoute,Add-WindowsCapability,
 		Get-NetAdapter,Get-NetAdapterStatistics,Get-NetNeighbor,Remove-NetNeighbor,
 		Get-DnsClientServerAddress,Set-DnsClientServerAddress,Get-DnsClient,
 		Get-DnsClientGlobalSetting,Get-DnsClientCache,Clear-DnsClientCache,
@@ -364,7 +365,7 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 \newcommand{\tl}{\textasciitilde{}}  % virgulilla (~) en el texto
 \newcommand{\ps}{Windows PowerShell}
 \newcommand{\cont}{\texttt{>{}>}}  % indicador de continuación sin ligadura
-\newcommand{\versionguia}{1.1.1}
+\newcommand{\versionguia}{1.2.0}
 
 % =====================================================================
 \begin{document}
@@ -468,7 +469,7 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 	Todo se hace con componentes incluidos en Windows: cmdlets de los módulos de red y, cuando aportan algo que los cmdlets no ofrecen, utilidades clásicas como \cmd{netsh}, \cmd{ipconfig} o \cmd{pktmon}. No se instala software de terceros. La guía se centra en IPv4, que es lo que usan las redes domésticas y de oficina para el descubrimiento local; IPv6 se menciona donde cambia algo.
 
 	\begin{importante}[Uso responsable]
-		Las técnicas de descubrimiento e identificación de esta guía deben usarse en redes propias o con autorización expresa de quien las administra. Un barrido de subred es inocuo para los equipos, pero en una red corporativa o ajena puede infringir sus normas de uso o activar alertas de seguridad. La guía \textbf{no} trata técnicas ofensivas (suplantación ARP, desautenticación Wi-Fi, etc.): el control legítimo de otros dispositivos se ejerce desde el router, como explica la sección~\ref{sec:gestion}.
+		Las técnicas de descubrimiento e identificación de esta guía deben usarse en redes propias o con autorización expresa de quien las administra. Un barrido de subred es inocuo para los equipos, pero en una red corporativa o ajena puede infringir sus normas de uso o activar alertas de seguridad. La guía \textbf{no} enseña a ejecutar técnicas ofensivas (suplantación ARP, desautenticación Wi-Fi, etc.): el control legítimo de otros dispositivos se ejerce desde el router, como explica la sección~\ref{sec:gestion}; la sección~\ref{sec:ataques} detalla cómo funcionan estos ataques y cómo detectarlos en su red.
 	\end{importante}
 
 	\necesitaespacio{16\baselineskip}
@@ -496,6 +497,7 @@ headheight=15pt,headsep=0.75cm,footskip=1.1cm]{geometry}
 		Detectar MAC aleatorias & Bit «administrada localmente» & Usuario & \ref{sec:macaleatoria}\\
 		Abrir el panel del router & \cmd{Start-Process "http://\$gw"} & Usuario & \ref{sec:panel}\\
 		Bloquear un equipo de la LAN & \cmd{New-NetFirewallRule ... -Action Block} & Admin. & \ref{sec:firewall}\\
+		Detectar suplantación ARP o DHCP & Comprobar MAC del router y servidor DHCP & Usuario & \ref{sec:ataques}\\
 		Saber qué proceso usa un puerto & \cmd{Get-NetTCPConnection -LocalPort 8080} & Usuario & \ref{sec:puertos}\\
 		Probar un puerto TCP remoto & \cmd{Test-NetConnection host -Port 443} & Usuario & \ref{sec:tcp}\\
 		Vaciar la caché DNS & \cmd{Clear-DnsClientCache} & Usuario & \ref{sec:dnsavanzado}\\
@@ -639,7 +641,7 @@ Get-Help Get-NetNeighbor -Examples
 	\section{Ejecución de bloques largos y scripts \texttt{.ps1}}\label{sec:bloques}
 	% =====================================================================
 
-	Los bloques de una sola línea se pegan y se ejecutan sin más. Los de varias líneas (bucles, funciones, el inventario completo del apéndice~\ref{sec:inventario}) plantean dudas típicas: aparece \cont{} y la consola parece «quedarse esperando», o el script no arranca por la política de ejecución. Esta sección explica qué ocurre en cada caso y cómo trabajar sin fricciones.
+	Los bloques de una sola línea se pegan y se ejecutan sin más. Los de varias líneas (bucles, funciones, el inventario completo del apéndice~\ref{sec:inventario}) plantean dudas típicas: aparece \cont{} y la consola parece «quedarse esperando», o el script no arranca por la política de ejecución. Esta sección explica qué ocurre en cada caso y cómo trabajar con comodidad.
 
 	\necesitaespacio{14\baselineskip}
 	\subsection{Qué significa el indicador \texorpdfstring{\cont}{>>}}\label{sec:continuacion}
@@ -694,7 +696,7 @@ Get-Help Get-NetNeighbor -Examples
 	\necesitaespacio{14\baselineskip}
 	\subsection{Guardar y ejecutar scripts \texttt{.ps1}}\label{sec:scripts}
 
-	Para bloques largos o que vaya a reutilizar, lo más cómodo es guardarlos como script: un archivo de texto con extensión \arch{.ps1}. Se ejecuta entero con una sola orden y evita los problemas del pegado.
+	Para bloques largos o que vaya a reutilizar, lo más cómodo es guardarlos como script: un archivo de texto con extensión \arch{.ps1}. Se ejecuta entero con una sola orden y evita los problemas del pegado. Los scripts completos y bloques largos de esta guía están también listos para descargar en la carpeta \arch{scripts/} del repositorio.
 
 	\paragraph{Paso 1. Crear el archivo} La forma más directa es copiar el bloque desde el PDF y volcar el portapapeles en un archivo. Este método evita abrir un editor y además fija la codificación correcta.
 
@@ -763,7 +765,7 @@ Set-Location -Path $docs
 	\end{nota}
 
 	\necesitaespacio{12\baselineskip}
-	\subsection{Alternativas para ejecutar bloques sin fricciones}\label{sec:editores}
+	\subsection{Alternativas para ejecutar bloques largos}\label{sec:editores}
 
 	\begin{itemize}
 		\item \textbf{Windows PowerShell ISE} (\arch{powershell\_ise.exe}). Entorno gráfico incluido con \ps{} 5.1: un panel de edición y otro de consola. \tecla{F5} ejecuta el script completo y \tecla{F8} solo la selección, lo que permite probar un bloque por partes. No admite PowerShell 7 y Microsoft ya no lo desarrolla, pero sigue siendo cómodo para pegar y probar. En algunas instalaciones aparece como característica opcional (Configuración $\rightarrow$ Sistema $\rightarrow$ Características opcionales). Para abrirlo como administrador, busque «ISE» en Inicio y elija \emph{Ejecutar como administrador}.
@@ -801,6 +803,7 @@ ipconfig /all # vista clásica, con la salida traducida al idioma de Windows
 $cfg = Get-NetIPConfiguration |
     Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
     Select-Object -First 1
+if (-not $cfg) { throw 'No hay interfaz conectada con puerta de enlace.' }
 $dir = $cfg.IPv4Address | Select-Object -First 1
 $dns = $cfg.DNSServer | Where-Object AddressFamily -eq 2 # 2 = IPv4
 [pscustomobject]@{
@@ -891,7 +894,8 @@ Find-NetRoute -RemoteIPAddress '8.8.8.8'
 	\requiere{\usuario}{Comprobar que la puerta de enlace responde}
 	\begin{lstlisting}
 $gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
-    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+    Sort-Object { $_.RouteMetric + $_.InterfaceMetric } |
+    Select-Object -First 1).NextHop
 Test-Connection -ComputerName $gw -Count 2 -Quiet # True si responde
 ping -n 4 $gw # tiempos de respuesta de cada eco
 \end{lstlisting}
@@ -958,6 +962,8 @@ $param = @{
 New-NetRoute @param
 Remove-NetRoute -DestinationPrefix $destino -Confirm:$false # para quitarla
 \end{lstlisting}
+
+	Ejecute solo la línea que necesite tras definir las variables: si pega el bloque entero, la ruta se crea y se elimina al instante.
 	
 	\necesitaespacio{14\baselineskip}
 	\subsection{Configuración DNS}\label{sec:dnsconfig}
@@ -1061,70 +1067,98 @@ Remove-NetNeighbor -AddressFamily IPv4 -Confirm:$false
 	
 	Hay tres maneras de hacer el barrido. \cmd{Test-Connection} dirección por dirección es simple pero lento: en \ps{} 5.1 cada dirección vacía hace esperar varios segundos, y una subred /24 puede tardar más de diez minutos. \opt{ForEach-Object -Parallel} lo acelera, pero solo existe en PowerShell 7. La tercera, que es la que usa esta guía, recurre a la clase \texttt{Ping} de .NET con su método asíncrono \texttt{SendPingAsync}: lanza todos los pings a la vez y espera una sola vez, de modo que una /24 completa se explora en uno o dos segundos y el código funciona igual en 5.1 y en 7.
 	
-	El bloque calcula la subred a partir de la IP y el prefijo de la interfaz principal. Para ello convierte la dirección en un número de 32 bits, le aplica la máscara con un Y lógico (\texttt{-band}) y recorre las direcciones intermedias. Por seguridad, explora como máximo las 1022 primeras direcciones de la subred (el tamaño de una /22); en redes domésticas, que suelen ser /24, eso cubre la subred completa. Si la interfaz tiene prefijo /31 o /32 (habitual en algunas VPN), no hay subred que explorar y el bloque se detiene con un mensaje.
-	
+	El bloque calcula la subred a partir de la IP y el prefijo de la interfaz principal. Para ello convierte la dirección en un número de 32 bits, le aplica la máscara con un Y lógico (\texttt{-band}) y recorre las direcciones intermedias. Por seguridad, explora como máximo 1022 direcciones (el tamaño de una /22); si la red es mayor (por ejemplo, una /16), centra esa ventana alrededor de la IP de su equipo para no dejar fuera su propio rango. Si la interfaz tiene prefijo /31 o /32 (habitual en algunas VPN), no hay subred que explorar y el bloque se detiene con un mensaje. Para no saturar la cola ARP y despertar teléfonos Wi-Fi en reposo, el barrido hace dos pasadas en lotes de 64 direcciones y libera cada objeto \texttt{Ping} al terminar.
+
 	\requiere{\usuario}{Barrido de la subred y lista de equipos activos (con o sin respuesta al ping)}
 	\begin{lstlisting}
 # 1. Interfaz principal, su dirección y su prefijo
 $cfg = Get-NetIPConfiguration |
     Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
     Select-Object -First 1
+if (-not $cfg) { throw 'No hay interfaz conectada con puerta de enlace.' }
 $dir = $cfg.IPv4Address | Select-Object -First 1
 $prefijo = [int]$dir.PrefixLength
 $indice = $cfg.InterfaceIndex
 if ($prefijo -gt 30) { throw "Prefijo /$prefijo sin subred que explorar." }
-# 2. Dirección como número de 32 bits; red = dirección Y máscara
+# 2. Subred (en redes mayores a /22, ventana de 1022 IPs centrada en su PC)
 $b = ([IPAddress]$dir.IPAddress).GetAddressBytes()
 [Array]::Reverse($b)
 $num = [int64][BitConverter]::ToUInt32($b, 0)
 $mascara = [int64]([math]::Pow(2, 32) - [math]::Pow(2, 32 - $prefijo))
 $red = $num -band $mascara
-$hosts = [math]::Min([int]([math]::Pow(2, 32 - $prefijo) - 2), 1022)
-# 3. Lista de direcciones de la subred
-$ips = @(foreach ($i in 1..$hosts) {
-    $x = [BitConverter]::GetBytes([uint32]($red + $i))
+$total = [int64][math]::Pow(2, 32 - $prefijo) - 2
+$inicio = $red + 1
+if ($total -gt 1022) {
+    $fin = $red + $total - 1021
+    $inicio = [math]::Max($red + 1, [math]::Min($num - 511, $fin))
+}
+$hosts = [int][math]::Min($total, 1022)
+$ips = @(foreach ($i in 0..($hosts - 1)) {
+    $x = [BitConverter]::GetBytes([uint32]($inicio + $i))
     [Array]::Reverse($x)
     [IPAddress]::new($x).IPAddressToString
 })
-# 4. Pings asíncronos en lotes de 256 direcciones
-$vivos = @()
-for ($k = 0; $k -lt $ips.Count; $k += 256) {
-    $lote = @($ips[$k..([math]::Min($k + 255, $ips.Count - 1))])
-    $tareas = @(foreach ($d in $lote) {
-        (New-Object System.Net.NetworkInformation.Ping).SendPingAsync($d, 1000)
-    })
-    try {
-        [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
-    } catch { }
-    for ($j = 0; $j -lt $lote.Count; $j++) {
-        $t = $tareas[$j]
-        if ($t.Status -eq 'RanToCompletion' -and $t.Result.Status -eq 'Success') {
-            $vivos += $lote[$j]
+# 3. Dos pasadas de pings asíncronos en lotes de 64
+$vivos = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($pasada in 1..2) {
+    $pend = @($ips | Where-Object { -not $vivos.Contains($_) })
+    for ($k = 0; $k -lt $pend.Count; $k += 64) {
+        $lote = @($pend[$k..([math]::Min($k + 63, $pend.Count - 1))])
+        $pings = @(foreach ($d in $lote) {
+            New-Object System.Net.NetworkInformation.Ping
+        })
+        try {
+            $tareas = @(for ($j = 0; $j -lt $lote.Count; $j++) {
+                $pings[$j].SendPingAsync($lote[$j], 700)
+            })
+            try {
+                [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
+            } catch { }
+            for ($j = 0; $j -lt $lote.Count; $j++) {
+                $t = $tareas[$j]
+                if ($t.Status -eq 'RanToCompletion' -and
+                    $t.Result.Status -eq 'Success') {
+                    [void]$vivos.Add($lote[$j])
+                }
+            }
+        } finally {
+            foreach ($p in $pings) { $p.Dispose() }
         }
     }
 }
-# 5. Vecinos resueltos por ARP (incluye los que ignoran el ping)
+# 4. Vecinos ARP de la misma subred y MAC del propio equipo
 Start-Sleep -Milliseconds 500
+$enSubred = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($d in $ips) { [void]$enSubred.Add($d) }
 $vecinos = @(Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
-    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' })
-$macs = @{}
-foreach ($v in $vecinos) { $macs[$v.IPAddress] = $v.LinkLayerAddress }
-# 6. Resultado: unión de ambas fuentes
-$todas = @($vivos) + @($macs.Keys) | Sort-Object { [version]$_ } -Unique
+    Where-Object {
+        $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' -and
+        $enSubred.Contains($_.IPAddress)
+    })
+$macs = @{}; $estados = @{}
+foreach ($v in $vecinos) {
+    $macs[$v.IPAddress] = $v.LinkLayerAddress
+    $estados[$v.IPAddress] = $v.State.ToString()
+}
+$macs[$dir.IPAddress] = $cfg.NetAdapter.MacAddress
+$estados[$dir.IPAddress] = 'Local'
+# 5. Resultado: unión ordenada con estado ARP
+$todas = @(@($vivos) + @($macs.Keys) | Sort-Object { [version]$_ } -Unique)
 $todas | ForEach-Object {
     [pscustomobject]@{
         IP = $_
         MAC = $macs[$_]
-        RespondePing = $vivos -contains $_
+        EstadoARP = $estados[$_]
+        RespondePing = $vivos.Contains($_)
     }
 } | Format-Table -AutoSize
 "$($todas.Count) direcciones activas en $($cfg.InterfaceAlias)"
 \end{lstlisting}
 	
-	Cómo interpretar el resultado: los equipos con \val{RespondePing} en \val{True} contestaron al eco ICMP; los que tienen \val{False} pero muestran MAC son los silenciosos, detectados por ARP. Su propio equipo aparece sin MAC, porque no está en su propia caché de vecinos. Si un dispositivo que sabe que está encendido no aparece, puede estar en otra subred (red de invitados), en una red con aislamiento de clientes o, si es un teléfono, en reposo profundo con el Wi-Fi suspendido; repita el barrido tras activarlo.
+	Cómo interpretar el resultado: los equipos con \val{RespondePing} en \val{True} contestaron al eco ICMP; los que tienen \val{False} pero muestran MAC son los silenciosos, detectados por ARP. La columna \val{EstadoARP} distingue los vecinos confirmados en este momento (\val{Reachable}) de los que solo permanecían en la caché previa (\val{Stale}, que podrían haberse desconectado) y de su propio equipo (\val{Local}), cuya MAC se obtiene del adaptador. Si un dispositivo que sabe que está encendido no aparece, puede estar en otra subred (red de invitados), en una red con aislamiento de clientes o, si es un teléfono, en reposo profundo con el Wi-Fi suspendido; repita el barrido tras activarlo.
 	
 	\begin{consejo}[Ajustar la espera]
-		El \texttt{1000} de \texttt{SendPingAsync(\$d, 1000)} es el tiempo máximo de espera de cada ping, en milisegundos. En redes Wi-Fi con mucha latencia o con dispositivos que tardan en despertar, súbalo a \val{2000}; en una red cableada puede bajarlo a \val{500}. El tiempo total del barrido es aproximadamente esa espera por cada lote de 256 direcciones.
+		El \texttt{700} de \texttt{SendPingAsync(\$lote[\$j], 700)} es el tiempo máximo de espera de cada ping, en milisegundos. En redes Wi-Fi con mucha latencia o con dispositivos que tardan en despertar, súbalo a \val{1500}; en una red cableada puede bajarlo a \val{400}. El barrido hace dos pasadas en lotes de 64 direcciones (la segunda solo repite las que no contestaron en la primera).
 	\end{consejo}
 	
 	\necesitaespacio{14\baselineskip}
@@ -1140,7 +1174,7 @@ Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
     Export-Csv -Path $base -NoTypeInformation -Encoding UTF8
 \end{lstlisting}
 
-	\opt{-NoTypeInformation} evita que \ps{} 5.1 escriba una primera línea \texttt{\#TYPE} en el archivo. En PowerShell 7 ese es ya el comportamiento predeterminado, y PowerShell 7.7 muestra un aviso de que el parámetro está obsoleto; el archivo se crea igual. Lo mismo ocurre con el inventario de la sección~\ref{sec:inventario}.
+	\opt{-NoTypeInformation} evita que \ps{} 5.1 escriba una primera línea \texttt{\#TYPE} en el archivo. En PowerShell 7 ese es ya el comportamiento predeterminado, y PowerShell 7.7 muestra un aviso de que el parámetro está obsoleto; el archivo se crea igual. Lo mismo ocurre con el inventario del apéndice~\ref{sec:inventario}.
 	
 	\requiere{\usuario}{Paso 2 (más tarde): comparar con la situación actual}
 	\begin{lstlisting}
@@ -1159,7 +1193,7 @@ Compare-Object @cmp -Property LinkLayerAddress -PassThru |
 	\section{Identificación de equipos}\label{sec:identificacion}
 	% =====================================================================
 	
-	Una lista de direcciones IP dice poco. Para saber \emph{qué} es cada equipo se combinan cuatro pistas: su \textbf{nombre} (si lo anuncia), su \textbf{dirección MAC}, el \textbf{fabricante} que revela el prefijo de esa MAC y los \textbf{servicios} que ofrece. Ninguna es concluyente por sí sola, pero juntas suelen bastar: un equipo llamado \val{DESKTOP-4K2J8},  con MAC de Intel y el puerto 445 abierto es, casi con seguridad, un PC con Windows.
+	Una lista de direcciones IP dice poco. Para saber \emph{qué} es cada equipo se combinan cuatro pistas: su \textbf{nombre} (si lo anuncia), su \textbf{dirección MAC}, el \textbf{fabricante} que revela el prefijo de esa MAC y los \textbf{servicios} que ofrece. Ninguna es concluyente por sí sola, pero juntas suelen bastar: un equipo llamado \val{DESKTOP-4K2J8}, con MAC de Intel y el puerto 445 abierto es, casi con seguridad, un PC con Windows.
 	
 	\necesitaespacio{14\baselineskip}
 	\subsection{Nombre de host: resolución inversa}\label{sec:nombres}
@@ -1181,21 +1215,33 @@ try { [System.Net.Dns]::GetHostEntry($equipo).HostName } catch { 'Sin nombre' }
 nbtstat -A $equipo # tabla de nombres NetBIOS (equipos Windows y Samba)
 \end{lstlisting}
 	
-	\cmd{Resolve-DnsName} consulta solo el DNS; \texttt{GetHostEntry} usa el resolvedor completo de Windows, que puede recurrir a otros mecanismos, y lanza una excepción («Host desconocido») si ninguno da respuesta; por eso va dentro de \texttt{try}. La función siguiente combina ambos y devuelve \val{\$null} en lugar de un error, lo que permite aplicarla a listas:
+	\cmd{Resolve-DnsName} consulta solo el DNS; si su PC usa un servidor externo (como \val{1.1.1.1}, \val{8.8.8.8} o DoH), conviene pasarle \opt{-Server} con la IP del router para preguntar al DNS local de la red. Como respaldo, \texttt{GetHostEntry} usa el resolvedor completo de Windows (y lanza «Host desconocido» si falla; por eso va dentro de \texttt{try}) y \cmd{nbtstat -A} busca el nombre NetBIOS en equipos Windows y Samba. La función siguiente combina los tres y filtra la caché por la interfaz principal para evitar el ruido de adaptadores virtuales:
 	
 	\requiere{\usuario}{Función Get-NombreEquipo y su aplicación a todos los vecinos}
 	\begin{lstlisting}
-function Get-NombreEquipo ([string]$Ip) {
-    $r = Resolve-DnsName -Name $Ip -Type PTR -QuickTimeout -ErrorAction Ignore |
+$cfg = Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1
+$gw = ($cfg.IPv4DefaultGateway | Select-Object -First 1).NextHop
+function Get-NombreEquipo ([string]$Ip, [string]$Servidor = $gw) {
+    $opc = @{
+        Name = $Ip; Type = 'PTR'; QuickTimeout = $true; ErrorAction = 'Ignore'
+    }
+    if ($Servidor) { $opc['Server'] = $Servidor }
+    $r = Resolve-DnsName @opc |
         Where-Object Type -eq 'PTR' | Select-Object -First 1
     if ($r) { return $r.NameHost }
     try {
         $h = [System.Net.Dns]::GetHostEntry($Ip).HostName
         if ($h -ne $Ip) { return $h }
     } catch { }
+    $nb = nbtstat -A $Ip 2>$null | Select-String '<00>\s+(UNIQUE|.?nico)' |
+        Select-Object -First 1
+    if ($nb -and $nb.Line -match '^\s*(\S+)\s+<00>') { return $Matches[1] }
     return $null
 }
-Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $cfg.InterfaceIndex |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' } |
     Select-Object IPAddress, LinkLayerAddress,
         @{ n = 'Nombre'; e = { Get-NombreEquipo $_.IPAddress } } |
     Format-Table -AutoSize
@@ -1231,16 +1277,37 @@ Get-NetNeighbor -IPAddress $equipo -ErrorAction Ignore |
 	
 	El IEEE asigna a cada fabricante bloques de direcciones MAC. El bloque grande (MA-L, tradicionalmente llamado OUI) fija los primeros 24 bits, es decir, los tres primeros pares, y el IEEE publica la lista completa de asignaciones. Consultar esa lista con el prefijo de una MAC revela quién fabricó la tarjeta de red (que no siempre coincide con la marca del dispositivo: un televisor puede llevar un chip Wi-Fi de otra empresa).
 	
-	\paragraph{Consulta en línea} El servicio \url{https://macvendors.com} devuelve el fabricante como texto. Sin clave admite una consulta por segundo y 1000 al día por dirección IP; si se superan, responde con el error 429. Una MAC sin coincidencia produce un error 404, que el bloque convierte en un mensaje.
+	\paragraph{Consulta en línea} El servicio \url{https://macvendors.com} devuelve el fabricante como texto. Sin clave admite una consulta por segundo y 1000 al día por dirección IP; si se superan, responde con el error 429, y una MAC sin coincidencia devuelve 404. Antes de llamar a la API, el bloque comprueba si la MAC es aleatoria o de multidifusión (en esos casos nunca habrá fabricante) y distingue en la respuesta el error 404, el límite 429 y los fallos de red. Al ejecutarlo como script, admite la MAC como argumento.
 	
 	\requiere{\usuario}{Fabricante de una MAC mediante la API de macvendors}
 	\begin{lstlisting}
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$mac = 'FC-FB-FB-01-FA-21' # <- cambie este valor
-try {
-    Invoke-RestMethod -Uri "https://api.macvendors.com/$mac"
-} catch {
-    'Sin coincidencia: prefijo no registrado, MAC aleatoria o limite de consultas'
+$mac = if ($args[0]) { $args[0] } else { 'FC-FB-FB-01-FA-21' } # <- MAC o arg.
+$hex = $mac -replace '[^0-9A-Fa-f]', ''
+$o = -1
+if ($hex.Length -ge 6) { $o = [Convert]::ToInt32($hex.Substring(0, 2), 16) }
+if ($o -lt 0) {
+    'MAC no valida'
+} elseif ($o -band 1) {
+    'MAC de multidifusion (sin fabricante)'
+} elseif ($o -band 2) {
+    'MAC aleatoria o local (sin fabricante)'
+} else {
+    try {
+        Invoke-RestMethod -Uri "https://api.macvendors.com/$mac"
+    } catch {
+        $cod = 0
+        if ($_.Exception.Response) {
+            $cod = [int]$_.Exception.Response.StatusCode
+        }
+        if ($cod -eq 404) {
+            'Prefijo no registrado en macvendors'
+        } elseif ($cod -eq 429) {
+            'Limite de consultas (HTTP 429); espere 1 s'
+        } else {
+            "Error de red o del servicio (HTTP $cod)"
+        }
+    }
 }
 \end{lstlisting}
 	
@@ -1269,7 +1336,11 @@ function Get-Fabricante ([string]$Mac) {
     $tabla[$hex.Substring(0, 6)]
 }
 Get-Fabricante 'FC-FB-FB-01-FA-21'
-Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
+$indice = (Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1).InterfaceIndex
+Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' } |
     Select-Object IPAddress, LinkLayerAddress,
         @{ n = 'Fabricante'; e = { Get-Fabricante $_.LinkLayerAddress } } |
     Format-Table -AutoSize
@@ -1304,14 +1375,19 @@ Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
 	\requiere{\usuario}{Función Get-TipoMac y clasificación de los vecinos}
 	\begin{lstlisting}
 function Get-TipoMac ([string]$Mac) {
-    if (-not $Mac -or $Mac -eq '00-00-00-00-00-00') { return 'Desconocida' }
-    $o = [Convert]::ToInt32($Mac.Substring(0, 2), 16)
+    $hex = $Mac -replace '[^0-9A-Fa-f]', ''
+    if ($hex.Length -lt 2 -or $hex -match '^0+$') { return 'Desconocida' }
+    $o = [Convert]::ToInt32($hex.Substring(0, 2), 16)
     if ($o -band 1) { return 'Multidifusion' }
     if ($o -band 2) { return 'Aleatoria o local' }
     return 'Global (de fabrica)'
 }
-Get-NetNeighbor -AddressFamily IPv4 -State Reachable, Stale |
-    Select-Object IPAddress, LinkLayerAddress,
+$indice = (Get-NetIPConfiguration |
+    Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } |
+    Select-Object -First 1).InterfaceIndex
+Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' } |
+    Select-Object IPAddress, LinkLayerAddress, State,
         @{ n = 'TipoMAC'; e = { Get-TipoMac $_.LinkLayerAddress } } |
     Format-Table -AutoSize
 \end{lstlisting}
@@ -1333,11 +1409,11 @@ Get-NetAdapter -Physical |
 	\necesitaespacio{16\baselineskip}
 	\subsection{Pistas por servicios abiertos}\label{sec:huella}
 	
-	Cada tipo de dispositivo escucha en puertos característicos: una impresora en el 9100 o el 631, una cámara IP en el 554, un equipo Windows en el 445, un Chromecast en el 8008 y el 8009. Comprobar qué puertos TCP acepta conexiones ayuda a reconocer lo que la MAC y el nombre no aclaran. El bloque intenta una conexión TCP a cada puerto con una espera breve; una conexión aceptada significa que hay un servicio escuchando.
+	Cada tipo de dispositivo escucha en puertos característicos: una impresora en el 9100 o el 631, una cámara IP en el 554, un equipo Windows en el 445, un Chromecast en el 8008 y el 8009. Comprobar qué puertos TCP aceptan conexiones ayuda a reconocer lo que la MAC y el nombre no aclaran. El bloque lanza las conexiones en paralelo con un límite de un segundo, comprueba que cada socket haya quedado realmente conectado (\texttt{Connected}) y, si lo ejecuta como script, acepta la IP como argumento.
 	
 	\requiere{\usuario}{Comprobación rápida de puertos característicos de un equipo}
 	\begin{lstlisting}
-$equipo = '192.168.1.20' # <- cambie este valor
+$equipo = if ($args[0]) { $args[0] } else { '192.168.1.20' } # <- IP o argumento
 $puertos = [ordered]@{
     22 = 'SSH'; 23 = 'Telnet'; 53 = 'DNS'; 80 = 'HTTP'; 443 = 'HTTPS'
     139 = 'NetBIOS'; 445 = 'SMB (Windows o NAS)'; 548 = 'AFP (Apple)'
@@ -1345,13 +1421,25 @@ $puertos = [ordered]@{
     5000 = 'UPnP o NAS'; 8008 = 'Chromecast o TV'; 8009 = 'Chromecast'
     8080 = 'HTTP alternativo'; 9100 = 'Impresion directa'; 62078 = 'iPhone o iPad'
 }
-foreach ($p in $puertos.GetEnumerator()) {
+$ensayos = @(foreach ($p in $puertos.GetEnumerator()) {
     $c = New-Object System.Net.Sockets.TcpClient
+    [pscustomobject]@{
+        Puerto = $p.Key; Desc = $p.Value; Cli = $c
+        Tarea = $c.ConnectAsync($equipo, $p.Key)
+    }
+})
+try {
     try {
-        if ($c.ConnectAsync($equipo, $p.Key).Wait(400)) {
-            '{0,-6} abierto {1}' -f $p.Key, $p.Value
+        [void][Threading.Tasks.Task]::WaitAll(
+            [Threading.Tasks.Task[]]@($ensayos.Tarea), 1000)
+    } catch { }
+    foreach ($e in $ensayos) {
+        if ($e.Tarea.Status -eq 'RanToCompletion' -and $e.Cli.Connected) {
+            '{0,-6} abierto {1}' -f $e.Puerto, $e.Desc
         }
-    } catch { } finally { $c.Close() }
+    }
+} finally {
+    foreach ($e in $ensayos) { $e.Cli.Close() }
 }
 \end{lstlisting}
 	
@@ -1404,7 +1492,7 @@ try {
 	\endgroup
 	
 	\begin{importante}[Lo que esta guía no hace]
-		Existen técnicas para cortar la conexión de otros equipos sin acceso al router (suplantación ARP, tramas de desautenticación Wi-Fi). Son ataques: interrumpen la red, pueden ser delito si la red no es suya y no se tratan aquí. Si necesita sacar a alguien de su red, cambie la contraseña Wi-Fi o use las funciones del router.
+		Existen técnicas para cortar la conexión de otros equipos sin acceso al router (suplantación ARP, tramas de desautenticación Wi-Fi). Son ataques: interrumpen la red, pueden ser delito si la red no es suya y esta guía no incluye órdenes ni herramientas para lanzarlos. Si necesita sacar a alguien de su red, cambie la contraseña Wi-Fi o use las funciones del router. La sección~\ref{sec:ataques} explica cómo funcionan a nivel de protocolo y cómo comprobar si ocurren en su red.
 	\end{importante}
 	
 	\necesitaespacio{16\baselineskip}
@@ -1415,12 +1503,15 @@ try {
 	\requiere{\usuario}{Detectar el panel del router y abrirlo en el navegador}
 	\begin{lstlisting}
 $gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
-    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+    Sort-Object { $_.RouteMetric + $_.InterfaceMetric } |
+    Select-Object -First 1).NextHop
 "Puerta de enlace: $gw"
 foreach ($p in 80, 443, 8080, 8443) {
     $c = New-Object System.Net.Sockets.TcpClient
     try {
-        if ($c.ConnectAsync($gw, $p).Wait(800)) { "Puerto $p abierto" }
+        if ($c.ConnectAsync($gw, $p).Wait(800) -and $c.Connected) {
+            "Puerto $p abierto"
+        }
     } catch { } finally { $c.Close() }
 }
 Start-Process "http://$gw"
@@ -1437,7 +1528,8 @@ Start-Process "http://$gw"
 	\begin{lstlisting}
 Get-Command ssh -ErrorAction Ignore
 $gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
-    Sort-Object RouteMetric | Select-Object -First 1).NextHop
+    Sort-Object { $_.RouteMetric + $_.InterfaceMetric } |
+    Select-Object -First 1).NextHop
 Test-NetConnection -ComputerName $gw -Port 22 -InformationLevel Quiet
 \end{lstlisting}
 	
@@ -1560,7 +1652,7 @@ Get-NetFirewallRule -Group 'Bloqueos LAN' | ForEach-Object {
 	\begin{lstlisting}
 Disable-NetFirewallRule -Group 'Bloqueos LAN' # suspender sin borrar
 Enable-NetFirewallRule -Group 'Bloqueos LAN' # reactivar
-Remove-NetFirewallRule -DisplayName 'Bloqueo LAN 192.168.1.50' # una regla
+Remove-NetFirewallRule -DisplayName 'Bloqueo LAN 192.168.1.50' # un equipo
 Remove-NetFirewallRule -Group 'Bloqueos LAN' # todas las del grupo
 \end{lstlisting}
 	
@@ -1573,13 +1665,76 @@ Remove-NetFirewallRule -Group 'Bloqueos LAN' # todas las del grupo
 	\begin{limitacion}[Reglas por IP]
 		El Firewall de Windows filtra por IP, no por MAC. Si el router asigna otra dirección al equipo bloqueado, la regla deja de aplicarse. Para que el bloqueo sea estable, cree en el router una reserva de DHCP que fije la IP de ese dispositivo (sección~\ref{sec:alcance}).
 	\end{limitacion}
-	
+
+	\necesitaespacio{16\baselineskip}
+	\subsection{Ataques en la red local: cómo funcionan y cómo detectarlos}\label{sec:ataques}
+
+	Esta sección no enseña a atacar una red, sino a entender qué aprovechan las técnicas mencionadas en la sección~\ref{sec:alcance}, qué señales dejan en Windows y cómo cerrar la puerta desde el router o el propio PC.
+
+	\paragraph{Suplantación ARP (\emph{ARP spoofing})} El protocolo ARP asocia direcciones IP con direcciones MAC en la red local, pero se diseñó sin autenticación: cualquier equipo puede enviar respuestas ARP sin que nadie se las haya pedido (\emph{ARP gratuito}) y los demás actualizan su caché de vecinos con ese dato. Un equipo malicioso en la misma red puede anunciar la IP del router con su propia MAC; los demás dispositivos le envían entonces su tráfico creyendo que es la puerta de enlace, lo que permite cortar su salida a Internet o interceptar el tráfico (\emph{intermediario} o \emph{Man-in-the-Middle}).
+
+	Desde PowerShell puede comprobar dos indicios básicos: que la MAC de la puerta de enlace coincide con la real de su router (etiqueta o panel web) y que no hay dos direcciones IP compartiendo la misma MAC en la caché de vecinos:
+
+	\requiere{\usuario}{Comprobar la MAC de la puerta de enlace y buscar MAC duplicadas}
+	\begin{lstlisting}
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+    Sort-Object { $_.RouteMetric + $_.InterfaceMetric } |
+    Select-Object -First 1).NextHop
+$vecinos = @(Get-NetNeighbor -AddressFamily IPv4 |
+    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' })
+$vecinos | Where-Object IPAddress -eq $gw |
+    Select-Object IPAddress, LinkLayerAddress, State | Format-Table -AutoSize
+$vecinos | Group-Object LinkLayerAddress | Where-Object Count -gt 1 |
+    ForEach-Object {
+        [pscustomobject]@{
+            MAC = $_.Name
+            IPs = ($_.Group.IPAddress -join ', ')
+        }
+    } | Format-Table -AutoSize
+\end{lstlisting}
+
+	Si la segunda tabla sale vacía, no hay MAC duplicadas en este momento. Dos IP con la misma MAC no prueban por sí solas un ataque (ocurre, por ejemplo, en un equipo con varias IP o un router con varias interfaces), pero si coinciden la puerta de enlace y otro equipo de la red, conviene revisarlo de inmediato. En redes con conmutadores gestionados, este vector se frena con \emph{Dynamic ARP Inspection} (DAI).
+
+	\paragraph{Tramas de desautenticación Wi-Fi (\emph{deauth})} En una red Wi-Fi cifrada con WPA2, los datos viajan cifrados con la clave, pero las \textbf{tramas de gestión} (las que coordinan la asociación y la desconexión) iban históricamente sin cifrar ni autenticar. Cualquiera al alcance de la señal podía falsificar una trama de desautenticación con la MAC del router y expulsar a un cliente sin conocer la contraseña. La defensa real está en el router: \textbf{WPA3} exige tramas de gestión protegidas (\emph{PMF} o \emph{802.11w}), y muchos routers permiten activar PMF también en WPA2 (sección~\ref{sec:wifirouter}).
+
+	\paragraph{Servidor DHCP fraudulento (\emph{rogue DHCP})} Cuando un equipo pide configuración por DHCP, envía una petición por difusión y suele aceptar la primera oferta que responde. Un segundo servidor DHCP en la misma red (conectado por error, como un router doméstico mal enchufado, o con mala intención) puede entregar una puerta de enlace o unos servidores DNS falsos para desviar el tráfico. El bloque siguiente muestra qué servidor DHCP entregó la configuración activa junto con la puerta de enlace y los DNS:
+
+	\requiere{\usuario}{Comprobar el servidor DHCP, la puerta de enlace y los DNS recibidos}
+	\begin{lstlisting}
+$filtro = 'IPEnabled = True'
+Get-CimInstance -ClassName Win32_NetworkAdapterConfiguration -Filter $filtro |
+    Select-Object Description, DHCPEnabled, DHCPServer,
+        @{ n = 'Puerta'; e = { $_.DefaultIPGateway -join ', ' } },
+        @{ n = 'DNS'; e = { $_.DNSServerSearchOrder -join ', ' } } |
+    Format-List
+\end{lstlisting}
+
+	En una red doméstica, \val{DHCPServer} y \val{Puerta} suelen ser la misma IP: la de su router. Si aparece otro servidor DHCP o un DNS que usted no ha configurado, revise qué equipos hay conectados en la red. En conmutadores gestionados se bloquea con \emph{DHCP Snooping}.
+
+	\paragraph{Punto de acceso gemelo (\emph{Evil Twin})} Consiste en crear una red Wi-Fi con el mismo nombre (SSID) que una conocida (sobre todo redes abiertas de cafeterías, hoteles o aeropuertos) para que los equipos que la tienen guardada con conexión automática se conecten solos. La defensa práctica en Windows está en la sección~\ref{sec:wifiperfiles}: auditar los perfiles guardados, borrar las redes abiertas que ya no usa o pasarlas a conexión manual.
+
+	\begingroup\small
+	\necesitaespacio{10\baselineskip}
+	\begin{longtable}{L{3.0cm}L{3.7cm}L{4.0cm}L{3.9cm}}
+		\toprule\rowcolor{tablacab}\cab{Técnica} & \cab{Qué aprovecha} & \cab{Cómo comprobarlo} & \cab{Defensa principal}\\\midrule
+		\endfirsthead
+		\toprule\rowcolor{tablacab}\cab{Técnica} & \cab{Qué aprovecha} & \cab{Cómo comprobarlo} & \cab{Defensa principal}\\\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Suplantación ARP & ARP sin autenticación & MAC del router cambiada o duplicada en \cmd{Get-NetNeighbor} & Verificar la MAC del router; DAI en conmutador\\*
+		Desautenticación Wi-Fi & Tramas de gestión sin autenticar (WPA2) & Desconexiones repetidas sin pérdida de señal & WPA3 o PMF (802.11w) en el router (sección~\ref{sec:wifirouter})\\
+		DHCP fraudulento & Aceptar la primera oferta DHCP & \val{DHCPServer} o DNS inesperados en el adaptador & Revisar equipos en red; \emph{DHCP Snooping}\\*
+		Punto de acceso gemelo & Autoconexión a redes guardadas & Perfiles abiertos con conexión automática & Conexión manual o borrar perfiles abiertos (sección~\ref{sec:wifiperfiles})\\
+	\end{longtable}
+	\endgroup
+
 	% =====================================================================
 	\clearpage
 	\section{Comandos avanzados y poco conocidos}\label{sec:avanzados}
 	% =====================================================================
-	
-	Esta sección reúne órdenes de alto valor práctico que la mayoría de usuarios no conoce: averiguar qué proceso ocupa un puerto, probar puertos TCP remotos con precisión, comparar servidores DNS, recuperar claves Wi-Fi, medir el tráfico real, encontrar el MTU de la conexión, capturar paquetes sin instalar nada o encender un equipo por la red.
+
+	Esta sección reúne órdenes muy útiles que la mayoría de usuarios no conoce: averiguar qué proceso ocupa un puerto, probar puertos TCP remotos con precisión, comparar servidores DNS, recuperar claves Wi-Fi, medir el tráfico real, encontrar el MTU de la conexión, capturar paquetes sin instalar nada o encender un equipo por la red.
 	
 	\necesitaespacio{16\baselineskip}
 	\subsection{Puertos abiertos y procesos asociados}\label{sec:puertos}
@@ -1603,7 +1758,7 @@ Get-NetTCPConnection -State Listen |
 $puerto = 8080 # <- cambie este valor
 Get-NetTCPConnection -LocalPort $puerto -ErrorAction Ignore |
     Select-Object -ExpandProperty OwningProcess -Unique |
-    ForEach-Object { Get-Process -Id $_ } |
+    ForEach-Object { Get-Process -Id $_ -ErrorAction Ignore } |
     Select-Object Id, ProcessName, Path
 \end{lstlisting}
 	
@@ -1672,7 +1827,7 @@ Test-NetConnection -ComputerName '192.168.1.20' -Port 445 -InformationLevel Quie
 function Test-PuertoTcp ([string]$Equipo, [int]$Puerto, [int]$Ms = 1000) {
     $c = New-Object System.Net.Sockets.TcpClient
     try {
-        return $c.ConnectAsync($Equipo, $Puerto).Wait($Ms)
+        return ($c.ConnectAsync($Equipo, $Puerto).Wait($Ms) -and $c.Connected)
     } catch { return $false } finally { $c.Close() }
 }
 Test-PuertoTcp 'www.microsoft.com' 443
@@ -1831,19 +1986,24 @@ netsh wlan show networks mode=bssid # canal, señal y seguridad de cada red
 	\begin{lstlisting}
 $carpeta = Join-Path $env:TEMP ('wifi-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $carpeta | Out-Null
-Push-Location -Path $carpeta
-netsh wlan export profile key=clear | Out-Null
-Pop-Location
-Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
-    $x = New-Object System.Xml.XmlDocument
-    $x.Load($_.FullName)
-    [pscustomobject]@{
-        Red = $x.WLANProfile.SSIDConfig.SSID.name
-        Autenticacion = $x.WLANProfile.MSM.security.authEncryption.authentication
-        Clave = $x.WLANProfile.MSM.security.sharedKey.keyMaterial
-    }
-} | Format-Table -AutoSize
-Remove-Item -Path $carpeta -Recurse -Force
+try {
+    Push-Location -Path $carpeta
+    try {
+        netsh wlan export profile key=clear | Out-Null
+    } finally { Pop-Location }
+    Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
+        $x = New-Object System.Xml.XmlDocument
+        $x.Load($_.FullName)
+        $s = $x.WLANProfile.MSM.security
+        [pscustomobject]@{
+            Red = $x.WLANProfile.SSIDConfig.SSID.name
+            Autenticacion = $s.authEncryption.authentication
+            Clave = $s.sharedKey.keyMaterial
+        }
+    } | Format-Table -AutoSize
+} finally {
+    Remove-Item -Path $carpeta -Recurse -Force -ErrorAction Ignore
+}
 \end{lstlisting}
 	
 	\cmd{netsh} escribe los archivos en su carpeta de trabajo, que PowerShell fija en la ubicación actual; por eso el bloque entra en la carpeta temporal con \cmd{Push-Location} en lugar de pasar la ruta como argumento, lo que evita problemas con nombres de usuario que contienen espacios.
@@ -1927,7 +2087,7 @@ pktmon filter remove
 	Para ver los paquetes en directo en la consola, sin archivo, use \cmd{pktmon start -{}-capture -{}-log-mode real-time} y deténgalo con \tecla{Ctrl}+\tecla{C}.
 	
 	\necesitaespacio{16\baselineskip}
-	\subsection{Otras órdenes de alto valor}\label{sec:joyas}
+	\subsection{Otras órdenes útiles}\label{sec:joyas}
 	
 	\paragraph{Encender un equipo por la red (Wake-on-LAN)} Un equipo apagado con Wake-on-LAN activado en la BIOS y en el adaptador se enciende al recibir un «paquete mágico»: seis bytes \val{FF} seguidos de su MAC repetida dieciséis veces, enviado por difusión. PowerShell puede construirlo y enviarlo con la clase \texttt{UdpClient}:
 	
@@ -2072,7 +2232,7 @@ $redes | Where-Object { $_.Canal } |
     Format-Table -AutoSize
 \end{lstlisting}
 
-	Cómo usar el resultado: en 2,4~GHz, el router debe estar en el canal 1, 6 u 11 que tenga menos redes fuertes cerca. Un canal intermedio (3, 8\ldots) se solapa con dos de ellos y recibe interferencias de ambos. En 5~GHz, elija un canal con pocas redes fuertes; los canales con radar (sección~\ref{sec:wifirouter}) suelen estar libres.
+	Cómo usar el resultado: en 2,4~GHz, el router debe estar en el canal 1, 6 u 11 que tenga menos redes fuertes cerca. Un canal intermedio (3, 8\ldots) se solapa con dos de ellos y recibe interferencias de ambos. En 5~GHz, elija un canal con pocas redes fuertes; los canales con radar (sección~\ref{sec:wifirouterv}) suelen estar libres.
 
 	\necesitaespacio{16\baselineskip}
 	\subsection{Medir la velocidad real}\label{sec:wifimedir}
@@ -2127,7 +2287,7 @@ $carga | Stop-Process -ErrorAction Ignore
     ($bajo - $reposo)
 \end{lstlisting}
 
-	Cómo se interpreta: un aumento de pocos milisegundos es lo ideal; decenas indican una cola algo grande, y cientos, un bufferbloat claro. Si el aumento aparece también con la IP del router como destino, la cola está en el Wi-Fi o en el router; si solo aparece hacia Internet, está en el enlace del proveedor. La solución está en el router: la función llamada \emph{SQM}, \emph{Smart Queue Management}, \emph{QoS adaptativa} o similar, que limita la velocidad ligeramente por debajo del máximo de la línea para que la cola nunca se llene (sección~\ref{sec:wifirouter}). La prueba descarga hasta unos 400~MB; téngalo en cuenta en conexiones con límite de datos. No aumente \val{bytes=}: el servidor rechaza con un error 403 las peticiones de 100~MB o más, y entonces la prueba mide la latencia sin carga y el aumento sale engañosamente cerca de cero.
+	Cómo se interpreta: un aumento de pocos milisegundos es lo ideal; decenas indican una cola algo grande, y cientos, un bufferbloat claro. Si el aumento aparece también con la IP del router como destino, la cola está en el Wi-Fi o en el router; si solo aparece hacia Internet, está en el enlace del proveedor. La solución está en el router: la función llamada \emph{SQM}, \emph{Smart Queue Management}, \emph{QoS adaptativa} o similar, que limita la velocidad ligeramente por debajo del máximo de la línea para que la cola nunca se llene (sección~\ref{sec:wifirouterv}). La prueba descarga hasta unos 400~MB; téngalo en cuenta en conexiones con límite de datos. No aumente \val{bytes=}: el servidor rechaza con un error 403 las peticiones de 100~MB o más, y entonces la prueba mide la latencia sin carga y el aumento sale engañosamente cerca de cero.
 
 	\necesitaespacio{16\baselineskip}
 	\subsection{Ajustes de Windows que afectan a la velocidad}\label{sec:wifiwindows}
@@ -2210,37 +2370,41 @@ Set-NetAdapterAdvancedProperty -Name <adaptador> -DisplayName <propiedad>
 	\begin{lstlisting}
 $carpeta = Join-Path $env:TEMP ('perfiles-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $carpeta | Out-Null
-Push-Location -Path $carpeta
-netsh wlan export profile | Out-Null
-Pop-Location
-Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
-    $x = New-Object System.Xml.XmlDocument
-    $x.Load($_.FullName)
-    $p = $x.WLANProfile
-    $aut = $p.MSM.security.authEncryption.authentication
-    $cif = $p.MSM.security.authEncryption.encryption
-    $nivel = 3
-    $riesgo = 'Correcta'
-    if ($aut -match '^(shared|WPA|WPAPSK)$' -or $cif -eq 'WEP') {
-        $nivel = 0; $riesgo = 'ALTO: seguridad obsoleta'
-    } elseif ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
-        $nivel = 0; $riesgo = 'ALTO: abierta y automatica'
-    } elseif ($aut -eq 'open') {
-        $nivel = 1; $riesgo = 'Medio: abierta'
-    } elseif ($aut -eq 'WPA2PSK') {
-        $nivel = 2; $riesgo = 'Bajo: pase a WPA3 si el router lo admite'
-    }
-    [pscustomobject]@{
-        Nivel = $nivel
-        Perfil = $p.name
-        Seguridad = $aut
-        Cifrado = $cif
-        Conexion = $p.connectionMode
-        Riesgo = $riesgo
-    }
-} | Sort-Object Nivel, Perfil |
-    Format-Table Perfil, Seguridad, Cifrado, Conexion, Riesgo -AutoSize
-Remove-Item -Path $carpeta -Recurse -Force
+try {
+    Push-Location -Path $carpeta
+    try {
+        netsh wlan export profile | Out-Null
+    } finally { Pop-Location }
+    Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
+        $x = New-Object System.Xml.XmlDocument
+        $x.Load($_.FullName)
+        $p = $x.WLANProfile
+        $aut = $p.MSM.security.authEncryption.authentication
+        $cif = $p.MSM.security.authEncryption.encryption
+        $nivel = 3
+        $riesgo = 'Correcta'
+        if ($aut -match '^(shared|WPA|WPAPSK)$' -or $cif -in 'WEP', 'TKIP') {
+            $nivel = 0; $riesgo = 'ALTO: seguridad obsoleta'
+        } elseif ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
+            $nivel = 0; $riesgo = 'ALTO: abierta y automatica'
+        } elseif ($aut -eq 'open') {
+            $nivel = 1; $riesgo = 'Medio: abierta'
+        } elseif ($aut -eq 'WPA2PSK') {
+            $nivel = 2; $riesgo = 'Bajo: pase a WPA3 si el router lo admite'
+        }
+        [pscustomobject]@{
+            Nivel = $nivel
+            Perfil = $p.name
+            Seguridad = $aut
+            Cifrado = $cif
+            Conexion = $p.connectionMode
+            Riesgo = $riesgo
+        }
+    } | Sort-Object Nivel, Perfil |
+        Format-Table Perfil, Seguridad, Cifrado, Conexion, Riesgo -AutoSize
+} finally {
+    Remove-Item -Path $carpeta -Recurse -Force -ErrorAction Ignore
+}
 \end{lstlisting}
 
 	Los valores de \val{Seguridad} son los del esquema de perfiles de Windows: \val{WPA3SAE} (WPA3-Personal), \val{WPA2PSK} (WPA2-Personal), \val{OWE} (red abierta cifrada, \emph{Enhanced Open}), \val{open} (abierta sin cifrar) y, en redes de empresa, \val{WPA2} o \val{WPA3ENT}. Los perfiles se listan de más a menos riesgo; los WPA3, OWE y de empresa aparecen como \val{Correcta}. Para cada perfil abierto, lo prudente es borrarlo (sección~\ref{sec:wifi}) o pasarlo a conexión manual. El bloque siguiente hace lo segundo con todos los perfiles abiertos que se conectan solos:
@@ -2249,20 +2413,25 @@ Remove-Item -Path $carpeta -Recurse -Force
 	\begin{lstlisting}
 $carpeta = Join-Path $env:TEMP ('perfiles-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $carpeta | Out-Null
-Push-Location -Path $carpeta
-netsh wlan export profile | Out-Null
-Pop-Location
-Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
-    $x = New-Object System.Xml.XmlDocument
-    $x.Load($_.FullName)
-    $p = $x.WLANProfile
-    $aut = $p.MSM.security.authEncryption.authentication
-    if ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
-        "Pasando a manual: $($p.name)"
-        netsh wlan set profileparameter name="$($p.name)" connectionmode=manual
+try {
+    Push-Location -Path $carpeta
+    try {
+        netsh wlan export profile | Out-Null
+    } finally { Pop-Location }
+    Get-ChildItem -Path $carpeta -Filter '*.xml' | ForEach-Object {
+        $x = New-Object System.Xml.XmlDocument
+        $x.Load($_.FullName)
+        $p = $x.WLANProfile
+        $aut = $p.MSM.security.authEncryption.authentication
+        if ($aut -eq 'open' -and $p.connectionMode -eq 'auto') {
+            $n = $p.name
+            "Pasando a manual: $n"
+            netsh wlan set profileparameter name="$n" connectionmode=manual
+        }
     }
+} finally {
+    Remove-Item -Path $carpeta -Recurse -Force -ErrorAction Ignore
 }
-Remove-Item -Path $carpeta -Recurse -Force
 \end{lstlisting}
 
 	\paragraph{Aleatorización de la MAC por red} Además del ajuste general (sección~\ref{sec:macaleatoria}), cada perfil puede usar la MAC real, una aleatoria fija o una nueva cada día. En redes públicas conviene la diaria, que impide relacionar sus visitas; en casa, una fija (o la real, si el router reserva direcciones por MAC).
@@ -2369,14 +2538,15 @@ netsh wlan delete filter permission=block ssid="$ssid" networktype=infrastructur
 # =====================================================================
 
 # --- Configuración
-$EsperaMs = 1000 # espera por ping, en milisegundos
+$EsperaMs = 700 # espera por ping, en milisegundos
 $ArchivoOui = Join-Path $env:USERPROFILE 'oui.csv' # opcional
 $ArchivoCsv = Join-Path $env:USERPROFILE 'inventario-red.csv'
 
 # --- Función auxiliar: tipo de dirección MAC
 function Get-TipoMac ([string]$Mac) {
-    if (-not $Mac -or $Mac -eq '00-00-00-00-00-00') { return 'Desconocida' }
-    $o = [Convert]::ToInt32($Mac.Substring(0, 2), 16)
+    $hex = $Mac -replace '[^0-9A-Fa-f]', ''
+    if ($hex.Length -lt 2 -or $hex -match '^0+$') { return 'Desconocida' }
+    $o = [Convert]::ToInt32($hex.Substring(0, 2), 16)
     if ($o -band 1) { return 'Multidifusion' }
     if ($o -band 2) { return 'Aleatoria o local' }
     return 'Global (de fabrica)'
@@ -2396,42 +2566,67 @@ $b = ([IPAddress]$dir.IPAddress).GetAddressBytes()
 $num = [int64][BitConverter]::ToUInt32($b, 0)
 $mascara = [int64]([math]::Pow(2, 32) - [math]::Pow(2, 32 - $prefijo))
 $red = $num -band $mascara
-$hosts = [math]::Min([int]([math]::Pow(2, 32 - $prefijo) - 2), 1022)
+$total = [int64][math]::Pow(2, 32 - $prefijo) - 2
+$inicio = $red + 1
+if ($total -gt 1022) {
+    $fin = $red + $total - 1021
+    $inicio = [math]::Max($red + 1, [math]::Min($num - 511, $fin))
+}
+$hosts = [int][math]::Min($total, 1022)
 Write-Host "Explorando $hosts direcciones en $($cfg.InterfaceAlias)..."
 
-# --- 2. Barrido asíncrono por lotes de 256
-$ips = @(foreach ($i in 1..$hosts) {
-    $x = [BitConverter]::GetBytes([uint32]($red + $i))
+# --- 2. Dos pasadas de barrido asíncrono en lotes de 64
+$ips = @(foreach ($i in 0..($hosts - 1)) {
+    $x = [BitConverter]::GetBytes([uint32]($inicio + $i))
     [Array]::Reverse($x)
     [IPAddress]::new($x).IPAddressToString
 })
-$vivos = @()
-for ($k = 0; $k -lt $ips.Count; $k += 256) {
-    $lote = @($ips[$k..([math]::Min($k + 255, $ips.Count - 1))])
-    $tareas = @(foreach ($d in $lote) {
-        (New-Object System.Net.NetworkInformation.Ping).SendPingAsync($d, $EsperaMs)
-    })
-    try {
-        [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
-    } catch { }
-    for ($j = 0; $j -lt $lote.Count; $j++) {
-        $t = $tareas[$j]
-        if ($t.Status -eq 'RanToCompletion' -and $t.Result.Status -eq 'Success') {
-            $vivos += $lote[$j]
+$vivos = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($pasada in 1..2) {
+    $pend = @($ips | Where-Object { -not $vivos.Contains($_) })
+    for ($k = 0; $k -lt $pend.Count; $k += 64) {
+        $lote = @($pend[$k..([math]::Min($k + 63, $pend.Count - 1))])
+        $pings = @(foreach ($d in $lote) {
+            New-Object System.Net.NetworkInformation.Ping
+        })
+        try {
+            $tareas = @(for ($j = 0; $j -lt $lote.Count; $j++) {
+                $pings[$j].SendPingAsync($lote[$j], $EsperaMs)
+            })
+            try {
+                [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tareas)
+            } catch { }
+            for ($j = 0; $j -lt $lote.Count; $j++) {
+                $t = $tareas[$j]
+                if ($t.Status -eq 'RanToCompletion' -and
+                    $t.Result.Status -eq 'Success') {
+                    [void]$vivos.Add($lote[$j])
+                }
+            }
+        } finally {
+            foreach ($p in $pings) { $p.Dispose() }
         }
     }
 }
 
-# --- 3. Caché de vecinos (incluye equipos que ignoran el ping)
+# --- 3. Caché de vecinos de la misma subred
 Start-Sleep -Milliseconds 500
+$enSubred = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($d in $ips) { [void]$enSubred.Add($d) }
 $indice = $cfg.InterfaceIndex
 $vecinos = @(Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex $indice |
-    Where-Object { $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' })
-$macs = @{}
-foreach ($v in $vecinos) { $macs[$v.IPAddress] = $v.LinkLayerAddress }
+    Where-Object {
+        $_.State -in 'Reachable', 'Stale', 'Delay', 'Probe' -and
+        $enSubred.Contains($_.IPAddress)
+    })
+$macs = @{}; $estados = @{}
+foreach ($v in $vecinos) {
+    $macs[$v.IPAddress] = $v.LinkLayerAddress
+    $estados[$v.IPAddress] = $v.State.ToString()
+}
 $todas = @(@($vivos) + @($macs.Keys) | Sort-Object { [version]$_ } -Unique)
 
-# --- 4. Nombres por resolución inversa, en paralelo (máximo 5 s)
+# --- 4. Nombres por resolución inversa (sistema + DNS del router)
 $tareasDns = @{}
 foreach ($ip in $todas) {
     $tareasDns[$ip] = [System.Net.Dns]::GetHostEntryAsync($ip)
@@ -2449,9 +2644,11 @@ if (Test-Path -Path $ArchivoOui) {
 # --- 6. Resultado
 $resultado = foreach ($ip in $todas) {
     $mac = $macs[$ip]
+    $estado = $estados[$ip]
     $nota = ''
     if ($ip -eq $dir.IPAddress) {
         $mac = $cfg.NetAdapter.MacAddress
+        $estado = 'Local'
         $nota = 'Este equipo'
     }
     if ($ip -eq $gw) { $nota = 'Puerta de enlace' }
@@ -2459,18 +2656,28 @@ $resultado = foreach ($ip in $todas) {
     $t = $tareasDns[$ip]
     if ($t.Status -eq 'RanToCompletion' -and $t.Result.HostName -ne $ip) {
         $nombre = $t.Result.HostName
+    } elseif ($gw) {
+        $opc = @{
+            Name = $ip; Type = 'PTR'; Server = $gw
+            QuickTimeout = $true; ErrorAction = 'Ignore'
+        }
+        $ptr = Resolve-DnsName @opc |
+            Where-Object Type -eq 'PTR' | Select-Object -First 1
+        if ($ptr) { $nombre = $ptr.NameHost }
     }
     $fabricante = $null
-    if ($mac -and $tabla.Count) {
-        $fabricante = $tabla[($mac -replace '[^0-9A-Fa-f]', '').Substring(0, 6)]
+    $hex = if ($mac) { $mac -replace '[^0-9A-Fa-f]', '' } else { '' }
+    if ($hex.Length -ge 6 -and $tabla.Count) {
+        $fabricante = $tabla[$hex.Substring(0, 6).ToUpper()]
     }
     [pscustomobject]@{
         IP = $ip
         MAC = $mac
+        EstadoARP = $estado
         TipoMAC = Get-TipoMac $mac
         Fabricante = $fabricante
         Nombre = $nombre
-        Ping = $vivos -contains $ip
+        Ping = $vivos.Contains($ip)
         Nota = $nota
     }
 }
@@ -2532,7 +2739,7 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 		\cmd{Get-DnsClientCache} & Ver la caché DNS & Usuario\\
 		\cmd{Clear-DnsClientCache} & Vaciar la caché DNS & Usuario\\
 		\cmd{ipconfig /flushdns} & Vaciar la caché DNS (clásico) & Admin.\\
-		\cmd{Get-DnsClientDohServerAddress} & Servidores DNS cifrado & Usuario\\
+		\cmd{Get-DnsClientDohServerAddress} & Servidores de DNS cifrado & Usuario\\
 		\cmd{netsh wlan show profiles} & Perfiles Wi-Fi & Usuario\\
 		\cmd{netsh wlan export profile key=clear} & Claves Wi-Fi & Usuario\\
 		\cmd{netsh wlan show wlanreport} & Informe de Wi-Fi & Admin.\\
@@ -2605,7 +2812,7 @@ Write-Host "$(@($resultado).Count) equipos. Inventario guardado en $ArchivoCsv"
 		Wi-Fi 6/7 y WPA3 en Windows & \url{https://support.microsoft.com/windows/faster-and-more-secure-wi-fi-in-windows-26177a28-38ed-1a8e-7eca-66f24dc63f09}\\
 		Aviso de Invoke-WebRequest & \url{https://support.microsoft.com/help/5074596}\\
 		PowerShell 7 en Windows & \url{https://devblogs.microsoft.com/powershell/powershell-7-coming-to-windows/}\\
-		WPA3 y 6 GHz (Cisco) & \url{https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/wpa3-dep-guide-og.html}\\
+		WPA3 y 6 GHz (Cisco) & \url{https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wpa3-dg.html}\\
 		Vulnerabilidad de WPS & \url{https://www.kb.cert.org/vuls/id/723755}\\
 		Ataque PMKID & \url{https://hashcat.net/forum/thread-7717.html}\\
 		SQM y bufferbloat & \url{https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm}\\

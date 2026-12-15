@@ -1,6 +1,6 @@
 # Publica una versión cuando se sube una etiqueta vX.Y.Z: compila la guía en
 # Ubuntu 26.04, ejecuta las pruebas de humo (también en Windows con 5.1 y 7) y
-# crea la versión en GitHub con el PDF y su suma SHA-256.
+# crea la versión en GitHub con el PDF, el paquete ZIP de scripts/ y sus sumas SHA-256.
 name: Publicar versión
 
 on:
@@ -61,8 +61,9 @@ jobs:
         run: |
           mkdir -p dist
           cp build/guia-redes-powershell.pdf dist/guia-redes-powershell.pdf
+          python3 tests/herramientas/generar_scripts.py --zip dist/scripts-guia-redes-powershell.zip scripts
           cp notas.md dist/notas.md
-          cd dist && sha256sum guia-redes-powershell.pdf > SHA256SUMS.txt
+          cd dist && sha256sum guia-redes-powershell.pdf scripts-guia-redes-powershell.zip > SHA256SUMS.txt
 
       - name: Guardar los archivos para el trabajo de publicación
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -112,12 +113,12 @@ jobs:
           name: version
           path: dist
 
-      - name: Crear la versión con el PDF adjunto
+      - name: Crear la versión con el PDF y los scripts adjuntos
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            dist/guia-redes-powershell.pdf dist/SHA256SUMS.txt \
+            dist/guia-redes-powershell.pdf dist/scripts-guia-redes-powershell.zip dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "Guía de comandos de red en Windows PowerShell $GITHUB_REF_NAME" \
             --notes-file dist/notas.md

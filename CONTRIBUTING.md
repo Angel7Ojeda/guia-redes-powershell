@@ -16,7 +16,7 @@ Abra un *issue* con la plantilla «Error en un comando» o «Propuesta de mejora
 1. Cree una rama: `git switch -c fix/descripcion-breve`.
 2. Edite `src/guia-redes-powershell.tex`.
 3. Pruebe cada bloque nuevo o modificado en Windows PowerShell 5.1 y en PowerShell 7, en una consola normal y, si hace falta, en una de Administrador. Si el bloque cambia la configuración, anote antes el estado y compruebe que lo puede restaurar.
-4. Si cambia un bloque, regenere el banco con `make banco`. Si el banco hace sustituciones sobre ese bloque (rutas temporales, direcciones de documentación), actualícelas en `tests/herramientas/generar_banco.py`.
+4. Si cambia un bloque, regenere el banco con `make banco` y los scripts descargables con `make scripts`. Si el banco hace sustituciones sobre ese bloque (rutas temporales, direcciones de documentación), actualícelas en `tests/herramientas/generar_banco.py`.
 5. Compile y pruebe: `make && make test` en Ubuntu, y `tests\smoke.ps1` con `powershell.exe` y con `pwsh.exe` en Windows.
 6. Anote el cambio en la sección «Sin publicar» de `CHANGELOG.md`.
 7. Haga commit, suba la rama y abra una solicitud de cambios. GitHub Actions compila la guía y ejecuta las pruebas de humo en Ubuntu y en Windows antes de integrar.
@@ -52,4 +52,4 @@ Formato `tipo(ámbito): descripción`, en español y en infinitivo. Por ejemplo:
 2. En `CHANGELOG.md`, pase lo de «Sin publicar» a una sección `## [X.Y.Z] - AAAA-MM-DD`.
 3. Haga commit, `git push` y espere a que el flujo «Compilar y probar» termine en verde.
 4. Cree y suba la etiqueta: `git tag -a vX.Y.Z -m "Versión X.Y.Z"` y `git push origin vX.Y.Z`.
-5. El flujo «Publicar versión» comprueba que la etiqueta coincide con `\versionguia`, compila, ejecuta las pruebas y crea la versión con el PDF y su suma SHA-256.
+5. El flujo «Publicar versión» comprueba que la etiqueta coincide con `\versionguia`, compila, ejecuta las pruebas y crea la versión con el PDF, el paquete ZIP de `scripts/` y sus sumas SHA-256.

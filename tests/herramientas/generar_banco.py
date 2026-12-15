@@ -52,7 +52,7 @@ DOCS = "[Environment]::GetFolderPath('MyDocuments')"
 USERP = "Join-Path $env:USERPROFILE"
 
 def t(num, sufijo='', subs=(), quitar=(), solo=None, check=None, prep=None,
-      timeout=120, motores='ambos', esperado='ok', nota=''):
+      timeout=120, motores='ambos', esperado='ok', nota='', lento=False):
     num = nuevo(num)
     b = bloques[num]
     code = b['code']
@@ -67,7 +67,7 @@ def t(num, sufijo='', subs=(), quitar=(), solo=None, check=None, prep=None,
     return dict(Id=f'B{num:03d}{sufijo}', Linea=b['linea'], Priv=b['priv'],
                 Desc=b['desc'], Codigo=base64.b64encode(code.encode()).decode(),
                 Check=check or '', Prep=prep or '', Timeout=timeout,
-                Motores=motores, Esperado=esperado, Nota=nota)
+                Motores=motores, Esperado=esperado, Nota=nota, Lento=lento)
 
 def extra(ident, desc, code, check='', timeout=60, motores='ambos', nota=''):
     return dict(Id=ident, Linea=0, Priv='-', Desc=desc,
@@ -149,13 +149,15 @@ usuario = [
       nota='Prueba sin elevar con IP de documentacion 192.0.2.50'),
     extra('LIMPIEZA-FW', 'Limpieza: reglas de prueba que hubieran quedado',
           "Remove-NetFirewallRule -Group 'Bloqueos LAN' -ErrorAction Ignore"),
+    t('Comprobar la MAC de la puerta de enlace y buscar MAC duplicadas', check='$vecinos.Count -ge 1'),
+    t('Comprobar el servidor DHCP, la puerta de enlace y los DNS recibidos', check="$__txt -match 'DHCPEnabled'"),
     t(55, check="$__txt -match 'Proceso'"), t(56), t(57, check="$__txt -match 'RpcSs|DcomLaunch|RPC'"),
     t(58), t(59), t(60),
     t(61, esperado='denegado', nota='Prueba sin elevar: netstat -b exige elevacion'),
     t(62, timeout=180, check="$__txt -match 'True'"),
-    t(63, subs=[("'192.168.1.1'", GW)], timeout=300,
+    t(63, subs=[("'192.168.1.1'", GW)], timeout=300, lento=True,
       check="Test-PuertoTcp 'www.microsoft.com' 443"),
-    t(64, timeout=720, motores='51', nota='Incluye pathping (varios minutos)'),
+    t(64, timeout=720, motores='51', lento=True, nota='Incluye pathping (varios minutos)'),
     t(65, timeout=90, check='$tiempos.Count -ge 1'),
     t(66),
     t(68, check="$__txt -match 'wikipedia'"), t(69, check="$__txt -match ' ms'"),
@@ -166,7 +168,7 @@ usuario = [
     t(73),
     t(74),
     t(75, quitar=['Remove-Item'], check=CHK75,
-      nota='Sin elevar: claves_en_claro debe ser 0. La salida no se guarda; el borrado de la carpeta lo hace la comprobacion'),
+      nota='Sin elevar: comprueba la exportacion de perfiles; la salida no se guarda y la comprobacion borra la carpeta'),
     t(77, quitar=['Start-Process'], esperado='denegado'),
     t(78), t(79, timeout=60, check="$__txt -match 'kbit'"),
     t(80, subs=[(USERP + " 'captura.etl'", "Join-Path '__TMP__' 'captura.etl'"), ('-i 192.168.1.20', '-i __GW__')],

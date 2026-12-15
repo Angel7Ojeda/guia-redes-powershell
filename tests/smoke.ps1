@@ -20,16 +20,19 @@ if (-not $python) { Write-Error 'Hace falta Python 3 para extraer los bloques de
 & $python.Source (Join-Path $PSScriptRoot 'herramientas\extraer.py') $src $dir
 if ($LASTEXITCODE) { exit 1 }
 $bloques = Get-ChildItem -Path $dir -Filter '*.ps1' | Sort-Object Name
+$scriptsDir = Join-Path $raiz 'scripts'
+$scripts = if (Test-Path $scriptsDir) { Get-ChildItem -Path $scriptsDir -Filter '*.ps1' | Sort-Object Name } else { @() }
+$archivos = @($bloques) + @($scripts)
 
 Write-Host '== Sintaxis'
 $errores = 0
-foreach ($f in $bloques) {
+foreach ($f in $archivos) {
     $tok = $null; $err = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tok, [ref]$err)
     foreach ($e in $err) { $errores++; Write-Host ('  {0} línea {1}: {2}' -f $f.Name, $e.Extent.StartLineNumber, $e.Message) }
 }
 if ($errores) { $fallos++; Write-Host "  FALLO  $errores errores de sintaxis" }
-else { Write-Host "  ok     $($bloques.Count) bloques sin errores de sintaxis" }
+else { Write-Host "  ok     $($bloques.Count) bloques y $($scripts.Count) scripts sin errores de sintaxis" }
 
 Write-Host '== Compatibilidad entre Windows PowerShell 5.1 y PowerShell 7'
 $psa = Get-Module -ListAvailable PSScriptAnalyzer | Sort-Object Version -Descending | Select-Object -First 1
@@ -54,7 +57,7 @@ if (-not $psa) {
     $c = @(Invoke-ScriptAnalyzer -Path $control -Settings $ajustes -IncludeRule $reglas)
     Remove-Item $control
     if (-not $c.Count) { $fallos++; Write-Host '  FALLO  las reglas de compatibilidad no detectan el caso de control' }
-    $avisos = foreach ($f in $bloques) {
+    $avisos = foreach ($f in $archivos) {
         Invoke-ScriptAnalyzer -Path $f.FullName -Settings $ajustes -IncludeRule $reglas |
             ForEach-Object { '  {0}:{1} [{2}] {3}' -f $f.Name, $_.Line, $_.RuleName, $_.Message }
     }

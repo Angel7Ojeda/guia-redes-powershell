@@ -19,11 +19,14 @@ build/
 # al script); los de la verificación están en docs/verificacion/resultados
 tests/resultados-*.json
 
-# Capturas personales (pueden mostrar la IP pública)
+# Capturas personales y borradores privados (pueden mostrar datos del equipo)
 capturas/
+privado/
 Captura de pantalla*.png
 
-# Editores y sistema operativo
+# Editores, Python y sistema operativo
+__pycache__/
+*.pyc
 .vscode/
 *~
 .DS_Store
