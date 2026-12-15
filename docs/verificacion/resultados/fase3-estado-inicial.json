@@ -2,7 +2,7 @@
     "Fecha":  "2026-12-01T01:44:36",
     "Version":  "5.1.26100.9818",
     "Adaptadores":  [
-                        "vEthernet (FSE HostVnic) [Up] fisico=False",
+                        "vEthernet (virtual) [Up] fisico=False",
                         "Wi-Fi [Up] fisico=True"
                     ],
     "AliasWifi":  "Wi-Fi",

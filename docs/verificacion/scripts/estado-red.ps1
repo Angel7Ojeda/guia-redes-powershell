@@ -19,7 +19,7 @@ function Get-Hash([string]$t) {
 }
 $wifi = Get-NetAdapter -Physical | Where-Object { $_.PhysicalMediaType -match '802\.11' } | Select-Object -First 1
 $e = [ordered]@{ Fecha = (Get-Date).ToString('s'); Version = $PSVersionTable.PSVersion.ToString() }
-$e.Adaptadores = @(Get-NetAdapter | ForEach-Object { "$($_.Name) [$($_.Status)] fisico=$($_.HardwareInterface)" })
+$e.Adaptadores = @(Get-NetAdapter | ForEach-Object { $etq = if ($_.HardwareInterface) { $_.Name } else { 'Adaptador virtual' }; "$etq [$($_.Status)] fisico=$($_.HardwareInterface)" })
 $e.AliasWifi = $wifi.Name
 # DNS: si la interfaz tiene servidores fijos en el registro (NameServer) o los recibe por DHCP
 $reg = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($wifi.InterfaceGuid)" -ErrorAction Ignore

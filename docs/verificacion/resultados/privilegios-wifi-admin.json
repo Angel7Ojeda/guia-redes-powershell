@@ -3,7 +3,7 @@
     "Version":  "5.1.26100.9818",
     "HuellaAntes":  {
                         "Perfiles":  30,
-                        "Hash":  "C818AA835D30CAAFF2DE7F4E6F6D2BD421805A7D01F9FDD3CB1762EEEB1C34A8"
+                        "Hash":  "redactado"
                     },
     "RealesAbiertosAutomaticos":  0,
     "CrearSalida":  "Se agreg├│ el perfil PRUEBA GUIA a la interfaz Wi-Fi.",
@@ -31,7 +31,7 @@
                       },
     "HuellaDespues":  {
                           "Perfiles":  30,
-                          "Hash":  "C818AA835D30CAAFF2DE7F4E6F6D2BD421805A7D01F9FDD3CB1762EEEB1C34A8"
+                          "Hash":  "redactado"
                       },
     "PerfilesRealesIntactos":  true
 }

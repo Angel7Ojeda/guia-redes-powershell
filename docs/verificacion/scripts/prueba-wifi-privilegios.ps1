@@ -35,8 +35,16 @@ function Get-Huella {
     } | Sort-Object
     $n = @($txt).Count
     Remove-Item -Path $c -Recurse -Force
-    $sha = [Security.Cryptography.SHA256]::Create()
-    $h = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($txt -join "`n")))).Replace('-', '')
+    $dirClave = Join-Path $env:LOCALAPPDATA 'guia-redes-powershell'
+    $fClave = Join-Path $dirClave 'huella.key'
+    if (-not (Test-Path $fClave)) {
+        New-Item -ItemType Directory -Force -Path $dirClave | Out-Null
+        $k = New-Object byte[] 32
+        [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($k)
+        [IO.File]::WriteAllBytes($fClave, $k)
+    }
+    $hmac = New-Object Security.Cryptography.HMACSHA256 (, [IO.File]::ReadAllBytes($fClave))
+    $h = [BitConverter]::ToString($hmac.ComputeHash([Text.Encoding]::UTF8.GetBytes(($txt -join "`n")))).Replace('-', '')
     [pscustomobject]@{ Perfiles = $n; Hash = $h }
 }
 function Get-Ficticio {
