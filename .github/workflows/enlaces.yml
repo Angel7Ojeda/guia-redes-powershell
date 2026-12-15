@@ -27,9 +27,10 @@ jobs:
       - name: Comprobar los enlaces
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # LinkedIn y el WAF de Cisco responden 403 a los ejecutores de GitHub Actions
           args: >-
             --no-progress --max-retries 3 --accept 200,206,429
             --scheme https --scheme http
-            --exclude 'linkedin\.com'
+            --exclude 'linkedin\.com' --exclude 'cisco\.com'
             enlaces-guia.txt README.md README.en.md CONTRIBUTING.md SECURITY.md CHANGELOG.md docs/auditoria.md scripts/README.md
           fail: true
